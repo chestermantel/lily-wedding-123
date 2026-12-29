@@ -2,74 +2,36 @@
 
 **This repo holds two separate deliverables. Know which one you're editing.**
 
-## 1. Main wedding website — `index.html` (+ `rsvp-details.html`)
-The full site; its URL goes on the **formal invitation (early 2027)**. Live at **kremerandlily.com**. (Renamed from `lilyandkremer.com`, which now permanently 301-redirects here — see Deploy & verify. Contact email stays `lilyandkremer@gmail.com`.)
+## 1. Main wedding website — `index.html`
+The full site; its URL goes on the **formal invitation (early 2027)**. Live at **kremerandlily.com**. (Renamed from `lilyandkremer.com`, which now permanently redirects here — see Deploy & verify. Contact email stays `lilyandkremer@gmail.com`.)
 
-- **Design — "The Engraved Suite"** (chosen by Chester, promoted from the preview on
-  2026-10-13): the page is set like a fine engraved invitation. **Cotton-paper ivory**
-  background (`--page #f5edda`), **oxblood ink** (`--burgundy #45141f`), and **one antique-
-  gilt hairline** as the only accent (`--gilt #a4823f`). A circular **crest monogram**
-  (`.crest`, "K&L") is the brand mark; the Home hero is the invitation itself (crest →
-  names → gilt-matted photo → "Please join us…" → date → gilt diamond rule → venue → note).
-  Section headers use `.sec-head` + `.sec-title` + a gilt `.rule`. Still cream+burgundy
-  family, just the refined version. Fonts: Cormorant Garamond (serif/body), Pinyon Script
-  (names), Jost (small functional caps). **The earlier "clean traditional" cream/burgundy
-  look is in git history** (pre-promotion commits) if we ever want it back.
-- **Tabbed multi-page app with clean URLs (per Lily's 10/13 feedback, then Chester's call
-  to keep tabs not a long scroll):** the top nav **swaps one section in place** (no long
-  scroll); only `.is-active` shows. The controller writes **no `#hash`**, so the URL stays
-  clean (`kremerandlily.com`, not `/#faq`) — Lily disliked the visible hashes. An incoming
-  `#section` (old bookmark) opens that tab once, then strips the hash. There is **no flower
-  intro cover** anymore (removed 10/13). Tabs **in nav order**: **Home** (`#home`, names +
-  one prominent photo + date + "check back" note), **Details** (`#details`), **Travel**
-  (`#travel`, Hotel + Airport), **FAQ** (`#faq`), **Gallery** (`#gallery`), **Registry**
-  (`#registry`), **RSVP** (`#rsvp`, last). **Our Story was removed** for now (may return
-  later). The tab controller lives near the bottom of `index.html`. Copy is final per the
-  10/13 doc (RSVP deadline **July 31, 2027**; dress code shortened to "Black-tie optional").
-- **Photos (added this session):** Lily's engagement photos are in `photos/` — hero =
-  `hero-river.jpg`; Gallery = `portrait/rose-kiss/ring/garden-gaze/laughing/lift/pub/pier/
-  kiss-red/pool-table.jpg` (a curated, non-chronological mix of 10). The full album (22
-  shots) was downloaded; swaps are easy. Registry link/wording is still pending.
-- **Public** — the password gate was removed. The site is `noindex` (won't show in search).
-- **RSVP — Zola-style household lookup (this session):** the `#rsvp` tab is a multi-step
-  wizard **in `index.html`** (find invitation by first+last name → respond per household
-  member → authorized plus-one → dietary → review → submit → confirmation; returning
-  guests pre-fill). It POSTs to a Google Apps Script (`apps-script/rsvp-household.gs`,
-  setup: `apps-script/RSVP-SETUP.md`) that reads/writes the **master guest sheet**
-  server-side — the guest list is never exposed to the browser. Endpoint URL goes in
-  `rsvp-config.js` as `window.RSVP_LOOKUP_ENDPOINT` (empty → tab shows "opens soon").
-  Master sheet: `FINAL Master Wedding Guest List`, id
-  `1ZU6yw2LLRTBTWQQl40YOc82atR71RvLo6PnNPrx1MI0` (shared to chester@newatlantic.ai;
-  ~136 guests / 75 households; Household ID groups a party; unnamed plus-ones are
-  placeholder-name rows). The Apps Script auto-detects columns at runtime — run its
-  `?action=diagnose` to confirm the mapping before relying on it. **Not yet deployed.**
-  (The old single-form RSVP via `rsvp-details.html` + `Code.gs` is retired but kept in
-  the repo for reference.)
-- **Still pending from Lily:** only the **Registry link & wording** (placeholder card in
-  place). Homepage + gallery photos are now in; Our Story is removed; dates/times/FAQ final.
-- **Developer Tools (self-serve editor for Lily)** — a hidden AI editor baked into
-  the main site so Lily can change it herself, no code. **Hidden from guests**;
-  unlock at `kremerandlily.com/#dev` with a password. A floating ✎ launcher sits on
-  every tab and a "Developer Tools" nav item opens the full view. Phases:
-  - **Phase 1 (built, this session):** an AI **chat** — Lily describes a change, it
-    edits `index.html` and commits straight to `main` (live in
-    ~1 min, her choice), labelled `Lily via chat: …`. Plus a toolbar **Undo** (reverts
-    the last editor commit) and **Save version** → a named snapshot in a **version
-    history** table (`versions/manifest.json`) she can **Restore** (the live site
-    *becomes* that save; every save is kept). Redo is stubbed until Phase 2.
-  - **Phase 2 (designed, not built):** direct manipulation — click/drag/resize
-    elements, inline text editing, add/remove photos & blocks; staged locally with
-    Undo/Redo, published on Save.
-  - **Phase 3 (planned):** color-palette picker, global + per-selection fonts, photo
-    upload from phone.
-  - **Backend:** a Cloudflare Worker in `editor-worker/` (`worker.js`, `wrangler.toml`,
-    `SETUP.md`) holds the secrets (Anthropic key + a fine-grained GitHub PAT +
-    `EDIT_PASSWORD`) — the static site can't. The frontend talks only to it; its URL
-    lives in `editor-config.js` (empty until deployed → tools show a "preview, not
-    connected" notice). The Worker **refuses** any edit that would break the nav,
-    tabs, RSVP card, or the editor (anchor checks in `worker.js`), and can only touch
-    `index.html`. Model: Claude Sonnet, with prompt caching. **Not yet deployed** —
-    needs Chester to create the two keys + deploy the Worker.
+- **Design (Lily's December 2026 redesign, made the main site by Chester on 2026-12-28):** vintage Miami
+  coastal, a little Hollywood, a little Studio 54. A mirror-ball scallop shell drawn in WebGL floats over a
+  sea at dusk. Shell pink, lagoon, oxblood. Fonts Sail + Alegreya Sans. Lily's inspiration pictures are
+  aesthetic guidance only: never paste them in.
+- **Files (all at the repo root, no build step):** `index.html`, `style.css`, `app.js` (tabs + RSVP),
+  `scene.js` (the shell and sea), `trip.js` + `scenes.js` + `cast.js` + `models.bin` (the shell journey),
+  `config.js` (RSVP endpoint and the song), `photos/`, `sea.jpg`, `share.jpg`, `icon.png`.
+  **After changing any css/js run `python3 redesign/models/refresh_versions.py`** (local, untracked): it
+  updates the `?v=` hashes in `index.html` so browsers fetch the new files.
+- **Tabs with clean URLs:** Home, Details, Travel, FAQ, Registry, RSVP. One section shows at a time; an
+  incoming `#section` opens that tab and the hash is then removed. No Gallery, no Our Story.
+- **The shell is a hidden easter egg:** clicking it starts an endless journey of small photo games. Never add
+  hints or instructions. Each scene is a game whose win moves you on, or a calm place where the mirrored
+  shell is the way out; the arrow always moves on.
+- **Public**, no password, `noindex`.
+- **RSVP — household lookup, not connected yet:** `window.RSVP_LOOKUP_ENDPOINT` in `config.js` is empty, so
+  the tab says RSVPs aren't open. Backend: `apps-script/rsvp-household.gs` (setup:
+  `apps-script/RSVP-SETUP.md`), which reads/writes the master sheet `FINAL Master Wedding Guest List`, id
+  `1ZU6yw2LLRTBTWQQl40YOc82atR71RvLo6PnNPrx1MI0`, so the guest list never reaches the browser. Run
+  `?action=diagnose` before relying on it. On localhost and `test.` the tab also offers a pretend household
+  that saves nothing. `rsvp-details.html` now only redirects to the RSVP tab; `rsvp-config.js` is kept for
+  `peepeepoopoo/`.
+- **Still pending from Lily:** registry link and wording; a dress-code FAQ to add back later.
+- **The old site ("The Engraved Suite")** is archived in git: branch `archive/engraved-suite`, tag
+  `old-site-2026-12-28`. To bring it back, restore its files from the tag and push.
+- **Developer Tools** (Lily's chat editor, `editor-worker/`) belonged to the old page and was never deployed.
+  The new page has no `#dev`; the Worker's checks would need rewriting for it.
 
 ## 2. Save the Date — `savethedate/index.html`
 Standalone **public** announcement (a photo-booth strip). **Mails ~September 2026**
@@ -112,13 +74,13 @@ invitation.
   ```
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new \
     --disable-gpu --hide-scrollbars --window-size=1280,900 --virtual-time-budget=2600 \
-    --screenshot=out.png "file:///<repo>/index.html?nc#faq"
+    --screenshot=out.png "http://127.0.0.1:<port>/#faq"
   ```
-  `?nc` skips the bouquet intro cover; `#<tab>` opens a specific tab.
+  `#<tab>` opens a specific tab. Serve it over http (WebGL textures fail on `file://`).
 
 ## Also in the repo
-- `flowers/` — transparent-PNG flower cut-outs (from Lily). `photos/` — couple photos.
-- `peepeepoopoo/` — hidden joke site; reached via the faint **❦** centered in the header. Keep it.
+- `flowers/` — transparent-PNG flower cut-outs (from Lily). `photos/` — couple photos (`beach`, `bw-ring`, `picnic-kiss`, `red-jacket` are used by the Save the Date and pinball).
+- `peepeepoopoo/` — hidden joke site; reached by its address only (the old site's ❦ link is gone). Keep it.
 - `pinball/` — untracked, not created in these sessions. Read it before touching or publishing.
 - `Kremer/` — brother-in-law's personal sandbox (untracked). `fantasy-flops.html` is deployed
   **separately** at **fantasyflops.lilyandkremer.com** — its own private repo
