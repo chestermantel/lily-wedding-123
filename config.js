@@ -1,6 +1,11 @@
 // Web-app URL of the guest-list script. While empty, the RSVP section says RSVPs aren't open yet.
 window.RSVP_LOOKUP_ENDPOINT = "";
 
-// The song that plays inside the shell; nothing shows on screen. To change it, put the .mp3 or .m4a in the songs
-// folder (a simple name: no spaces or accents) and type its name here. Empty quotes ("") mean no music.
-window.SONG = "songs/pokemon.mp3";
+// The songs. Every .mp3 or .m4a in the songs folder becomes a record on the jukebox, and they play in this order, round and round.
+// This list is written by redesign/models/refresh_versions.py: put a file in the folder (or take one out) and run it. Lines can be reordered.
+window.SONGS = [
+  "songs/pokemon.mp3",
+  "songs/deeper-than-the-holler.mp3",
+  "songs/randy-travis-forever-and-ever-amen-official-music-video.mp3",
+  "songs/the-chicks-cowboy-take-me-away-official-video.mp3"
+];

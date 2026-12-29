@@ -19,6 +19,13 @@ The full site; its URL goes on the **formal invitation (early 2027)**. Live at *
 - **The shell is a hidden easter egg:** clicking it starts an endless journey of small photo games. Never add
   hints or instructions. Each scene is a game whose win moves you on, or a calm place where the mirrored
   shell is the way out; the arrow always moves on.
+- **Journey order:** the shell ball, then the photo strips, then every scene in `rest` (`scenes.js`) shuffled fresh
+  each visit; nothing repeats until all have been seen. Each scene's `at(zone, make, {in, out, ...})` says what the
+  camera flies into and out of. A new scene is one function plus one `at(...)` line.
+- **Songs:** every mp3 in `songs/` is a record in the jukebox scene and part of the playlist; music keeps playing
+  after leaving the journey. `refresh_versions.py` renames new files and lists them in `config.js`.
+- **Crab faces:** in places with crabs, one may wear a photo of Chester (15%) and another one of Mercer the dog (15%).
+  `photos/crabs.jpg` holds the ten faces, five each; see `worn()` in `scenes.js`.
 - **Public**, no password, `noindex`.
 - **RSVP — household lookup, not connected yet:** `window.RSVP_LOOKUP_ENDPOINT` in `config.js` is empty, so
   the tab says RSVPs aren't open. Backend: `apps-script/rsvp-household.gs` (setup:
@@ -62,7 +69,8 @@ invitation.
   proxy them. `fantasyflops.lilyandkremer.com` is a separate site, left untouched. (The
   scoped Cloudflare token can't bind Worker routes, so a CF-Worker 301 wasn't an option.)
 - **Deploy = commit + push to `main`** (Pages rebuilds in ~30–60s).
-  **Confirm the push with the user first** — they approve each one.
+  **Always push finished fixes straight to `main`** once they are checked; don't hand over a local version
+  first or ask (Chester, 2026-12-29). Commit only site files.
 - **Cloudflare API access:** a scoped token lives at `~/.config/cloudflare/claude.token`
   (chmod 600) — lets Claude manage DNS/Pages/Workers directly via
   `curl -H "Authorization: Bearer $(cat ~/.config/cloudflare/claude.token)"`. Only use it on

@@ -41,8 +41,8 @@ vec3 wave(vec2 p,float z){vec2 g=vec2(0);float ht=0.,a=1.,f=1.,tot=0.;vec2 q=p;m
     float m1=n.x*2.-1.,b=1.-abs(m1),r0=b*b;
     g+=k*(-4.*b*clamp(m1*9.,-1.,1.))*n.yz*.36;ht+=a*k*r0;tot+=a;q=m*q;f*=1.72;a*=.62;}
   return vec3(g,ht/tot);}
-void main(){
-  vec2 px=gl_FragCoord.xy;float y=px.y/R.y,asp=R.x/R.y,x=(px.x/R.x-.5)*asp;vec3 c;
+uniform vec3 Vw;void main(){
+  vec2 px=(gl_FragCoord.xy-.5*R-Vw.xy)/Vw.z+.5*R;float y=px.y/R.y,asp=R.x/R.y,x=(px.x/R.x-.5)*asp;vec3 c;
   float sx=(S.x/R.x-.5)*asp;
   if(y>H){
     float t=(y-H)/max(1.-H,.55);c=sky(t);
@@ -201,7 +201,8 @@ function draw(now){
   X+=S.fl*rad*.035*Math.sin(t*.47);Y+=S.fl*rad*(.065*Math.sin(t*1.05)+.02*Math.sin(t*1.9+1.));
   if(!S.at&&!S.on)for(var i=0;i<9;i+=3){var mxx=M[i],myy=M[i+1];M[i]=ca*mxx-sa*myy;M[i+1]=sa*mxx+ca*myy;}
   gl.viewport(0,0,W,H);gl.disable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.clear(gl.DEPTH_BUFFER_BIT);
-  if(!S.skip){gl.useProgram(bg.p);gl.uniform2f(bg.u.R,W,H);gl.uniform1f(bg.u.T,t);gl.uniform1f(bg.u.H,hor);gl.uniform1f(bg.u.D,S.night);gl.uniform3f(bg.u.S,X,Y,rad);gl.bindVertexArray(vaoBg);gl.drawArrays(gl.TRIANGLES,0,3);}if(S.behind)S.behind(now,W,H,dpr);
+  if(!S.skip){gl.useProgram(bg.p);gl.uniform2f(bg.u.R,W,H);gl.uniform1f(bg.u.T,t);gl.uniform1f(bg.u.H,hor);var vw=S.view||[0,0,1];gl.uniform3f(bg.u.Vw,vw[0]*dpr,vw[1]*dpr,vw[2]);gl.uniform1f(bg.u.D,S.night);gl.uniform3f(bg.u.S,X,Y,rad);gl.bindVertexArray(vaoBg);gl.drawArrays(gl.TRIANGLES,0,3);}if(S.behind)S.behind(now,W,H,dpr);
+  if(S.view){X=W/2+(X-W/2)*S.view[2]+S.view[0]*dpr;Y=H/2+(Y-H/2)*S.view[2]+S.view[1]*dpr;rad*=S.view[2];}
   if(S.burst<1){
   gl.enable(gl.DEPTH_TEST);
   [[pBody,mBody],[pTile,mTiles]].forEach(function(q){var p=q[0];gl.useProgram(p.p);gl.uniform4f(p.u.C,X,Y,rad,0);gl.uniform2f(p.u.R,W,H);gl.uniformMatrix3fv(p.u.M,false,M);gl.uniform1f(p.u.B,S.burst);if(p.u.T)gl.uniform1f(p.u.T,t);gl.bindVertexArray(q[1].v);gl.drawArrays(gl.TRIANGLES,0,q[1].n);});
