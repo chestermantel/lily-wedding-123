@@ -95,7 +95,7 @@ made.push(function(){return {door:1,cls:"grab",leave:function(){if(!this.at){thi
 var FIVE=[82,83,69,71,79,62,78,81,80,56,60,73,84,76,2,21];
 made.push(function(){return {deep:1,leave:function(){this.done=X.T;this.dx=this.dy=0;},cls:"grab",hor:.34,world:X.world(17,{wipe:3,z:wide()?.40:.42}),
   extra:function(){var f=X.H*(wide()?.195:.205),h=X.H*.25;crowd(wide()?17:8,f,h,{k:1,z:-420,dim:.9,lit:.8});},
-  enter:function(){this.c=wide()?8:5;this.r=wide()?5:7;this.n=this.c*this.r;this.a=wide()?.90:.80;this.s=min(X.W/this.c*(wide()?.88:.93),X.H*(wide()?.66:.57)/(this.r*cos(this.a)));this.rip=[];this.j=[];this.no=[];this.on=[];this.lit=[];this.now=-1;this.got=0;this.done=this.win=0;
+  enter:function(){this.c=wide()?5:4;this.r=wide()?4:5;this.n=this.c*this.r;this.a=wide()?.90:.80;this.s=min(X.W/this.c*(wide()?.88:.93),X.H*(wide()?.58:.57)/(this.r*cos(this.a)));this.rip=[];this.j=[];this.no=[];this.on=[];this.lit=[];this.now=-1;this.got=0;this.done=this.win=0;
     var k=this.n/5,ph=X.shuffle(FIVE.slice()).slice(0,k),d=[],i;for(i=0;i<this.n;i++)d.push(i%k);X.shuffle(d);this.of=d;this.sets=k;for(i=0;i<this.n;i++){X.img(X.cards[i],ph[d[i]]);X.cards[i].lead=false;}},
   g:function(i){return [i%this.c-(this.c-1)/2,(i/this.c|0)-(this.r-1)/2];},
   tick:function(){if(this.win&&!this.done&&X.T-this.win>1.25){this.done=X.T;this.dx=this.dy=0;}if(this.done&&X.T-this.done>1.75){this.door=1;X.next();}},
