@@ -14,10 +14,11 @@ The full site; its URL goes on the **formal invitation (early 2027)**. Live at *
   `config.js` (RSVP endpoint and the song), `photos/`, `sea.jpg`, `share.jpg`, `icon.png`.
   **After changing any css/js run `python3 redesign/models/refresh_versions.py`** (local, untracked): it
   updates the `?v=` hashes in `index.html` so browsers fetch the new files.
-- **Tabs with clean URLs:** Home, Details, Travel, FAQ, Gallery, Registry, RSVP. One section shows at a time; an
+- **Tabs with clean URLs:** Home, Details, Travel, FAQ, Registry, RSVP, Gallery (Gallery stays last). One section shows at a time; an
   incoming `#section` opens that tab and the hash is then removed. No Our Story. **Home shows one photo only**, `photos/main.jpg` (Lily's choice, 2026-12-29).
 - **Gallery (2026-12-29):** the red-curtain cinema moved here from the journey: booth strips play as four-frame films, no audience, and the
   shell floats under the screen (it still opens the journey). `gallery.js` draws it through `S.house` in `scene.js`.
+  No back/next buttons: a click anywhere on the picture shows the next one (arrow keys also work).
 - **The shell is a hidden easter egg:** clicking it starts an endless journey of small photo games. Never add
   hints or instructions. Each scene is a game whose win moves you on, or a calm place where the mirrored
   shell is the way out; the arrow always moves on.
@@ -32,7 +33,7 @@ The full site; its URL goes on the **formal invitation (early 2027)**. Live at *
 - **Transitions:** `hurry` in `trip.js` runs exits and flights at about double speed. Going in or out by the shell opens it (`gulp`); in the jellyfish
   scene it opens as the cursor nears (`gape`).
 - **Removed at Chester's request, don't bring back:** lava lamp, snow globe, photo bubbles, crab burrows on the beach, photo-in-a-photo, butterflies,
-  kaleidoscope, pearl-dot photo.
+  kaleidoscope, pearl-dot photo, photos or records floating in made-up shapes (knots, helixes), flamingo ring toss.
 - **Songs:** back, play/pause and next buttons sit at the bottom left.  every mp3 in `songs/` is a record in the jukebox scene and part of the playlist; music keeps playing
   after leaving the journey. `refresh_versions.py` renames new files and lists them in `config.js`.
   The records are labelled: title and artist for each file sit in `SONG_LABELS` in `config.js`, so add a line there with a new song.
@@ -40,6 +41,9 @@ The full site; its URL goes on the **formal invitation (early 2027)**. Live at *
 - **Pool game (2026-12-29):** a beach ball knocks invented people off inner tubes and the photo is in the ring they leave. They are Blender renders in
   `photos/swimmers.webp`, made by `redesign/models/swimmers.py` (local); raise the `?v=` in `trip.js` by hand if it changes.
 - **Galaxy:** drag turns it, scroll flies (pinch on a phone), both at once. **Pinball:** left/right arrow keys are the flippers. **Jigsaw:** couple photos only.
+- **Hotel:** a hidden-pairs game, so nothing (palms, curtain gaps) may cover or give away a window. **Shark:** always wears one of the ten crab faces, picked at random.
+  **Hall of mirrors:** only the two face-paint photos (`paint` set). **Mosaic:** 44 pictures across (38 on a phone), set by `N` in `mosaic()`.
+  **Cornhole:** flick or tap; `see()` in `cornhole()` and world 32 in `trip.js` share the same camera numbers, so change both together.
 - **Crab faces:** in places with crabs, one may wear a photo of Chester (33%) and another one of Mercer the dog (33%).
   `photos/crabs.jpg` holds the ten faces, five each; see `worn()` in `scenes.js`.
 - **Public**, no password, `noindex`.

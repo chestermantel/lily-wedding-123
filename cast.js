@@ -6,9 +6,9 @@ cast:{                                            /* ten sets, and no photo is i
   park:[48,59,72,86,87,88,89],                            /* lawns, late light */
   river:[44,61,62,63,64],                                 /* the city docks */
   trips:[73,74,75,78,79,90],                              /* beach, golf, football, days out */
-  bar:[47,65,66,67,70,81,91,92],                          /* nights out */
+  bar:[47,65,66,67,70,81,84,91,92],                       /* nights out, and Santa */
   red:[49,60,68,69,71,85],                                /* the red rooms: pool, pinball, dice */
   dusk:[45,46,50,76,77,80],                               /* lanterns and low light */
-  silly:[82,83,84],                                       /* face paint and Santa */
+  paint:[82,83],                                          /* face paint: the hall of mirrors shows only these */
   colour:[0,1,2,3,16,17,18,19,20,21,22,23,28,29,30,31],   /* the photo booth in colour */
   mono:[4,5,6,7,8,9,10,11,12,13,14,15,24,25,26,27,32,33,34,35,36,37,38,39,40,41,42,43]}};   /* and in black and white */

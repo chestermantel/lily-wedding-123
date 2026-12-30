@@ -48,7 +48,6 @@ S.house=function(now,W,H){
 stage.addEventListener("pointerdown",function(e){if(!here()||S.on||e.target.closest("button"))return;down={x:e.clientX,far:0};});
 addEventListener("pointermove",function(e){if(!down)return;var d=e.clientX-down.x;down.x=e.clientX;down.far+=Math.abs(d);m-=d/42;if(down.far>8){mt=T;S.redraw=true;S.wake();}});
 addEventListener("pointerup",function(){if(!down)return;var tap=down.far<=8;down=null;if(tap&&here()&&!S.on)show(n+1);});addEventListener("pointercancel",function(){down=null;});
-document.getElementById("reelBack").addEventListener("click",function(){show(n-1);});document.getElementById("reelNext").addEventListener("click",function(){show(n+1);});
 addEventListener("keydown",function(e){if(!here()||S.on||e.altKey||e.metaKey||e.ctrlKey)return;if(e.key==="ArrowRight")show(n+1);else if(e.key==="ArrowLeft")show(n-1);});
 document.querySelectorAll('a[href="#gallery"]').forEach(function(a){a.addEventListener("pointerenter",function(){film(n);});});
 new MutationObserver(function(){S.redraw=true;S.wake();}).observe(document.body,{attributes:true,attributeFilter:["data-tab"]});
