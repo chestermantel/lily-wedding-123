@@ -201,6 +201,7 @@ function pace(now){var dt=now-last;last=now;if(dt>400){gaps=[];return true;}gaps
   if(mid<good){easy++;if(q<1&&easy>=8&&worst<3){easy=0;q=Math.min(1,q/.84);}return true;}
   if(mid>lim&&!stuck&&q>.45){if(q<1||easy)worst++;easy=0;was=mid;from=q;q*=mid>42?.72:.84;return true;}
   easy=0;return mid<90;}
+var pv=[0,0,0],pw=0;
 function draw(now){
   fit();if(!W||!H)return;
   var t=calm.matches?6:(now-t0)/1000+6;if(S.before)S.before(now);var c=stage.getBoundingClientRect(),s=spot.getBoundingClientRect();
@@ -212,10 +213,14 @@ function draw(now){
     if(!S.held){S.tv*=Math.exp(-dt*1.15);var home2=Math.round(S.turn/6.28318)*6.28318;if(Math.abs(S.tv)<2.5)S.tv+=(home2-S.turn)*dt*5;}S.turn+=S.tv*dt;
   }else{S.ang*=.9;S.av=0;}
   S.grow=(S.grow||0)+(S.swell-(S.grow||0))*.14;
-  var yaw=S.spin+S.turn+(calm.matches?.30:.50*Math.sin(t*.31)+mx*.45),pit=-.04+my*.14,mo=S.mouth,gap=0,face=1;
-  if(mo){gap=mo.o;var half=Math.round(yaw/Math.PI),k1=Math.min(1,gap*2.5);k1=k1*k1*(3-2*k1);face=half%2?-1:1;yaw+=(half*Math.PI+mo.yaw-yaw)*k1;pit+=(.10-pit)*k1;}
+  var mo=S.mouth,gap=0,face=1;
+  /* in the solar system you go round the shell, so it turns as you do. Afterwards it comes back round to the front, but never while its mouth is open */
+  if(S.pov){pv[0]=S.pov.yaw;pv[1]=S.pov.tip;pv[2]=S.pov.roll;pw+=(1-pw)*Math.min(1,dt*6);}else if(!mo&&pw){pv[0]-=Math.round(pv[0]/6.28318)*6.28318;pw*=Math.exp(-dt*5);if(pw<.002)pw=0;}
+  var own=1-.8*pw,yaw=S.spin+S.turn+(calm.matches?.30:.50*Math.sin(t*.31)+mx*.45)*own+pv[0]*pw,pit=(-.04+my*.14)*own+pv[1]*pw,rl=pv[2]*pw;
+  if(mo){gap=mo.o;var half=Math.round(yaw/Math.PI),k1=Math.min(1,gap*2.5);k1=k1*k1*(3-2*k1);face=half%2?-1:1;yaw+=(half*Math.PI+mo.yaw-yaw)*k1;pit+=(.10-pit)*k1;rl*=1-k1;}
   var cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pit),sp=Math.sin(pit);
   var M=[cy,sp*sy,-cp*sy, 0,cp,sp, sy,-sp*cy,cp*cy];
+  if(rl){var c0=Math.cos(rl),s0=Math.sin(rl);for(var i0=0;i0<9;i0+=3){var a0=M[i0],b0=M[i0+1];M[i0]=c0*a0-s0*b0;M[i0+1]=s0*a0+c0*b0;}}
   if(mo){var cr=Math.cos(mo.roll),sr=Math.sin(mo.roll);for(var i1=0;i1<9;i1+=3){var a1=M[i1],b1=M[i1+1];M[i1]=(cr*a1-sr*b1)*mo.sx;M[i1+1]=(sr*a1+cr*b1)*mo.sy;}}
   /* the half that faces us drops like a jaw, the other leans back a little */
   function halves(u,n,only){if(gap<.001){gl.uniform1f(u.Q,0);gl.drawArrays(gl.TRIANGLES,0,n);return;}for(var e=0;e<2;e++){var fore=(e?-1:1)===face;if(only&&!fore)continue;gl.uniform1f(u.Q,face*(fore?1.16:-.26)*gap);gl.drawArrays(gl.TRIANGLES,e*n/2,n/2);}}

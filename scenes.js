@@ -56,7 +56,7 @@ function orchid(x,y,s,a,z,dim){X.put([x,y,z||0],qz(a),s,s,0,{round:31,hue:1,dim:
 function glow(x,y,s,h,d,z){X.put([x,y,z===undefined?-300:z],qx(0),s,s,0,{round:30,hue:h,dim:d});}
 /* which photos each game shows: its own set, then another to fill up from. Games next to each other never share one (see deck) */
 var PICS={lanterns:["dusk","park"],oysters:["river"],school:["trips","river"],jelly:["colour"],floats:["rose","river"],pinball:["red"],tunnel:["bar","dusk"],space:["trips"],
-  billiards:["red","bar"],parasols:["river","trips"],party:["dusk"],glass:["dusk"],fun:["paint"],shards:["bar"],mosaic:["river"],desert:["trips"],
+  billiards:["red","bar"],parasols:["river","trips"],party:["dusk"],glass:["dusk"],fun:["paint"],shards:["bar"],mosaic:["river"],
   domino:["mono"],conga:["colour"],cake:["rose"],rockets:["red","dusk"],hotel:["bar","dusk"],bricks:["park"],jigsaw:["rose","river"],cornhole:["park","rose"],bowl:["bar"],stars:["mono"],
   booth:["mono","colour"]};
 function own(g,n){cast(PICS[g][0],n===undefined?X.N:n,PICS[g][1]);}
@@ -103,7 +103,7 @@ made.push(function(){return {door:1,cls:"grab",leave:function(){if(!this.at){thi
 
 /* 3. the dance floor is a matching game. Every photo is under your feet five times over. Touch one and its border lights in a colour;
    find the other four in a row and the set stays lit. Touch a different photo first and that set goes dark again. Light every set and the floor takes off */
-var FIVE=[82,83,69,71,79,62,78,81,80,56,60,73,84,76,88,91];
+var FIVE=[69,71,79,62,78,81,80,56,60,73,84,76,88,91];
 made.push(function(){return {deep:1,leave:function(){this.done=X.T;this.dx=this.dy=0;},cls:"grab",hor:.34,world:X.world(17,{wipe:3,z:wide()?.40:.42}),
   extra:function(){var f=X.H*(wide()?.195:.205),h=X.H*.25;crowd(wide()?17:8,f,h,{k:1,z:-420,dim:.9,lit:.8});},
   enter:function(){this.c=wide()?5:4;this.r=wide()?4:5;this.n=this.c*this.r;this.a=wide()?.90:.80;this.s=min(X.W/this.c*(wide()?.88:.93),X.H*(wide()?.58:.57)/(this.r*cos(this.a)));this.rip=[];this.j=[];this.no=[];this.on=[];this.lit=[];this.now=-1;this.got=0;this.done=this.win=0;
@@ -209,13 +209,13 @@ made.push(function(){return out({hor:1.45,world:X.world(5,{wipe:3}),cls:"grab",s
 /* The sun never leaves the middle. Drag, or scroll sideways, and you go round it; up and down tips you over or under it; take hold of a planet and it is that one you
    send round. Scrolling flies you in and out, two fingers do the same on a phone, and all of it keeps going a little after you let go */
 made.push(function(){return {door:1,cls:"grab",flat:true,hor:1.45,world:X.world(3),spin:.10,
-  enter:function(){own("space");this.k=0;var i;this.yaw=0;this.tip=.44;this.Q=null;this.turn(0,0);this.w=[0,0];this.D=X.K*(still()?1:1.5);this.zv=0;this.to=still()?0:X.K;this.A=[];this.V=[];this.g=-1;this.dt=0;for(i=0;i<5;i++){this.A.push(i*2.3);this.V.push(0);}this.th=0;this.world.e[2]=10;this.world.e[3]=0;},
+  enter:function(){own("space");this.k=0;var i;this.yaw=0;this.tip=.44;this.Q=null;this.turn(0,0);this.w=[0,0];this.D=X.K*(still()?1:1.5);this.zv=0;this.to=still()?0:X.K;this.A=[];this.V=[];this.g=-1;this.dt=0;for(i=0;i<5;i++){this.A.push(i*2.3);this.V.push(0);}this.th=0;this.world.e[2]=10;},
   R:function(k){return X.m*(.24+k*.105)*(wide()?1.25:.86);},
   cam:function(v){var p=turn(this.Q,v);p[2]+=X.K-this.D;return p;},
   pl:function(k,a){var r=this.R(k);return this.cam([cos(a)*r,0,sin(a)*r]);},
   flatp:function(p){var k=X.K/max(X.K-p[2],20);return [p[0]*k,p[1]*k,k];},
   shell:function(){var k=X.K/this.D;return [X.W/2,X.H/2,X.m*.115*k];},
-  far:function(){return X.K-this.D;},sky:function(){return [-this.yaw*.16,(this.tip-.44)*-.16,0];},
+  far:function(){return X.K-this.D;},sky:function(){return [0,0,0];},roll:.10,pov:true, /* the shell and the sky are seen from the same place as the planets: scene.js reads yaw, tip and roll, world 3 gets them in e */
   SZ:[.17,.23,.14,.27,.19],
   find:function(x,y){var b=-1,bz=-1e9;for(var k=0;k<5;k++){var p=this.pl(k,this.A[k]),f=this.flatp(p),r=X.m*this.SZ[k]*.5*f[2];if(p[2]<X.K*.8&&p[2]>bz&&hyp(f[0]-x,f[1]-y)<max(r,24)){bz=p[2];b=k;}}return b;},
   tick:function(dt){var P=X.ptr,s=this,i;hoverShell(this);this.dt=dt;
@@ -228,7 +228,7 @@ made.push(function(){return {door:1,cls:"grab",flat:true,hor:1.45,world:X.world(
     if(this.to){var g=(this.to-this.D)*(1-Math.exp(-dt*2.2));this.D+=g;if(abs(this.to-this.D)<2)this.to=0;}
     this.zv*=Math.exp(-dt*5);this.fly(Math.exp(clamp(this.zv*dt,-.2,.2)));this.world.z=clamp((this.D/X.K-1)*.16,-.13,.3);},
   /* a: round the sun, in the plane the planets keep to. c: higher or lower over it */
-  turn:function(a,c){this.yaw+=a;this.tip=clamp(this.tip-c,-1.35,1.35);this.Q=mul(qz(.10),mul(qx(this.tip),qy(this.yaw)));},
+  turn:function(a,c){this.yaw+=a;this.tip=clamp(this.tip-c,-1.35,1.35);this.Q=mul(qz(this.roll),mul(qx(this.tip),qy(this.yaw)));this.world.e[0]=this.yaw%TAU;this.world.e[3]=this.tip;},
   fly:function(f){this.D=clamp(this.D*f,X.K*.30,X.K*2.4);},
   drag:function(dx,dy,dt){if(this.g>=0||!this.held&&this.find(X.ptr.x,X.ptr.y)>=0)return;var r=X.m*.52,a=dx/r,c=dy/r;this.turn(a,c);this.w[0]=mix(this.w[0],clamp(a/max(dt,.008),-7,7),.4);this.w[1]=mix(this.w[1],clamp(c/max(dt,.008),-7,7),.4);},
   wheel:function(dx,dy){if(abs(dy)>=abs(dx)){this.to=0;this.zv=clamp(this.zv+dy*.0105,-4.5,4.5);}else this.w[0]=clamp(this.w[0]-dx*.006,-5,5);},
@@ -294,7 +294,7 @@ made.push(function(){return {deep:1,hor:1.3,spin:0,world:X.world(9),
 /* 14. a photo made of photos; every one of them is made of photos */
 function mosaic(n){return function(){return out({world:X.world(6,{z:0}),full:true,hor:1.2,spin:0,k:0,enter:function(){var w=this.world;w.a=X.mine[0]===undefined?X.draw1("river"):X.mine[0];var N=this.N=wide()?44:38;this.deal();X.img(X.cards[0],w.a);this.in=X.T+1;},
   /* which photo is in a tile (who2() in trip.js does the same sum), so the one that is clicked is the one that grows */
-  tile:function(x,y){var n=Math.imul(x,73856093)^Math.imul(y,19349663)^Math.imul(this.world.e[0],83492791);n^=n>>>13;n=Math.imul(n,1274126177);n^=n>>>16;return (n>>>0)%X.row;},
+  tile:function(x,y){var n=Math.imul(x,73856093)^Math.imul(y,19349663)^Math.imul(this.world.e[0],83492791);n^=n>>>13;n=Math.imul(n,1274126177);n^=n>>>16;return X.past((n>>>0)%X.row);},
   hold:function(x,y){var w=this.world;w.b=this.tile(x,y);w.e[1]=x+.01;w.e[2]=y+.01;},
   deal:function(){this.world.e=[1+(Math.random()*9999|0),0,0,this.N];this.hold(this.N>>1,this.N>>1);},
   tick:function(dt){var w=this.world;w.z=still()?1:ease((X.T-this.in)/1.4);if(this.t1!==undefined){var f=(X.T-this.t1)/2.6;w.q=ease(f);if(f>=1){w.a=w.b;w.q=0;this.deal();this.t1=undefined;this.in=X.T+.25;w.z=0;}}},
@@ -345,8 +345,6 @@ made.push(function(){return out(full(12,{n:2,dur:4,click:function(){this.t1=unde
 
 /* full-window ones that never settle into the same picture twice */
 function droste(){return out({world:X.world(15,{e:[R(0,90),Math.random(),0,0]}),hor:1.2,spin:0,cls:"grab",k:0,enter:function(){this.v=.24;},tick:function(dt){this.v+=((still()?0:.24)-this.v)*(1-Math.exp(-dt*.8));this.world.z+=this.v*dt;if(this.world.z<0)this.world.z+=64;},place:function(){},drag:function(dx,dy){this.v=clamp(this.v-dy*.012,-2.5,2.5);},click:function(x,y){this.v=1.9;X.sprinkle([x,y,20],12,0);}});}
-function desert(){return out({world:X.world(7,{e:[R(0,90),0,0,0]}),hor:1.2,spin:0,cls:"grab",k:0,enter:function(){own("desert");this.v=.9;},tick:function(dt){this.v+=((still()?0:.8)-this.v)*(1-Math.exp(-dt*.8));this.world.z+=this.v*dt;},
-  place:function(c,t,i){if(i>13)return;var z=((rnd(i,3)*3+X.T*.16)%3),a=i*2.4;t.p=[cos(a)*X.W*.33,sin(a*1.7)*X.H*.10,-X.K*(3-z)*.9+X.K*.3];if(c.dz!==undefined&&t.p[2]<c.dz-200)t.jump=true;c.dz=t.p[2];X.area(t,c.img,X.m*.26);t.round=1;t.w=t.h;t.al=ease(z*2);t.stiff=800;},drag:function(dx,dy){this.v=clamp(this.v-dy*.03,-5,7);},click:function(x,y,c){this.v=6;}});}
 /* a line of them that follows you anywhere */
 /* ================= places taken from Lily's boards ================= */
 /* up through the roof: paper lanterns, each lit by a photo. They were under these on the night of 50 and 86 */
@@ -561,7 +559,7 @@ function pinball(){return {cls:"point",hor:1.3,world:X.world(23,{wipe:9,e:[1.6,1
 var FQ=[qx(0),qy(PI/2),qy(PI),qy(-PI/2),qx(PI/2),qx(-PI/2)],FI=[qx(0),qy(-PI/2),qy(PI),qy(PI/2),qx(-PI/2),qx(PI/2)];
 function slerp(a,b,k){var d=a[0]*b[0]+a[1]*b[1]+a[2]*b[2]+a[3]*b[3],g=d<0?-1:1,o=[0,1,2,3].map(function(i){return a[i]+(b[i]*g-a[i])*k;}),l=Math.sqrt(o[0]*o[0]+o[1]*o[1]+o[2]*o[2]+o[3]*o[3]);return o.map(function(v){return v/l;});}
 function dice(){return {savor:true,cls:"grab",hor:1.3,world:X.world(23,{wipe:3,e:[R(0,90),0,0,1]}),spin:0,k:0,
-  enter:function(){var p=X.shuffle([82,69,79,71,56,73]);for(var i=0;i<30;i++){X.img(X.cards[i],p[i%6]);X.cards[i].lead=false;}var R0=this.R0=X.H*.45*min(1,X.W/X.H),s=this.s=R0*.335;this.o=[0,0];this.ov=[0,0];this.d=[];this.rolled=1;
+  enter:function(){var p=X.shuffle([60,69,79,71,56,73]);for(var i=0;i<30;i++){X.img(X.cards[i],p[i%6]);X.cards[i].lead=false;}var R0=this.R0=X.H*.45*min(1,X.W/X.H),s=this.s=R0*.335;this.o=[0,0];this.ov=[0,0];this.d=[];this.rolled=1;
     for(i=0;i<5;i++){var a=-2.4+(i-2)*.34,v=R(1.5,2.2)*R0;this.d.push({x:cos(a)*R0*(.70-.25*(i%2)),y:sin(a)*R0*(.70-.25*(i%2)),h:s*(1.5+i*.5),vx:-cos(a+R(-.3,.3))*v,vy:-sin(a+R(-.3,.3))*v,vh:0,q:X.ax(.6,.64,.48,R(0,6)),w:[R(-12,12),R(-12,12),R(-5,5)],f:0,keep:false,set:null,rest:false,hit:0});}},
   free:function(d){d.rest=false;d.set=null;this.rolled=1;},
   tick:function(dt){var s=this,D=this.d,P=X.ptr,R0=this.R0,S=this.s,o=this.o,ov=this.ov,lim=X.m*.17,N=5,h=min(dt,.034)/N,g=R0*7.4,mu=R0*4.6,Rw=R0*.905,rad=S*.60,roll=R0*.62,i,j;
@@ -597,7 +595,7 @@ function dice(){return {savor:true,cls:"grab",hor:1.3,world:X.world(23,{wipe:3,e
 
 /* a jukebox at sundown, with one record for every song in the songs folder. Drag a record on to the platter, or just touch it, and that song plays;
    drag it off again and the music stops. The mirrored shell on top is the way on. Nothing spins the pictures: only the lights move */
-var LABELS=[60,71,81,69,73,80,82,83,62,56];
+var LABELS=[60,71,81,69,73,80,76,78,62,56];
 function records(){return out({hor:.2,world:X.world(10),spin:0,k:0,cls:"grab",
   enter:function(){this.n=min(12,max(1,X.songs||5));this.on=X.songs?X.song():-1;this.up=this.on>=0?1:0;this.r=[];for(var i=0;i<this.n;i++){X.img(X.cards[i],LABELS[i%LABELS.length]);X.cards[i].lead=false;var h=this.on===i?this.plat():this.home(i);this.r.push({x:h[0],y:h[1]-(this.on===i?0:X.H*.7),vx:0,vy:0});}},
   box:function(){var w=wide(),h=w?min(X.H*.74,X.W*.62):min(X.H*.55,X.W*1.16),b=w?-X.H*.485:-X.H*.192;return [0,b+h/2,h];},
@@ -702,7 +700,7 @@ function hotel(){return {cls:"point",hor:1.3,world:X.world(27,{wipe:3,z:0}),spin
   click:function(x,y){var i=this.hit(x,y);if(i>=0)this.open(i);}
 };}
 
-/* bat and ball, with pictures for bricks. The bat goes where your hand goes. Some bricks let go another pearl */
+/* bat and ball, with pictures for bricks. The bat goes where your hand goes. One ball, never more */
 function bricks(){return {cls:"none",flat:true,hor:1.3,world:X.world(30,{wipe:3}),spin:0,k:0,drag:function(){},scroll:function(){},
   enter:function(){var w=wide(),W=X.W,H=X.H;this.F=min(W*.92,H*1.28);this.c=w?6:4;this.r=w?3:4;this.n=this.c*this.r;own("bricks",this.n);this.bk=[];var gx=this.F/this.c,gy=H*(w?.125:.095);for(var i=0;i<this.n;i++)this.bk.push({x:((i%this.c)+.5)*gx-this.F/2,y:H*(w?.375:.36)-(i/this.c|0)*gy,w:gx*.93,h:gy*.90,b:0});this.pw=min(this.F*.24,H*.30);this.px=0;this.r0=X.m*.019;this.b=[];this.serve=X.T+1;this.world.e[1]=this.F/2/(H/2);this.hot=0;this.tr=[];},
   ball:function(x,y,a){var v=X.H*(wide()?1.02:.88);this.b.push({x:x,y:y,vx:sin(a)*v,vy:cos(a)*v});},
@@ -729,7 +727,7 @@ function bricks(){return {cls:"none",flat:true,hor:1.3,world:X.world(30,{wipe:3}
       if(abs(nx)===1)b.x=k.x+nx*(k.w/2+r);else if(abs(ny)===1)b.y=k.y+ny*(k.h/2+r);else{b.x=hit[2]+nx*r;b.y=hit[3]+ny*r;}
       /* never so flat that it skims back and forth for ever */
       v=hyp(b.vx,b.vy);if(abs(b.vy)<v*.22){b.vy=(b.vy<0?-1:1)*v*.22;b.vx=(b.vx<0?-1:1)*v*.975;}
-      k.b=X.T;k.vx=b.vx*-.22;k.vy=abs(b.vy)*.18;X.sprinkle([k.x,k.y,40],7);if(i%5===2&&s.b.length<4)s.ball(k.x,k.y,PI+R(-.6,.6));});
+      k.b=X.T;k.vx=b.vx*-.22;k.vy=abs(b.vy)*.18;X.sprinkle([k.x,k.y,40],7);});
     var was=this.b.length;this.b=this.b.filter(function(b){return !b.dead;});if(was&&!this.b.length)this.serve=X.T+.45;if(!still())this.b.forEach(function(b){s.tr.unshift([b.x,b.y,X.T]);});this.tr=this.tr.filter(function(q){return X.T-q[2]<.16;});
     if(!this.end&&this.bk.every(function(k){return k.b;})){X.flash();won(this,1.3);}done(this);},
   place:function(c,t,i){var k=this.bk[i];if(!k)return;t.w=k.w;t.h=k.h;t.b=max(2,k.h*.035);t.p=[k.x,k.y,.4];t.jump=true;t.still=true;if(k.b){var a=X.T-k.b;if(a>1.3){t.al=0;return;}t.p=[k.x+k.vx*a,k.y+k.vy*a-a*a*X.H*1.1,50+a*160];t.q=mul(qz(a*(k.vx>0?-2.4:2.4)),qx(a*4.4));t.lit=max(0,1-a*5);}},
@@ -874,7 +872,6 @@ var ball1=at("sky",ball),strips1=at("sky",strips),rest=[
   at("glass",fun,{pics:"fun",bit:"ember",in:sh,out:sh,calm:1}),
   at("glass",shards,{pics:"shards",bit:"mirror",in:sh,out:sh,calm:1}),
   at("prints",mosaic(1),{pics:"mosaic",bit:"photo",in:function(){return [0,0,X.m*.030,1,0,1];},out:sh,calm:1}),
-  at("tunnel",desert,{pics:"desert",bit:"bubble",in:big,out:sh,calm:1}),
   at("sky2",conga,{pics:"conga",bit:"photo"}),
   at("cake",cake,{pics:"cake",bit:"pearl",in:function(){return X.cards[0];},out:sh}),
   at("sunset",rockets,{pics:"rockets",bit:"ember",rim:[1,.8,.5],out:function(s){return [s.lx||0,s.ly||0,X.m*.03];}}),

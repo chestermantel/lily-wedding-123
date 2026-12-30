@@ -38,7 +38,10 @@ var bigWait={},bigCv=null;
 function sharp(i){if(i in bigOf){bigUse[bigOf[i]]=T;return bigOf[i];}if(bigWait[i]||!bigT)return -1;bigWait[i]=1;
   fetchPic("photos/big/"+i+".jpg"+V,function(im){delete bigWait[i];var s=-1,k,old=1e9;for(k=0;k<BIG;k++){if(bigUse[k]===undefined){s=k;break;}if(bigUse[k]<old){old=bigUse[k];s=k;}}
     for(k in bigOf)if(bigOf[k]===s)delete bigOf[k];if(im.close&&im.width===BS){put3(2,s,BS,im);im.close();}else{if(!bigCv){bigCv=document.createElement("canvas");bigCv.width=bigCv.height=BS;}bigCv.getContext("2d").drawImage(im,0,0,BS,BS);put3(2,s,BS,bigCv);}mips(2);bigOf[i]=s;bigUse[s]=T;},function(){delete bigWait[i];},BS);return -1;}
-function pool(kind){var a=[],i;if(CAST[kind]){a=CAST[kind].filter(function(i){return got[i];});if(a.length)return a;}for(i=0;i<NP;i++)if(got[i]&&(kind==="booth"?i<BOOTH:kind==="other"?i>=BOOTH:true))a.push(i);if(!a.length)for(i=0;i<NP;i++)if(got[i]||!ready)a.push(i);return a;}
+/* the face-paint photos are only ever in the hall of mirrors: no other place may draw one, by set or by chance. They are P0 and the P1-1 after it, and the shaders step over them */
+var PAINT={},P0=CAST.paint[0],P1=CAST.paint.length;CAST.paint.forEach(function(i){PAINT[i]=1;});
+function row(){var n=0;while(n<NP&&got[n])n++;return Math.max(1,n>=P0+P1?n-P1:Math.min(n,P0));}
+function pool(kind){var a=[],i;if(CAST[kind]){a=CAST[kind].filter(function(i){return got[i];});if(a.length)return a;}for(i=0;i<NP;i++)if(got[i]&&!PAINT[i]&&(kind==="booth"?i<BOOTH:kind==="other"?i>=BOOTH:true))a.push(i);if(!a.length)for(i=0;i<NP;i++)if((got[i]||!ready)&&!PAINT[i])a.push(i);return a;}
 function shuffle(a){for(var i=a.length;i>1;){var j=Math.random()*i--|0,t=a[i];a[i]=a[j];a[j]=t;}return a;}
 var bag=[],bagKind="";
 /* least recently shown first, so what turns up next is always what you have gone longest without */
@@ -67,7 +70,7 @@ function solid1(o){return cut(o?"so":"sb",pm,function(f){return o?"#define SOLID
 var CARDS=[0,1,-1,29,30,32,4,7,8,10,2,3,5,6,20,21,22,23,24,26,28,31,33,35,37,38,39,40,41,42,43,44,45,46,9,25,27,36];
 function build(){if(building)return;building=true;var first=[card1(0),card1(1),card1(-1),card1(4),card1(29),card1(30),card1(32),solid1(true),solid1(false),pv,po];first.forEach(compile);
   (function wait(){if(!first.every(done))return setTimeout(wait,40);first.forEach(use);built=true;load3();if(!loading&&!(navigator.connection&&navigator.connection.saveData))fetch("photos/all-1.jpg"+V,{priority:"low"}).catch(function(){});S.redraw=true;S.wake();if(want){want=false;start();}
-    CARDS.forEach(function(m){line.push(card1(m));});for(var k=1;k<33;k++)if(k!==4&&k!==14&&k!==15)line.push(world1(k));cold=first.filter(function(o){return o!==pv&&o!==po;}).concat(line);rest1();})();}
+    CARDS.forEach(function(m){line.push(card1(m));});for(var k=1;k<33;k++)if(k!==4&&k!==7&&k!==14&&k!==15)line.push(world1(k));cold=first.filter(function(o){return o!==pv&&o!==po;}).concat(line);rest1();})();}
 /* the others, two at a time */
 function rest1(){if(S.busy())return setTimeout(rest1,120);for(var i=0,n=0;i<line.length&&n<2;){var o=line[i];if(!o.p)compile(o);if(done(o)){line.splice(i,1);continue;}i++;n++;}if(line.length)setTimeout(rest1,30);}
 function sooner(o){if(o.ok)return;var i=line.indexOf(o);if(i>0)line.splice(i,1);if(i)line.unshift(o);compile(o);}
@@ -261,11 +264,14 @@ vec3 A1(vec2 p,float px){return lay(L.z,L.w,p/vec2(asp(),1.),asp(),px);}
 vec2 mr(vec2 p){vec2 b=vec2(asp(),1.);p=p/b*.5+.5;p=1.-abs(fract(p*.5)*2.-1.);return (p*2.-1.)*b;}
 vec3 AW(float l,float b,vec2 p){float a=clamp(I[int(l+.5)].x,.7,1.55);vec2 t=p/vec2(a,1.)/clamp(asp()/a*1.3,.5,1.);t=t*.5+.5;t=1.-abs(fract(t*.5)*2.-1.);return lay(l,b,t*2.-1.,a,R.y);}
 vec3 W0(vec2 p){return AW(L.x,L.y,p);}vec3 W1(vec2 p){return AW(L.z,L.w,p);}
-float who2(vec2 id){uint n=uint(id.x)*73856093u^uint(id.y)*19349663u^uint(E.x)*83492791u;n^=n>>13;n*=1274126177u;n^=n>>16;return float(n%uint(max(NL,1.)));} /* the same sum as tile() in scenes.js */
-float who(vec2 id){return floor(h21(id+E.x)*NL*.9999);}
+float past(float i){return i<${P0}.?i:i+${P1}.;}
+float who2(vec2 id){uint n=uint(id.x)*73856093u^uint(id.y)*19349663u^uint(E.x)*83492791u;n^=n>>13;n*=1274126177u;n^=n>>16;return past(float(n%uint(max(NL,1.))));} /* the same sum as tile() in scenes.js */
+float who(vec2 id){return past(floor(h21(id+E.x)*NL*.9999));}
 mat2 rt(float a){float c=cos(a),s=sin(a);return mat2(c,s,-s,c);}
 float waves(vec2 p,out vec2 g){g=vec2(0.);float s=0.;for(int i=0;i<6;i++){if(C[i].z<0.||C[i].z>5.)continue;vec2 d=p-C[i].xy;float r=length(d)+.001,b=r-C[i].z*.95,e=exp(-b*b*22.)*exp(-C[i].z*.75);float w=sin(b*34.)*e;s+=w;g+=d/r*cos(b*34.)*e;}return s;}
 vec3 stars(vec2 p,float n){vec3 c=vec3(0.);for(int i=0;i<3;i++){vec2 g=p*(7.+float(i)*8.),id=floor(g);float h=h21(id+float(i)*17.+E.y);vec2 f=fract(g)-.5-.35*(vec2(h21(id+3.),h21(id+5.))-.5);float s=smoothstep(.10,.0,length(f))*step(1.-n,h);c+=mix(vec3(1.,.80,.76),vec3(.75,1.,.97),h21(id+9.))*s*(.55+.45*sin(T*(1.+3.*h)+h*40.));}return c;}
+float vn3(vec3 p){float i=floor(p.z),f=p.z-i;f=f*f*(3.-2.*f);return mix(vn(p.xy+i*vec2(37.,17.)),vn(p.xy+(i+1.)*vec2(37.,17.)),f);}
+float fbm3(vec3 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*vn3(p);p=vec3(mat2(1.6,1.2,-1.2,1.6)*p.xy,p.z*2.)+vec3(3.1,7.7,1.3);a*=.5;}return s;}
 bool wide1(){return asp()>1.;}
 vec3 pal(float i){return i<.5?vec3(1.,.16,.20):i<1.5?vec3(.05,.86,.80):i<2.5?vec3(1.,.80,.10):i<3.5?vec3(1.,.40,.78):i<4.5?vec3(.20,.50,1.):i<5.5?vec3(1.,.50,.08):i<6.5?vec3(.50,.92,.22):vec3(.68,.42,1.);}
 void main(){
@@ -283,8 +289,11 @@ void main(){
   else if(W==2){ /* the deep, where things glow */
     c=mix(vec3(.004,.016,.034),vec3(.012,.070,.090),smoothstep(-1.2,1.2,p.y+.4*sin(p.x*1.4+T*.1)));vec2 q=p+.35*vec2(vn(p*1.6+T*.09),vn(p*1.6+9.-T*.07));
     c+=vec3(.05,.42,.42)*pow(vn(q*2.2+vec2(T*.05,E.y)),3.)*.75+vec3(.62,.10,.22)*pow(vn(q*1.7+vec2(5.,-T*.04)),4.)*.8;c+=stars(q+vec2(0.,T*.02),.16)*.8*vec3(.55,1.,.92);}
-  else if(W==3){ /* space, in rose and lagoon */
-    vec2 q=p*(1.+Z)+M*.05;float n=fbm(q*1.5+E.y*vec2(9.,23.)),k=fbm(q*2.6+n*2.2+3.),gr=E.z>5.?length(p0-vec2(E.z-10.,E.w)):r;c=vec3(.022,.006,.024)+vec3(.55,.085,.17)*pow(n,2.4)*k*1.6+vec3(.02,.26,.28)*pow(k,3.)*1.3;c+=stars(q*1.1,.20)+vec3(1.,.72,.55)*.06/(gr*gr+.12);}
+  else if(W==3){ /* space, in rose and lagoon. With E.z over 5 it is a sphere all round you: E.x and E.w are how far round and how far over the solar system you are, so it turns with it */
+    if(E.z>5.){float gr=length(p0);vec3 d=normalize(vec3(p,-2.3/(1.+Z)));d.xy=rt(-.10)*d.xy;float a=cos(E.w),b=sin(E.w);d=vec3(d.x,a*d.y+b*d.z,a*d.z-b*d.y);a=cos(E.x);b=sin(E.x);d=vec3(a*d.x-b*d.z,d.y,a*d.z+b*d.x);
+      float n=fbm3(d*3.3+E.y*vec3(9.,23.,5.)),k=fbm3(d*5.7+n*2.2+3.);vec3 h=abs(d);vec2 q=h.x>h.y&&h.x>h.z?d.yz/d.x+vec2(11.,sign(d.x)*17.):h.y>h.z?d.xz/d.y+vec2(37.,sign(d.y)*17.):d.xy/d.z+vec2(63.,sign(d.z)*17.);
+      c=vec3(.022,.006,.024)+vec3(.55,.085,.17)*pow(n,2.4)*k*1.6+vec3(.02,.26,.28)*pow(k,3.)*1.3;c+=stars(q*2.4,.20)*1.15+vec3(1.,.72,.55)*.06/(gr*gr+.12);}
+    else{vec2 q=p*(1.+Z)+M*.05;float n=fbm(q*1.5+E.y*vec2(9.,23.)),k=fbm(q*2.6+n*2.2+3.);c=vec3(.022,.006,.024)+vec3(.55,.085,.17)*pow(n,2.4)*k*1.6+vec3(.02,.26,.28)*pow(k,3.)*1.3;c+=stars(q*1.1,.20)+vec3(1.,.72,.55)*.06/(r*r+.12);}}
   else if(W==4){ /* kaleidoscope */
     float sg=floor(6.+E.w*4.99)*2.,st=6.28318/sg,a=an+T*.05+Z*.4;a=abs(mod(a,st)-st*.5);vec2 q=vec2(cos(a),sin(a))*r;q=rt(T*.07+Z)*q*(.95+.25*sin(T*.21))+vec2(sin(T*.13)*.5+M.x*.25,cos(T*.17)*.35+M.y*.2);
     vec3 x0=W0(q*.85),x1=W1(q*.95+.1);c=mix(x0,x1,smoothstep(Q*1.6-.35,Q*1.6-.6,r*.55));c*=1.05-.18*r;c+=vec3(1.,.9,.85)*smoothstep(.012,.0,abs(a-st*.5)*r)*.18;c+=vec3(1.,.86,.80)*smoothstep(.05,0.,abs(r*.55-Q*1.6+.45))*step(.001,Q)*step(Q,.999)*.6;}
@@ -299,10 +308,6 @@ void main(){
     vec3 tg=lay(L.x,-1.,(id+.5)/N*2.-1.,asp(),N*2.6);vec3 tl=lay(ly,me*(L.w+1.)-1.,f,asp(),R.y/N*s);float lu=dot(tl,vec3(.33));
     vec3 mo=tg*(.56+.88*lu)+.12*(tl-.5);float k=(1.-smoothstep(.35,1.,Q)*me)*(1.-smoothstep(.75,1.,Q)*(1.-me)*.0);c=mix(tl,mo,.90*k);c*=mix(1.,smoothstep(-.02,.06,min(1.-abs(f.x),1.-abs(f.y))),k*.35);
     c=mix(A0(p,R.y),c,smoothstep(0.,1.,Z));}
-  else if(W==7){ /* a desert of photos under a ceiling of photos */
-    vec2 q=rt(sin(T*.11)*.16-M.x*.06)*(p-vec2(0.,M.y*.12));float z=.55/(abs(q.y)+.012);vec2 g=vec2(q.x*z*1.6+sin(T*.16)*1.4,z*1.6+Z*(q.y>0.?1.:1.25));vec2 id=floor(g)+step(0.,q.y)*37.,f=fract(g)*2.-1.;
-    float sz=R.y*.5/(z*1.6)*2.;vec3 ph=lay(who(id),-1.,f*vec2(1.,q.y>0.?-1.:1.),1.,max(1.,sz*.6));vec2 ed=1.-abs(f);c=mix(vec3(.96,.90,.86),ph,smoothstep(.05,.05+.02*z*.4+.02,min(ed.x,ed.y)));
-    float gl=pow(.5+.5*sin(T*2.2-id.x*1.3-id.y*.9),8.);c+=mix(vec3(1.,.3,.35),vec3(.1,.8,.75),step(.5,h21(id+2.)))*gl*.35;vec3 hz=mix(vec3(1.,.72,.62),vec3(.62,.10,.18),smoothstep(0.,.5,abs(q.y)));c=mix(c,hz,smoothstep(1.4,7.,z));}
   else if(W==8){ /* in the clouds */
     vec2 q=p*.8+vec2(T*.03,0.);float n=fbm(q*1.6+E.yz*5.+.6*fbm(q*2.+T*.02));float y=p.y*.5+.5;c=mix(vec3(1.,.83,.68),vec3(.86,.50,.55),smoothstep(0.,1.1,y));c=mix(c,vec3(1.,.94,.90),smoothstep(.42,.80,n)*.85);c=mix(c,vec3(.70,.36,.46),smoothstep(.52,.25,n)*.32);}
   else if(W==9){ /* mother of pearl */
@@ -634,7 +639,7 @@ void main(){vec2 p=(gl_FragCoord.xy/R-.5)*D,l=r2(-G.y)*(p-C.xy)/C.z;vec2 b=abs(l
 var V0=[0,0,1],fly=null,snap=0,snapW=0,snapH=0;
 var NC=innerWidth<700?96:136,cards=[],bits=[],on=false,leaving=false,cur=null,count=0,since=0,T=0,last=0,began=0,W=1,H=1,K=1000,m=600,ptr={x:1e5,y:1e5,vx:0,vy:0,down:false,moved:0};
 var night=0,curtain=0,back=null,spinQ=[0,0,0,1],sv=[0,.25],mine=[],shocks=[],touched=0,over=null,parts=[],prevShell=null,leftAt=0,burst0=1,wNow=null,wOld=null,clicks=[],par=[0,0];
-function card(i){return {i:i,img:i%NP,prev:0,mx:1,p:[0,0,0],v:[0,0,0],q:[0,0,0,1],w:0,h:0,t:{},round:0,dim:1,lit:0,b:0,al:1,delay:0,curl:0,wave:0,fold:0,dome:0,tint:0,ph:rnd(i,9)*6.28,up:false};}
+function card(i){return {i:i,img:i%P0,prev:0,mx:1,p:[0,0,0],v:[0,0,0],q:[0,0,0,1],w:0,h:0,t:{},round:0,dim:1,lit:0,b:0,al:1,delay:0,curl:0,wave:0,fold:0,dome:0,tint:0,ph:rnd(i,9)*6.28,up:false};}
 function img(c,i){if(on)shown[i]=Math.max(shown[i]||0,visit);if(c.img===i)return;if(c.mx>.5)c.prev=c.img;c.img=i;c.mx=c.w<3?1:0;}
 function asp(c){return INFO[c.img][0];}
 function fit(t,i,s){var a=INFO[i][0];if(a>1){t.w=s;t.h=s/a;}else{t.h=s;t.w=s*a;}}   /* s: the long side */
@@ -667,6 +672,7 @@ function step(now){
   camera(dt);sail();
   if(wNow)wNow.x=leaving?Math.max(0,wNow.x-dt*2.4):Math.min(1,wNow.x+dt*(quick?99:wNow.fade||(wNow.wipe>4?.95:1.7)));
   if(wOld){if(!wNow||leaving)wOld.x-=dt*(leaving?2.4:1.5);if(wOld.x<=0||(wNow&&wNow.x>=1&&!leaving))wOld=null;}
+  S.pov=!leaving&&cur&&cur.pov?cur:null;
   S.skip=!!((wNow&&wNow.x>=1)||(wOld&&wOld.x>=1&&!(wNow&&false)));
   if(going&&T-going>.55)next();
   if(cur&&!leaving){sv[0]*=Math.exp(-dt*1.5);sv[1]+=((quick?0:cur.spin===undefined?.2:cur.spin)-sv[1])*(1-Math.exp(-dt*1.4));spinQ=mul(mul(qx(sv[0]*dt),qy(sv[1]*dt)),spinQ);
@@ -681,7 +687,7 @@ function camera(dt){var i,k=leaving?60:7.5,d=2*Math.sqrt(k)*.86;for(i=0;i<3;i++)
   var fl=!cur||cur.full||cur.flat||cur.curtain||(wNow&&[19,23,26,22].indexOf(wNow.k)>=0),to=calm()||fl||leaving?0:count<=5?.45:1;cam.a=(cam.a||0)+(to-(cam.a||0))*(1-Math.exp(-dt*2));
   var yaw=cam.r[1]+cam.a*(par[0]*.085+.030*Math.sin(T*.23)),pit=cam.r[0]+cam.a*(-par[1]*.075+.020*Math.sin(T*.31+1)),rol=cam.r[2]+cam.a*.010*Math.sin(T*.19);cam.e=[yaw,pit,rol];cam.q=mul(mul(qz(rol),qx(pit)),qy(yaw));cam.t=[cam.x[0],cam.x[1],cam.x[2]];}
 function paint(w,cw,ch){if(!w||w.x<=0)return;var a=w.a<0?0:w.a,b=w.b<0?a:w.b;var wy=w.x<1&&!leaving&&!calm()&&w===wNow?w.wipe||0:0,ot=w===wOld&&wNow&&wNow.x<1&&!leaving&&!calm(),wv=ot?wNow.wipe||0:0,u=use(world1(w.k,wy||wv));gl.uniform2f(u.R,cw,ch);gl.uniform2f(u.M,par[0],par[1]);gl.uniform1f(u.T,calm()?20:T+w.e[0]);gl.uniform1f(u.X,w.wipe?w.x:ease(w.x));gl.uniform1f(u.Z,w.z);gl.uniform1f(u.Q,w.q);
-  var n=0;while(n<NP&&got[n])n++;gl.uniform1f(u.NL,Math.max(1,n));if(u.Y)gl.uniform1i(u.Y,wy);var ce=cur&&cur.sky&&w===cur.world?cur.sky():cam.e||[0,0,0],on1=w===wNow&&!leaving;gl.uniform4f(u.Cm,on1?ce[0]:0,on1?-ce[1]:0,on1?ce[2]*.5:0,cur&&cur.full?.5:1.5);if(u.V)gl.uniform1i(u.V,wv);gl.uniform1f(u.O,ot?wNow.x:0);gl.uniform3fv(u.Su,w.su||[0,0,0]);var vw=S.view||V0;gl.uniform3f(u.Vw,vw[0]/(H/2),vw[1]/(H/2),vw[2]);gl.uniform4f(u.E,w.e[0],w.e[1],w.e[2],w.e[3]);gl.uniform4f(u.L,a,w.a<0?-1:sharp(a),b,w.b<0?-1:sharp(b));
+  gl.uniform1f(u.NL,row());if(u.Y)gl.uniform1i(u.Y,wy);var ce=cur&&cur.sky&&w===cur.world?cur.sky():cam.e||[0,0,0],on1=w===wNow&&!leaving;gl.uniform4f(u.Cm,on1?ce[0]:0,on1?-ce[1]:0,on1?ce[2]*.5:0,cur&&cur.full?.5:1.5);if(u.V)gl.uniform1i(u.V,wv);gl.uniform1f(u.O,ot?wNow.x:0);gl.uniform3fv(u.Su,w.su||[0,0,0]);var vw=S.view||V0;gl.uniform3f(u.Vw,vw[0]/(H/2),vw[1]/(H/2),vw[2]);gl.uniform4f(u.E,w.e[0],w.e[1],w.e[2],w.e[3]);gl.uniform4f(u.L,a,w.a<0?-1:sharp(a),b,w.b<0?-1:sharp(b));
   var f=[];for(var i=0;i<6;i++){var c=clicks[i];f.push(c?c.x:0,c?c.y:0,c?T-c.t:-1);}gl.uniform3fv(u["C[0]"],f);
   gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.bindVertexArray(vb);gl.drawArrays(gl.TRIANGLES,0,3);gl.disable(gl.BLEND);}
 /* The first drawing with any program costs a moment, so each is used once, out of sight, before it is needed: a single pixel that is painted over at once. On the
@@ -896,5 +902,5 @@ spot.addEventListener("click",function(){if(!on&&!S.dragged&&!want)sing();start(
 addEventListener("load",function(){setTimeout(function(){(window.requestIdleCallback||setTimeout)(build);},1200);});
 
 window.trip={get faces(){return faces;},get bathers(){return bath;},draw:draw1,get songs(){return songs.length;},song:function(){return want1?(to1>=0?to1:track):-1;},play:play,stop:quiet,get built(){return built;},INFO:INFO,CAST:CAST,ax:ax,home:shellHome,NP:NP,BOOTH:BOOTH,calm:calm,pool:pool,shuffle:shuffle,draw1:draw1,fresh:fresh,mul:mul,qx:qx,qy:qy,qz:qz,turn:turn,look:look,clamp:clamp,ease:ease,rnd:rnd,mix:mixn,img:img,asp:asp,fit:fit,area:area,cover:cover,age:age,deal:deal,keep:keep,world:world,shock:shock,ring:ring,put:put,flash:flash,say:say,sprinkle:sprinkle,embers:embers,next:round,skip:next,onward:onward,go:go,start:start,sq:sq,SQ:SQ,sqUp:sqUp,ptr:ptr,par:par,
-  get W(){return W;},get H(){return H;},get K(){return K;},get m(){return m;},get T(){return T;},get N(){return NC;},get cards(){return cards;},get row(){var n=0;while(n<NP&&got[n])n++;return Math.max(1,n);},get mine(){return mine;},get spinQ(){return spinQ;},get over(){return over;},get cur(){return cur;},get fly(){return fly;},spotOf:spotOf,shellAt:shellAt,get on(){return on;},get ready(){return got.reduce(function(a,b){return a+b;},0);}};
+  get W(){return W;},get H(){return H;},get K(){return K;},get m(){return m;},get T(){return T;},get N(){return NC;},get cards(){return cards;},get row(){return row();},past:function(i){return i<P0?i:i+P1;},get mine(){return mine;},get spinQ(){return spinQ;},get over(){return over;},get cur(){return cur;},get fly(){return fly;},spotOf:spotOf,shellAt:shellAt,get on(){return on;},get ready(){return got.reduce(function(a,b){return a+b;},0);}};
 })();

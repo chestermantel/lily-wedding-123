@@ -35,16 +35,17 @@ The full site; its URL goes on the **formal invitation (early 2027)**. Live at *
 - **Transitions:** `hurry` in `trip.js` runs exits and flights at about double speed. Going in or out by the shell opens it (`gulp`); in the jellyfish
   scene it opens as the cursor nears (`gape`).
 - **Removed at Chester's request, don't bring back:** lava lamp, snow globe, photo bubbles, crab burrows on the beach, photo-in-a-photo, butterflies,
-  kaleidoscope, pearl-dot photo, photos or records floating in made-up shapes (knots, helixes), flamingo ring toss.
+  kaleidoscope, pearl-dot photo, photos or records floating in made-up shapes (knots, helixes), flamingo ring toss, the desert of photos (floor and ceiling of pictures with floating balls).
 - **Songs:** back, play/pause and next buttons sit at the bottom left.  every mp3 in `songs/` is a record in the jukebox scene and part of the playlist; music keeps playing
   after leaving the journey. `refresh_versions.py` renames new files and lists them in `config.js`.
   The records are labelled: title and artist for each file sit in `SONG_LABELS` in `config.js`, so add a line there with a new song.
   Two players take turns in `trip.js` and only one is ever heard: fade down, stop, then start and fade up (iPhones: no fade, one player).
 - **Pool game (2026-12-29):** a beach ball knocks invented people off inner tubes and the photo is in the ring they leave. They are Blender renders in
   `photos/swimmers.webp`, made by `redesign/models/swimmers.py` (local); raise the `?v=` in `trip.js` by hand if it changes.
-- **Galaxy:** the sun (shell) never leaves the middle. Drag or sideways scroll orbits it, up/down tilts, scroll or pinch flies in and out. No sliding sideways. **Pinball:** left/right arrow keys are the flippers. **Jigsaw:** couple photos only.
+- **Galaxy:** the sun (shell) never leaves the middle. Drag or sideways scroll orbits it, up/down tilts, scroll or pinch flies in and out. No sliding sideways.
+  The shell and the stars turn with your point of view (`pov` on the scene, read in `scene.js`; world 3 draws the sky as a sphere). **Bricks:** one ball, never more. **Pinball:** left/right arrow keys are the flippers. **Jigsaw:** couple photos only.
 - **Hotel:** a hidden-pairs game, so nothing (palms, curtain gaps) may cover or give away a window. **Shark:** always wears one of the nine crab faces, picked at random.
-  **Hall of mirrors:** only the two face-paint photos (`paint` set). **Mosaic:** 44 pictures across (38 on a phone), set by `N` in `mosaic()`; the tile clicked must be the picture that grows (`tile()` and the shader's `who2()` do the same sum, change both together).
+  **Hall of mirrors:** only the two face-paint photos (`paint` set), and no other scene may show them (`PAINT` in `trip.js` keeps them out of every draw; never list 82 or 83 by hand). **Mosaic:** 44 pictures across (38 on a phone), set by `N` in `mosaic()`; the tile clicked must be the picture that grows (`tile()` and the shader's `who2()` do the same sum, change both together).
   **Cornhole:** flick or tap; `see()` in `cornhole()` and world 32 in `trip.js` share the same camera numbers, so change both together.
 - **Focus rings:** the shell never shows one (it swells instead); the journey's buttons show one only while Tab is in use.
 - **Crab faces:** in places with crabs, one may wear a photo of Chester (33%) and another one of Mercer the dog (33%).
