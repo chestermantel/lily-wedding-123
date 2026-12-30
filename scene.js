@@ -22,10 +22,12 @@ vec3 sky(float t){ /* t: 0 horizon, 1 zenith */
   return mix(mix(a,b,smoothstep(0.,.42,t)),c,smoothstep(.4,1.15,t));}
 `;
 function sh(type,src){var s=gl.createShader(type);gl.shaderSource(s,"#version 300 es\nprecision highp float;\n"+src);gl.compileShader(s);
-  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;}
-function prog(v,f){var p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,v));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,f));gl.linkProgram(p);
+  return s;}
+function prog(v,f){var p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,v));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,f));gl.linkProgram(p);built.push(p);made.push(function(){
   if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
-  var u={},n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);for(var i=0;i<n;i++){var a=gl.getActiveUniform(p,i);u[a.name]=gl.getUniformLocation(p,a.name);}return {p:p,u:u};}
+  var n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);for(var i=0;i<n;i++){var a=gl.getActiveUniform(p,i);u[a.name]=gl.getUniformLocation(p,a.name);}});var u={};return {p:p,u:u};}
+/* the programs are all started first and only then waited for, so the browser can build them side by side */
+var made=[],built=[];
 
 var noise=(function(){var n=256,d=new Uint8Array(n*n*4),fr=function(x){return x-Math.floor(x);},h=function(x,y){x=fr((x&255)*123.34);y=fr((y&255)*456.21);var k=x*(x+45.32)+y*(y+45.32);return fr((x+k)*(y+k))*255;};
   for(var y=0;y<n;y++)for(var x=0;x<n;x++){var o=(y*n+x)*4;d[o]=h(x,y);d[o+1]=h(x+1,y);d[o+2]=h(x,y+1);d[o+3]=h(x+1,y+1);}
@@ -173,14 +175,22 @@ void main(){vec3 w=M*m.xyz,N=normalize(M*n);vec3 v=normalize(w-vec3(0,0,7.));vec
   vec2 p=C.xy+w.xy*C.z*k+q*C.z*(.10+.30*I)*step(.001,I);gl_Position=vec4(p/R*2.-1.,-w.z*.2-.05,1.);}`,
  `in vec2 q;in float I;out vec4 o;void main(){vec2 a=abs(q);float s=exp(-a.x*26.)*exp(-a.y*4.2)+exp(-a.y*26.)*exp(-a.x*4.2)+.55*exp(-dot(q,q)*38.);
   o=vec4(vec3(1.,.95,.88)*s*I*max(0.,1.-dot(q,q)),0.);}`);
+var ready=false,KP=gl.getExtension("KHR_parallel_shader_compile");
 var W=0,H=0,dpr=1,t0=performance.now(),raf=0,seen=true,tx=0,ty=0,mx=0,my=0;
 /* Size from the stage, never from the canvas itself, and never beyond the window, so it cannot grow on its own. */
-var q=1,last=0,slow=0,count=0;
+var q=1,last=0;
 function fit(){dpr=Math.min(devicePixelRatio||1,innerWidth<700?1.75:1.5)*q;
   W=Math.round(Math.min(stage.clientWidth,innerWidth)*dpr);H=Math.round(Math.min(stage.clientHeight,innerHeight*1.5)*dpr);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}}
-/* If a device can't keep up, draw at a lower resolution; if that isn't enough, hold a still frame. */
-function pace(now){var dt=now-last;last=now;if(dt>400)return true;count++;slow+=dt;if(count<40)return true;
-  var avg=slow/count;count=slow=0;if(avg<42)return true;if(q>.45){q*=.72;return true;}return avg<90;}
+/* If a device can't keep up, draw at a lower resolution, a little at a time, and go back up once it copes again. If drawing less does not make it
+   any faster (a phone saving its battery holds every page to 30 a second), the picture gets its sharpness back. If it is hopeless, hold a still frame. */
+var gaps=[],was=0,from=1,easy=0,stuck=false,worst=0,where=false;
+function pace(now){var dt=now-last;last=now;if(dt>400){gaps=[];return true;}gaps.push(dt);if(gaps.length<40)return true;
+  var lim=S.on?24:42,good=S.on?21:36;if(S.on!==where){where=S.on;gaps=[];was=0;return true;}
+  gaps.sort(function(a,b){return a-b;});var mid=gaps[20];gaps=[];
+  if(was){var better=mid<was*.9;was=0;if(!better){q=from;stuck=true;}}
+  if(mid<good){easy++;if(q<1&&easy>=8&&worst<3){easy=0;q=Math.min(1,q/.84);}return true;}
+  if(mid>lim&&!stuck&&q>.45){if(q<1||easy)worst++;easy=0;was=mid;from=q;q*=mid>42?.72:.84;return true;}
+  easy=0;return mid<90;}
 function draw(now){
   fit();if(!W||!H)return;
   var t=calm.matches?6:(now-t0)/1000+6;if(S.before)S.before(now);var c=cv.getBoundingClientRect(),s=spot.getBoundingClientRect();
@@ -201,8 +211,10 @@ function draw(now){
   X+=S.fl*rad*.035*Math.sin(t*.47);Y+=S.fl*rad*(.065*Math.sin(t*1.05)+.02*Math.sin(t*1.9+1.));
   if(!S.at&&!S.on)for(var i=0;i<9;i+=3){var mxx=M[i],myy=M[i+1];M[i]=ca*mxx-sa*myy;M[i+1]=sa*mxx+ca*myy;}
   gl.viewport(0,0,W,H);gl.disable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.clear(gl.DEPTH_BUFFER_BIT);
+  if(S.prep)S.prep();
   if(!S.skip){gl.useProgram(bg.p);gl.uniform2f(bg.u.R,W,H);gl.uniform1f(bg.u.T,t);gl.uniform1f(bg.u.H,hor);var vw=S.view||[0,0,1];gl.uniform3f(bg.u.Vw,vw[0]*dpr,vw[1]*dpr,vw[2]);gl.uniform1f(bg.u.D,S.night);gl.uniform3f(bg.u.S,X,Y,rad);gl.bindVertexArray(vaoBg);gl.drawArrays(gl.TRIANGLES,0,3);}if(S.behind)S.behind(now,W,H,dpr);
   if(S.view){X=W/2+(X-W/2)*S.view[2]+S.view[0]*dpr;Y=H/2+(Y-H/2)*S.view[2]+S.view[1]*dpr;rad*=S.view[2];}
+  S.fresh=S.burst>=1;
   if(S.burst<1){
   gl.enable(gl.DEPTH_TEST);
   [[pBody,mBody],[pTile,mTiles]].forEach(function(q){var p=q[0];gl.useProgram(p.p);gl.uniform4f(p.u.C,X,Y,rad,0);gl.uniform2f(p.u.R,W,H);gl.uniformMatrix3fv(p.u.M,false,M);gl.uniform1f(p.u.B,S.burst);if(p.u.T)gl.uniform1f(p.u.T,t);gl.bindVertexArray(q[1].v);gl.drawArrays(gl.TRIANGLES,0,q[1].n);});
@@ -221,11 +233,13 @@ function loop(now){raf=0;if(S.on||S.redraw||now-shown>30||now<moving){S.redraw=f
     if(S.held){far+=Math.abs(dx);if(far>9)S.dragged=true;if(S.dragged){S.turn+=dx*.012;S.tv=S.tv*.4+dx*.012/d*.6;S.av+=dx*.004;}}else S.av+=Math.max(-1,Math.min(1,dx*.010));});
   ["pointerup","pointercancel"].forEach(function(n){spot.addEventListener(n,function(){S.held=false;S.tv=Math.max(-26,Math.min(26,S.tv));S.twirl=performance.now()+9000;});});
 })();
-function wake(){ok=true;if(!raf)raf=requestAnimationFrame(loop);}
+function wake(){ok=true;if(ready&&!raf)raf=requestAnimationFrame(loop);}
 addEventListener("pointermove",function(e){if(e.pointerType==="touch")return;tx=e.clientX/innerWidth*2-1;ty=e.clientY/innerHeight*2-1;},{passive:true});
 addEventListener("resize",wake);document.addEventListener("visibilitychange",wake);calm.addEventListener("change",wake);
 new IntersectionObserver(function(e){seen=e[0].isIntersecting;if(seen)wake();}).observe(cv);
 new ResizeObserver(wake).observe(stage);
 cv.addEventListener("webglcontextlost",function(){stage.classList.add("still");});
-wake();
+/* the page is up and usable while the graphics chip gets ready; the scene appears the moment it is */
+cv.style.visibility="hidden";
+(function wait(){if(KP&&!built.every(function(p){return gl.getProgramParameter(p,KP.COMPLETION_STATUS_KHR);}))return setTimeout(wait,16);made.forEach(function(f){f();});ready=true;cv.style.visibility="";t0=performance.now();S.twirl=t0+4200;wake();})();
 })();

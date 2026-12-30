@@ -10,10 +10,12 @@ function one(a){return a[Math.random()*a.length|0];}
 function wide(){return X.W>X.H*.9;}
 function still(){return X.calm();}
 function wob(f,p){return still()?0:sin(X.T*f+(p||0));}
-function pts(draw,n){ /* n spots spread evenly over a drawn shape, in units of its height */
+var PTS=[];
+function pts(draw,n){ /* n spots spread evenly over a drawn shape, in units of its height. Each shape is only worked out once */
+  for(var c1=0;c1<PTS.length;c1++)if(PTS[c1][0]===draw&&PTS[c1][1]===n)return X.shuffle(PTS[c1][2].slice()).slice(0,n);
   var c=document.createElement("canvas"),w=c.width=480,h=c.height=240,x=c.getContext("2d",{willReadFrequently:true}),st=16,out=[];x.fillStyle="#000";x.textAlign="center";x.textBaseline="middle";draw(x,w,h);
   var d=x.getImageData(0,0,w,h).data;while(st>2){out=[];for(var j=0,r=0;j<h;j+=st*.87,r++)for(var i=(r%2)*st/2;i<w;i+=st)if(d[((j|0)*w+(i|0))*4+3]>120)out.push([(i-w/2)/h*2,-(j-h/2)/h*2]);if(out.length>=n)break;st-=.5;}
-  return X.shuffle(out).slice(0,n);}
+  PTS.push([draw,n,out.slice()]);return X.shuffle(out).slice(0,n);}
 var SHAPES={
   KL:function(x,w,h){x.font="190px Sail, serif";x.fillText("K&L",w/2,h/2+8,w-10);},
   heart:function(x,w,h){x.translate(w/2,h*.56);x.beginPath();for(var a=0;a<TAU;a+=.05)x.lineTo(6.6*16*pow(sin(a),3)*1.02,-6.6*(13*cos(a)-5*cos(2*a)-2*cos(3*a)-cos(4*a)));x.fill();},
@@ -824,10 +826,10 @@ function deck(){var a=X.shuffle(rest.slice()),o=[],l=was;while(a.length){var k=-
 function hand(a,b){var A=a.at,B=b.at,w=[];if(A.out)w.push("in","in");if(B.in)w.push("out","out");if(A.out&&B.in)w.push("match");if(!w.length)w=["in"];var v=w.filter(function(x){return x!==how;});how=one(v.length&&Math.random()<.8?v:w);
   return {how:how,f:A.out,g:B.in,tw:how==="out"?B.tw:A.tw,rim:how==="out"?B.rim:A.rim,bit:Math.random()<.2?"photo":how==="out"?B.bit:A.bit||B.bit};}
 var parts1=["sky","sea","beach","club","garden"],BIT={sky:"ember",sea:"bubble",beach:"star",club:"mirror",garden:"flower"};
-window.tripScenes={reset:function(){was=strips1;seen=[];how="";form.last=[];line=[ball1,strips1].concat(deck());was=null;},
+window.tripScenes={peek:function(){var m=line[0];if(!m)return 0;m.pre=m.pre||m();return m.pre.world?m.pre.world.k:0;},reset:function(){was=strips1;seen=[];how="";form.last=[];line=[ball1,strips1].concat(deck());was=null;},
   next:function(){if(!line.length){seen=[was].concat(seen).slice(0,12);line=deck();
       for(var i=4;i<line.length;i+=5){while(i<line.length&&(line[i].at.calm||line[i-1].at.calm))i++;if(i<line.length)line.splice(i,0,(function(z){return at("form"+i,function(){return form(places[z]);},{bit:BIT[z],calm:1,out:sh});})(one(parts1)));}}
-    var m=line.shift(),s=m();if(s.world&&!s.world.wipe)s.world.wipe=3;if(was&&was!==ball1)s.via=hand(was,m);was=m;seen.unshift(m);if(seen.length>12)seen.pop();s.nm=m;return s;},
+    var m=line.shift(),s=m.pre||m();m.pre=null;if(s.world&&!s.world.wipe)s.world.wipe=3;if(was&&was!==ball1)s.via=hand(was,m);was=m;seen.unshift(m);if(seen.length>12)seen.pop();s.nm=m;return s;},
   worn:function(){var o={};worn(o,0,6);return o.fc;},
   made:[ball1,strips1].concat(rest),after:function(i){was=window.tripScenes.made[i];},put:function(i){line.unshift(window.tripScenes.made[i]);}};
 })();
