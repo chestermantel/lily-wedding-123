@@ -30,6 +30,8 @@ The full site; its URL goes on the **formal invitation (early 2027)**. Live at *
   world is still one `else if(W==n){` block starting on its own line with two spaces (raise the `k<33` loop in `build()`); a new card material goes in `CARDS`.
 - **Photos by game (2026-12-29):** `cast.js` sorts every photo into ten sets that don't overlap; `PICS` in `scenes.js` says which game shows
   which. Least recently shown come first, and neighbours in the order don't share a set. No booth pictures on the cake. A new scene needs a `PICS` line and `pics:` in its `at(...)`.
+- **Tab changes (2026-12-29):** the canvas keeps its full height and slides (`fit()` in `scene.js`); never resize it per frame, that is what made tabs choppy.
+  Background work for the journey must go through `calmly()` / `S.busy()` so it waits while a tab moves or the menu is in use.
 - **Transitions:** `hurry` in `trip.js` runs exits and flights at about double speed. Going in or out by the shell opens it (`gulp`); in the jellyfish
   scene it opens as the cursor nears (`gape`).
 - **Removed at Chester's request, don't bring back:** lava lamp, snow globe, photo bubbles, crab burrows on the beach, photo-in-a-photo, butterflies,
@@ -42,7 +44,7 @@ The full site; its URL goes on the **formal invitation (early 2027)**. Live at *
   `photos/swimmers.webp`, made by `redesign/models/swimmers.py` (local); raise the `?v=` in `trip.js` by hand if it changes.
 - **Galaxy:** the sun (shell) never leaves the middle. Drag or sideways scroll orbits it, up/down tilts, scroll or pinch flies in and out. No sliding sideways. **Pinball:** left/right arrow keys are the flippers. **Jigsaw:** couple photos only.
 - **Hotel:** a hidden-pairs game, so nothing (palms, curtain gaps) may cover or give away a window. **Shark:** always wears one of the nine crab faces, picked at random.
-  **Hall of mirrors:** only the two face-paint photos (`paint` set). **Mosaic:** 44 pictures across (38 on a phone), set by `N` in `mosaic()`.
+  **Hall of mirrors:** only the two face-paint photos (`paint` set). **Mosaic:** 44 pictures across (38 on a phone), set by `N` in `mosaic()`; the tile clicked must be the picture that grows (`tile()` and the shader's `who2()` do the same sum, change both together).
   **Cornhole:** flick or tap; `see()` in `cornhole()` and world 32 in `trip.js` share the same camera numbers, so change both together.
 - **Focus rings:** the shell never shows one (it swells instead); the journey's buttons show one only while Tab is in use.
 - **Crab faces:** in places with crabs, one may wear a photo of Chester (33%) and another one of Mercer the dog (33%).

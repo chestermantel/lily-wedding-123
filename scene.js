@@ -184,10 +184,13 @@ void main(){vec3 l=m.xyz,nn=n;if(Q!=0.){float cq=cos(Q),sq=sin(Q);l=vec3(l.x,-1.
   o=vec4(vec3(1.,.95,.88)*s*I*max(0.,1.-dot(q,q)),0.);}`);
 var ready=false,KP=gl.getExtension("KHR_parallel_shader_compile");
 var W=0,H=0,dpr=1,t0=performance.now(),raf=0,seen=true,tx=0,ty=0,mx=0,my=0;
-/* Size from the stage, never from the canvas itself, and never beyond the window, so it cannot grow on its own. */
-var q=1,last=0;
-function fit(){dpr=Math.min(devicePixelRatio||1,innerWidth<700?1.75:1.5)*q;
-  W=Math.round(Math.min(stage.clientWidth,innerWidth)*dpr);H=Math.round(Math.min(stage.clientHeight,innerHeight*1.5)*dpr);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}}
+/* The canvas is always as tall as the view on Home. Making a new drawing surface is slow, so when the stage grows or shrinks between tabs the same one just
+   slides: its bottom edge stays on the stage's, the stage hides the rest, and only the bottom H rows are drawn. It is only remade for a new window size. */
+var q=1,last=0,tall=0,wide=0,vh=0,slid=null;
+function fit(){dpr=Math.min(devicePixelRatio||1,innerWidth<700?1.75:1.5)*q;var w=Math.min(stage.clientWidth,innerWidth);vh=Math.round(Math.min(stage.clientHeight,innerHeight*1.5));
+  var need=Math.max(vh,innerHeight);if(w!==wide||need>tall||need<tall*.8){wide=w;tall=need;cv.style.height=tall+"px";}
+  W=Math.round(w*dpr);H=Math.round(vh*dpr);var h=Math.round(tall*dpr);if(cv.width!==W||cv.height!==h){cv.width=W;cv.height=h;}
+  if(slid!==vh-tall){slid=vh-tall;cv.style.transform="translateY("+slid+"px)";}}
 /* If a device can't keep up, draw at a lower resolution, a little at a time, and go back up once it copes again. If drawing less does not make it
    any faster (a phone saving its battery holds every page to 30 a second), the picture gets its sharpness back. If it is hopeless, hold a still frame. */
 var gaps=[],was=0,from=1,easy=0,stuck=false,worst=0,where=false;
@@ -200,7 +203,7 @@ function pace(now){var dt=now-last;last=now;if(dt>400){gaps=[];return true;}gaps
   easy=0;return mid<90;}
 function draw(now){
   fit();if(!W||!H)return;
-  var t=calm.matches?6:(now-t0)/1000+6;if(S.before)S.before(now);var c=cv.getBoundingClientRect(),s=spot.getBoundingClientRect();
+  var t=calm.matches?6:(now-t0)/1000+6;if(S.before)S.before(now);var c=stage.getBoundingClientRect(),s=spot.getBoundingClientRect();
   mx+=(tx-mx)*.045;my+=(ty-my)*.045;
   var dt=Math.min(.05,Math.max(.001,(now-(S.t0||now))/1000));S.t0=now;
   if(!calm.matches&&!S.on){ /* it floats: rocks a little, and every so often rolls over by itself */
@@ -223,7 +226,7 @@ function draw(now){
   X+=S.fl*rad*.035*Math.sin(t*.47);Y+=S.fl*rad*(.065*Math.sin(t*1.05)+.02*Math.sin(t*1.9+1.));
   if(!S.at&&!S.on)for(var i=0;i<9;i+=3){var mxx=M[i],myy=M[i+1];M[i]=ca*mxx-sa*myy;M[i+1]=sa*mxx+ca*myy;}
   gl.viewport(0,0,W,H);gl.disable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.clear(gl.DEPTH_BUFFER_BIT);
-  if(S.prep)S.prep();
+  if(S.prep)S.prep(W,H);
   var house=S.house&&S.house(now,W,H);
   if(!S.skip&&!(house&&house.over)){gl.useProgram(bg.p);gl.uniform2f(bg.u.R,W,H);gl.uniform1f(bg.u.T,t);gl.uniform1f(bg.u.H,hor);var vw=S.view||[0,0,1];gl.uniform3f(bg.u.Vw,vw[0]*dpr,vw[1]*dpr,vw[2]);gl.uniform1f(bg.u.D,S.night);gl.uniform3f(bg.u.S,X,Y,rad);gl.bindVertexArray(vaoBg);gl.drawArrays(gl.TRIANGLES,0,3);}if(house)house.draw();if(S.behind)S.behind(now,W,H,dpr);
   if(S.view){X=W/2+(X-W/2)*S.view[2]+S.view[0]*dpr;Y=H/2+(Y-H/2)*S.view[2]+S.view[1]*dpr;rad*=S.view[2];}
@@ -241,7 +244,11 @@ function draw(now){
 S.noise=noise;S.gl=gl;S.prog=prog;S.REF=REF;S.calm=calm;S.wake=wake;
 var shown=0,ok=true,moving=0;
 document.addEventListener("click",function(e){if(e.target.closest('a[href^="#"]'))moving=performance.now()+1100;});
-function loop(now){raf=0;if(S.on||S.redraw||now-shown>30||now<moving){S.redraw=false;ok=pace(now);draw(now);shown=now;}if((ok||S.on)&&(seen||S.on)&&!document.hidden&&(!calm.matches||S.on)&&!raf)raf=requestAnimationFrame(loop);}
+/* Getting the journey ready is heavy. It waits while a tab is changing or the menu is in use, so it never lands in the middle of a move. */
+var quiet=0;function hush(){quiet=performance.now()+900;}["pointerover","pointermove","pointerdown","focusin"].forEach(function(n){bar.addEventListener(n,hush,{passive:true});});
+addEventListener("popstate",function(){if(!S.on)moving=performance.now()+1100;});
+S.busy=function(){var n=performance.now();return !S.on&&(n<moving||n<quiet);};
+function loop(now){raf=0;if(S.on||S.redraw||now-shown>30||now<moving){S.redraw=false;if(now<moving&&!S.on){gaps=[];last=now;ok=true;}else ok=pace(now);draw(now);shown=now;}if((ok||S.on)&&(seen||S.on)&&!document.hidden&&(!calm.matches||S.on)&&!raf)raf=requestAnimationFrame(loop);}
 /* push it, spin it */
 (function(){var lx=0,lt=0,far=0;
   spot.addEventListener("pointerdown",function(e){S.held=true;S.dragged=false;far=0;lx=e.clientX;lt=e.timeStamp;try{spot.setPointerCapture(e.pointerId);}catch(_){}} );

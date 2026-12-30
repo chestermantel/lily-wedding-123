@@ -23,18 +23,19 @@ address{font-style:normal}
 .bar nav a{color:var(--ox);text-decoration:none;font-size:1.1875rem;font-weight:500;padding:.55rem 0;background:linear-gradient(currentColor,currentColor) 0 calc(100% - .42rem)/0 1.5px no-repeat;transition:background-size .25s}
 .bar nav a:hover,.bar nav a[aria-current]{background-size:100% 1.5px}
 
+@property --horizon{syntax:"<number>";inherits:true;initial-value:.8}
 /* The stage: full height on Home, a shorter view of the same scene on every other tab */
-.stage{--horizon:.80;position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#f3b5a8;transition:height .9s cubic-bezier(.6,0,.2,1),min-height .9s cubic-bezier(.6,0,.2,1)}
+.stage{--horizon:.80;position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#f3b5a8;transition:height .9s cubic-bezier(.6,0,.2,1),min-height .9s cubic-bezier(.6,0,.2,1),--horizon .9s cubic-bezier(.6,0,.2,1)}
 #scene{position:absolute;inset:0;width:100%;height:100%}
 .still{background:url(sea.jpg) 50% 78%/cover}.still #scene{display:none!important}
 #spot:focus,#spot:focus-visible{outline:none}.trip:not(.tabbed) :focus-visible{outline:none}
 #spot{border:0;padding:0;background:none;border-radius:50%;cursor:grab;-webkit-tap-highlight-color:transparent;position:absolute;left:50%;top:34.5%;width:min(35vh,66vw);touch-action:pan-y;aspect-ratio:1;transform:translate(-50%,-50%);transition:left .9s cubic-bezier(.6,0,.2,1),top .9s cubic-bezier(.6,0,.2,1),width .9s cubic-bezier(.6,0,.2,1)}
-.hello{position:absolute;left:0;right:0;top:53.5%;text-align:center;color:var(--ox);transition:opacity .35s .35s}
+.hello{position:absolute;left:0;right:0;top:53.5%;text-align:center;color:var(--ox);transition:opacity .35s .35s;will-change:opacity}
 .hello h1{font-size:clamp(4rem,min(10.4vw,17.5vh),10.5rem);line-height:1.04}
 .hello p{font-size:clamp(1.25rem,2.7vh,1.625rem);font-weight:500;margin-top:.35em}
 .hello strong{font-weight:700;white-space:nowrap}
 .still #spot{display:none}
-.title{position:absolute;left:var(--edge);bottom:31%;font-size:clamp(3.4rem,8vw,7rem);line-height:1;opacity:0;transition:opacity .35s}
+.title{position:absolute;left:var(--edge);bottom:31%;font-size:clamp(3.4rem,8vw,7rem);line-height:1;opacity:0;transition:opacity .35s;will-change:opacity}
 body:not([data-tab=home]) .stage{--horizon:.76;height:min(52vh,470px);min-height:330px}
 body:not([data-tab=home]) #spot{left:calc(100% - var(--edge) - 130px);top:54%;width:205px}
 body:not([data-tab=home]) .hello{opacity:0;visibility:hidden;transition:none}

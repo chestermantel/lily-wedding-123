@@ -20,17 +20,19 @@ function mips(unit){gl.activeTexture(gl.TEXTURE0+unit);gl.generateMipmap(gl.TEXT
 /* a picture, unpacked away from the main thread where the browser can, so nothing on screen stutters */
 function fetchPic(url,ok,no,size){function old(){var im=new Image();im.onload=function(){ok(im);};im.onerror=no;im.src=url;}if(!window.createImageBitmap||!window.fetch)return old();
   fetch(url).then(function(r){if(!r.ok)throw 0;return r.blob();}).then(function(b){return size?createImageBitmap(b,{resizeWidth:size,resizeHeight:size,resizeQuality:"medium"}):createImageBitmap(b);}).then(function(m){ok(m);},old);}
+/* f, once nothing is moving on the front page */
+function calmly(f,ms){setTimeout(function go(){if(S.busy())return setTimeout(go,120);f();},ms||0);}
 function load(){if(loading)return;loading=true;build();var c=innerWidth<700?256:384;small=arr(1,c,NX);bigT=arr(2,BS,BIG);paintSprites();
   var cv=document.createElement("canvas"),x=cv.getContext("2d",{willReadFrequently:true});cv.width=cv.height=c;
   (function sheet(n){if((n-1)*PER>=NP){
     /* last of all, nine faces that only crabs and the shark wear: four of Chester, then five of Mercer the dog. They are in no cast, so they turn up nowhere else */
-    fetchPic("photos/crabs.jpg?v=2",function(fc){for(var j=0;j<9;j++){x.drawImage(fc,j%5*384,(j/5|0)*384,384,384,0,0,c,c);put3(1,NP+j,c,cv);}mips(1);faces=1;if(fc.close)fc.close();bathers();},bathers);return;}fetchPic("photos/all-"+n+".jpg"+V,function(im){var k=(n-1)*PER,from=k,end=Math.min(NP,n*PER);
-    (function some(){for(var j=0;j<3&&k<end;j++,k++){var q=k-from;x.drawImage(im,q%7*512,(q/7|0)*512,512,512,0,0,c,c);put3(1,k,c,cv);}
-      if(k<end)return setTimeout(some,8);
-      mips(1);for(j=from;j<end;j++)got[j]=1;ready=1;if(im.close)im.close();sheet(n+1);})();},function(){sheet(n+1);});})(1);}
+    fetchPic("photos/crabs.jpg?v=2",function(fc){calmly(function(){for(var j=0;j<9;j++){x.drawImage(fc,j%5*384,(j/5|0)*384,384,384,0,0,c,c);put3(1,NP+j,c,cv);}mips(1);faces=1;if(fc.close)fc.close();bathers();});},bathers);return;}fetchPic("photos/all-"+n+".jpg"+V,function(im){var k=(n-1)*PER,from=k,end=Math.min(NP,n*PER);
+    calmly(function some(){for(var j=0;j<3&&k<end;j++,k++){var q=k-from;x.drawImage(im,q%7*512,(q/7|0)*512,512,512,0,0,c,c);put3(1,k,c,cv);}
+      if(k<end)return calmly(some,8);
+      calmly(function(){mips(1);for(j=from;j<end;j++)got[j]=1;ready=1;if(im.close)im.close();calmly(function(){sheet(n+1);});});});},function(){sheet(n+1);});})(1);}
 /* six people who have made themselves comfortable in the pool, three ways each: lounging, flying, and in the water (redesign/models/swimmers.py) */
 var bath=0;function bathers(){fetchPic("photos/swimmers.webp?v=1",function(im){var c=innerWidth<700?256:384,cv=document.createElement("canvas"),x=cv.getContext("2d",{willReadFrequently:true}),k=0;cv.width=cv.height=c;arr(7,c,18);
-  (function some(){for(var j=0;j<3&&k<18;j++,k++){x.clearRect(0,0,c,c);x.drawImage(im,(k/3|0)*384,k%3*384,384,384,0,0,c,c);put3(7,k,c,cv);}if(k<18)return setTimeout(some,12);mips(7);bath=1;if(im.close)im.close();})();},function(){});}
+  calmly(function some(){for(var j=0;j<3&&k<18;j++,k++){x.clearRect(0,0,c,c);x.drawImage(im,(k/3|0)*384,k%3*384,384,384,0,0,c,c);put3(7,k,c,cv);}if(k<18)return calmly(some,12);mips(7);bath=1;if(im.close)im.close();});},function(){});}
 /* a sharper copy of a photo, fetched only when it is about to be shown large */
 var bigWait={},bigCv=null;
 function sharp(i){if(i in bigOf){bigUse[bigOf[i]]=T;return bigOf[i];}if(bigWait[i]||!bigT)return -1;bigWait[i]=1;
@@ -67,7 +69,7 @@ function build(){if(building)return;building=true;var first=[card1(0),card1(1),c
   (function wait(){if(!first.every(done))return setTimeout(wait,40);first.forEach(use);built=true;load3();if(!loading&&!(navigator.connection&&navigator.connection.saveData))fetch("photos/all-1.jpg"+V,{priority:"low"}).catch(function(){});S.redraw=true;S.wake();if(want){want=false;start();}
     CARDS.forEach(function(m){line.push(card1(m));});for(var k=1;k<33;k++)if(k!==4&&k!==14&&k!==15)line.push(world1(k));cold=first.filter(function(o){return o!==pv&&o!==po;}).concat(line);rest1();})();}
 /* the others, two at a time */
-function rest1(){for(var i=0,n=0;i<line.length&&n<2;){var o=line[i];if(!o.p)compile(o);if(done(o)){line.splice(i,1);continue;}i++;n++;}if(line.length)setTimeout(rest1,30);}
+function rest1(){if(S.busy())return setTimeout(rest1,120);for(var i=0,n=0;i<line.length&&n<2;){var o=line[i];if(!o.p)compile(o);if(done(o)){line.splice(i,1);continue;}i++;n++;}if(line.length)setTimeout(rest1,30);}
 function sooner(o){if(o.ok)return;var i=line.indexOf(o);if(i>0)line.splice(i,1);if(i)line.unshift(o);compile(o);}
 
 /* ---- cards ---- */
@@ -259,6 +261,7 @@ vec3 A1(vec2 p,float px){return lay(L.z,L.w,p/vec2(asp(),1.),asp(),px);}
 vec2 mr(vec2 p){vec2 b=vec2(asp(),1.);p=p/b*.5+.5;p=1.-abs(fract(p*.5)*2.-1.);return (p*2.-1.)*b;}
 vec3 AW(float l,float b,vec2 p){float a=clamp(I[int(l+.5)].x,.7,1.55);vec2 t=p/vec2(a,1.)/clamp(asp()/a*1.3,.5,1.);t=t*.5+.5;t=1.-abs(fract(t*.5)*2.-1.);return lay(l,b,t*2.-1.,a,R.y);}
 vec3 W0(vec2 p){return AW(L.x,L.y,p);}vec3 W1(vec2 p){return AW(L.z,L.w,p);}
+float who2(vec2 id){uint n=uint(id.x)*73856093u^uint(id.y)*19349663u^uint(E.x)*83492791u;n^=n>>13;n*=1274126177u;n^=n>>16;return float(n%uint(max(NL,1.)));} /* the same sum as tile() in scenes.js */
 float who(vec2 id){return floor(h21(id+E.x)*NL*.9999);}
 mat2 rt(float a){float c=cos(a),s=sin(a);return mat2(c,s,-s,c);}
 float waves(vec2 p,out vec2 g){g=vec2(0.);float s=0.;for(int i=0;i<6;i++){if(C[i].z<0.||C[i].z>5.)continue;vec2 d=p-C[i].xy;float r=length(d)+.001,b=r-C[i].z*.95,e=exp(-b*b*22.)*exp(-C[i].z*.75);float w=sin(b*34.)*e;s+=w;g+=d/r*cos(b*34.)*e;}return s;}
@@ -292,7 +295,7 @@ void main(){
     c=mix(mix(vec3(.94,.86,.82),vec3(.20,.62,.60),step(.7,h21(id+3.))),ph,bd);float fog=smoothstep(.05,.62,rr);c=mix(vec3(1.,.74,.66),c,fog);c=mix(c,vec3(.30,.03,.10),.45*(1.-smoothstep(.15,.9,rr))*fog);c*=.80+.35*smoothstep(0.,1.4,rr);}
   else if(W==6){ /* a photo made of photos; each one is made of photos */
     float N=max(E.w,8.),s=pow(N,Q);vec2 b=vec2(asp(),1.),F0=(floor(E.yz)+.5)/N*2.-1.;vec2 t=p/b;t=F0*(1.-1./s)*(N/(N-1.)) + t/s;t=mix(t,F0+p/b/N,smoothstep(.9,1.,Q));
-    vec2 g=(t*.5+.5)*N,id=floor(g),f=fract(g)*2.-1.;float me=step(length(id-floor(E.yz)),.1);float ly=mix(who(id),L.z,me);vec3 av=textureLod(A,vec3(0.),0.).rgb;
+    vec2 g=(t*.5+.5)*N,id=floor(g),f=fract(g)*2.-1.;float me=step(length(id-floor(E.yz)),.1);float ly=mix(who2(id),L.z,me);vec3 av=textureLod(A,vec3(0.),0.).rgb;
     vec3 tg=lay(L.x,-1.,(id+.5)/N*2.-1.,asp(),N*2.6);vec3 tl=lay(ly,me*(L.w+1.)-1.,f,asp(),R.y/N*s);float lu=dot(tl,vec3(.33));
     vec3 mo=tg*(.56+.88*lu)+.12*(tl-.5);float k=(1.-smoothstep(.35,1.,Q)*me)*(1.-smoothstep(.75,1.,Q)*(1.-me)*.0);c=mix(tl,mo,.90*k);c*=mix(1.,smoothstep(-.02,.06,min(1.-abs(f.x),1.-abs(f.y))),k*.35);
     c=mix(A0(p,R.y),c,smoothstep(0.,1.,Z));}
@@ -686,19 +689,19 @@ function paint(w,cw,ch){if(!w||w.x<=0)return;var a=w.a<0?0:w.a,b=w.b<0?a:w.b;var
 var ready1=null,beat=0;
 function prep(o){if(o.warm)return true;if(!o.ok){sooner(o);if(!done(o))return false;}
   var solidOne=o===cuts.so||o===cuts.sb,world9=o.v===pw.v;if(solidOne&&!m3)return false;use(o);
-  if(world9){gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.viewport(0,0,1,1);gl.bindVertexArray(vb);gl.drawArrays(gl.TRIANGLES,0,3);gl.viewport(0,0,gl.drawingBufferWidth,gl.drawingBufferHeight);}
+  if(world9){gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.viewport(0,0,1,1);gl.bindVertexArray(vb);gl.drawArrays(gl.TRIANGLES,0,3);gl.viewport(0,0,W0r,H0r);}
   else{if(!ready1){ready1=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,ready1);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(F),gl.STATIC_DRAW);}
     var M=MESH.slab,l0=solidOne?4:1;gl.bindVertexArray(solidOne?mvao.slab:vao);gl.bindBuffer(gl.ARRAY_BUFFER,ready1);for(var i=0;i<7;i++)gl.vertexAttribPointer(l0+i,4,gl.FLOAT,false,F*4,i*16);
     if(o!==cuts.so){gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);}if(solidOne)gl.drawElementsInstanced(gl.TRIANGLES,M[3],gl.UNSIGNED_SHORT,M[2],1);else gl.drawElementsInstanced(gl.TRIANGLES,6,gl.UNSIGNED_SHORT,idx*2,1);}
   gl.disable(gl.BLEND);gl.bindVertexArray(null);o.warm=true;return true;}
-function warm(){if(!built)return;if(!cold.length&&!on){if(!loading&&m3&&!(navigator.connection&&navigator.connection.saveData))load();return;}beat++;var i,k;
+function warm(w,h){W0r=w;H0r=h;if(!built||S.busy())return;if(!cold.length&&!on){if(!loading&&m3&&!(navigator.connection&&navigator.connection.saveData))load();return;}beat++;var i,k;
   if(on){if(fly||leaving||!wNow&&cur&&cur.world||wNow&&wNow.x<1||age()<1.2||beat%4)return;
     k=window.tripScenes.peek&&window.tripScenes.peek();if(k&&!world1(k).warm){prep(world1(k));return;}
     if(beat%16||age()<2)return;}
   else if(beat%3)return;
   while(cold.length&&cold[0].warm)cold.shift();for(i=0;i<cold.length&&i<4;i++)if(prep(cold[i])){cold.splice(i,1);return;}}
 S.prep=warm;
-function behind(now,cw,ch){if(!on||!ready)return;if(wOld)paint(wOld,cw,ch);if(wNow)paint(wNow,cw,ch);
+var W0r=1,H0r=1;function behind(now,cw,ch){if(!on||!ready)return;if(wOld)paint(wOld,cw,ch);if(wNow)paint(wNow,cw,ch);
   if(rear.length&&cur&&cur.far&&!leaving){gl.viewport(0,0,cw,ch);gl.disable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);batch(rear);gl.disable(gl.BLEND);}else rear=[];}
 /* in a place with a far(), whatever is further off than the shell is drawn before it, so the shell really hides it (from the frame before, which nobody can tell) */
 var rear=[];
@@ -893,5 +896,5 @@ spot.addEventListener("click",function(){if(!on&&!S.dragged&&!want)sing();start(
 addEventListener("load",function(){setTimeout(function(){(window.requestIdleCallback||setTimeout)(build);},1200);});
 
 window.trip={get faces(){return faces;},get bathers(){return bath;},draw:draw1,get songs(){return songs.length;},song:function(){return want1?(to1>=0?to1:track):-1;},play:play,stop:quiet,get built(){return built;},INFO:INFO,CAST:CAST,ax:ax,home:shellHome,NP:NP,BOOTH:BOOTH,calm:calm,pool:pool,shuffle:shuffle,draw1:draw1,fresh:fresh,mul:mul,qx:qx,qy:qy,qz:qz,turn:turn,look:look,clamp:clamp,ease:ease,rnd:rnd,mix:mixn,img:img,asp:asp,fit:fit,area:area,cover:cover,age:age,deal:deal,keep:keep,world:world,shock:shock,ring:ring,put:put,flash:flash,say:say,sprinkle:sprinkle,embers:embers,next:round,skip:next,onward:onward,go:go,start:start,sq:sq,SQ:SQ,sqUp:sqUp,ptr:ptr,par:par,
-  get W(){return W;},get H(){return H;},get K(){return K;},get m(){return m;},get T(){return T;},get N(){return NC;},get cards(){return cards;},get mine(){return mine;},get spinQ(){return spinQ;},get over(){return over;},get cur(){return cur;},get fly(){return fly;},spotOf:spotOf,shellAt:shellAt,get on(){return on;},get ready(){return got.reduce(function(a,b){return a+b;},0);}};
+  get W(){return W;},get H(){return H;},get K(){return K;},get m(){return m;},get T(){return T;},get N(){return NC;},get cards(){return cards;},get row(){var n=0;while(n<NP&&got[n])n++;return Math.max(1,n);},get mine(){return mine;},get spinQ(){return spinQ;},get over(){return over;},get cur(){return cur;},get fly(){return fly;},spotOf:spotOf,shellAt:shellAt,get on(){return on;},get ready(){return got.reduce(function(a,b){return a+b;},0);}};
 })();

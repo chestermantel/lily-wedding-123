@@ -292,10 +292,14 @@ made.push(function(){return {deep:1,hor:1.3,spin:0,world:X.world(9),
 };});
 
 /* 14. a photo made of photos; every one of them is made of photos */
-function mosaic(n){return function(){return out({world:X.world(6,{z:0}),full:true,hor:1.2,spin:0,k:0,enter:function(){var w=this.world;w.a=X.mine[0]===undefined?X.draw1("river"):X.mine[0];w.b=X.draw1("river");var N=this.N=wide()?44:38;w.e=[R(0,90),N>>1,N>>1,N];X.img(X.cards[0],w.a);this.in=X.T+1;},
-  tick:function(dt){var w=this.world;w.z=still()?1:ease((X.T-this.in)/1.4);if(this.t1!==undefined){var f=(X.T-this.t1)/2.6;w.q=ease(f);if(f>=1){w.a=w.b;w.b=X.draw1("river");w.q=0;w.e[0]=R(0,90);this.t1=undefined;this.in=X.T+.25;w.z=0;}}},
+function mosaic(n){return function(){return out({world:X.world(6,{z:0}),full:true,hor:1.2,spin:0,k:0,enter:function(){var w=this.world;w.a=X.mine[0]===undefined?X.draw1("river"):X.mine[0];var N=this.N=wide()?44:38;this.deal();X.img(X.cards[0],w.a);this.in=X.T+1;},
+  /* which photo is in a tile (who2() in trip.js does the same sum), so the one that is clicked is the one that grows */
+  tile:function(x,y){var n=Math.imul(x,73856093)^Math.imul(y,19349663)^Math.imul(this.world.e[0],83492791);n^=n>>>13;n=Math.imul(n,1274126177);n^=n>>>16;return (n>>>0)%X.row;},
+  hold:function(x,y){var w=this.world;w.b=this.tile(x,y);w.e[1]=x+.01;w.e[2]=y+.01;},
+  deal:function(){this.world.e=[1+(Math.random()*9999|0),0,0,this.N];this.hold(this.N>>1,this.N>>1);},
+  tick:function(dt){var w=this.world;w.z=still()?1:ease((X.T-this.in)/1.4);if(this.t1!==undefined){var f=(X.T-this.t1)/2.6;w.q=ease(f);if(f>=1){w.a=w.b;w.q=0;this.deal();this.t1=undefined;this.in=X.T+.25;w.z=0;}}},
   place:function(c,t,i){if(i||this.world.wipe||X.age()>1.15)return;t.al=1-ease((X.age()-.55)/.5);X.cover(t);},drag:function(){},
-  click:function(x,y){if(this.t1!==undefined)return;this.world.z=1;this.in=-9;this.world.e[1]=clamp(Math.floor((x/X.W+.5)*this.N),0,this.N-1)+.01;this.world.e[2]=clamp(Math.floor((y/X.H+.5)*this.N),0,this.N-1)+.01;this.t1=X.T;}});};}
+  click:function(x,y){if(this.t1!==undefined)return;this.world.z=1;this.in=-9;this.hold(clamp(Math.floor((x/X.W+.5)*this.N),0,this.N-1),clamp(Math.floor((y/X.H+.5)*this.N),0,this.N-1));this.t1=X.T;}});};}
 made.push(mosaic(3));
 
 /* 15. a snow globe. Shake it, properly */
