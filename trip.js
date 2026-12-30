@@ -11,7 +11,7 @@ function calm(){return S.calm.matches;}
 
 /* ---- the library: [shape, where the faces are]. 0-43 photo-booth frames (strips of four), 44-85 everything else ---- */
 var INFO=window.PHOTOS.info,CAST=window.PHOTOS.cast;
-var NP=INFO.length,NX=NP+10,faces=0,BOOTH=window.PHOTOS.booth,PER=28,got=new Uint8Array(NP),ready=0,loading=false,small=null,bigT=null,BIG=6,BS=innerWidth<700?640:1024,bigOf={},bigUse=[],V="?v=4";
+var NP=INFO.length,NX=NP+9,faces=0,BOOTH=window.PHOTOS.booth,PER=28,got=new Uint8Array(NP),ready=0,loading=false,small=null,bigT=null,BIG=6,BS=innerWidth<700?640:1024,bigOf={},bigUse=[],V="?v=4";
 function arr(unit,size,n){var t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D_ARRAY,t);gl.texStorage3D(gl.TEXTURE_2D_ARRAY,Math.floor(Math.log2(size))+1,gl.RGBA8,size,size,n);
   gl.texParameteri(gl.TEXTURE_2D_ARRAY,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D_ARRAY,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D_ARRAY,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
   var af=gl.getExtension("EXT_texture_filter_anisotropic");if(af)gl.texParameterf(gl.TEXTURE_2D_ARRAY,af.TEXTURE_MAX_ANISOTROPY_EXT,4);gl.activeTexture(gl.TEXTURE0);return t;}
@@ -23,8 +23,8 @@ function fetchPic(url,ok,no,size){function old(){var im=new Image();im.onload=fu
 function load(){if(loading)return;loading=true;build();var c=innerWidth<700?256:384;small=arr(1,c,NX);bigT=arr(2,BS,BIG);paintSprites();
   var cv=document.createElement("canvas"),x=cv.getContext("2d",{willReadFrequently:true});cv.width=cv.height=c;
   (function sheet(n){if((n-1)*PER>=NP){
-    /* last of all, ten faces that only crabs wear: five of Chester, then five of Mercer the dog. They are in no cast, so they turn up nowhere else */
-    fetchPic("photos/crabs.jpg?v=1",function(fc){for(var j=0;j<10;j++){x.drawImage(fc,j%5*384,(j/5|0)*384,384,384,0,0,c,c);put3(1,NP+j,c,cv);}mips(1);faces=1;if(fc.close)fc.close();bathers();},bathers);return;}fetchPic("photos/all-"+n+".jpg"+V,function(im){var k=(n-1)*PER,from=k,end=Math.min(NP,n*PER);
+    /* last of all, nine faces that only crabs and the shark wear: four of Chester, then five of Mercer the dog. They are in no cast, so they turn up nowhere else */
+    fetchPic("photos/crabs.jpg?v=2",function(fc){for(var j=0;j<9;j++){x.drawImage(fc,j%5*384,(j/5|0)*384,384,384,0,0,c,c);put3(1,NP+j,c,cv);}mips(1);faces=1;if(fc.close)fc.close();bathers();},bathers);return;}fetchPic("photos/all-"+n+".jpg"+V,function(im){var k=(n-1)*PER,from=k,end=Math.min(NP,n*PER);
     (function some(){for(var j=0;j<3&&k<end;j++,k++){var q=k-from;x.drawImage(im,q%7*512,(q/7|0)*512,512,512,0,0,c,c);put3(1,k,c,cv);}
       if(k<end)return setTimeout(some,8);
       mips(1);for(j=from;j<end;j++)got[j]=1;ready=1;if(im.close)im.close();sheet(n+1);})();},function(){sheet(n+1);});})(1);}
@@ -869,7 +869,7 @@ function pick(x,y){var best=null,bz=-1e9;cards.forEach(function(c){if(c.w<6||c.a
   if(!best&&cur){bz=46;cards.forEach(function(c){if(c.w<6||(curtain>.5&&!c.up))return;var k=K/Math.max(K-c.p[2],20),d=Math.hypot(c.p[0]*k-x,c.p[1]*k-y);if(d<bz){bz=d;best=c;}});} /* a near miss still counts */
   return best;}
 function tap(x,y,c){if(!cur||leaving||fly)return;if(going)return;ring(x,y);tapping=[x,y,c];cur.click(x,y,c);tapping=null;}
-var lastMove=0,keyed=false,keyT=-9e9;addEventListener("keydown",function(){keyed=true;},true);addEventListener("pointerdown",function(){keyed=false;},true);
+var lastMove=0,keyed=false,keyT=-9e9,tabbed=false;function tabs(v){tabbed=v;ui.classList.toggle("tabbed",v);}addEventListener("keydown",function(e){keyed=true;if(e.key==="Tab")tabs(true);},true);addEventListener("pointerdown",function(){keyed=false;tabs(false);},true);
 stage.addEventListener("pointerdown",function(e){if(!on||e.target.closest("button"))return;touched=T;var p=at(e);ptr.down=true;ptr.x=p[0];ptr.y=p[1];ptr.moved=0;ptr.vx=ptr.vy=0;lastMove=e.timeStamp;if(cur&&cur.press&&!leaving&&!fly)cur.press(e.pointerId,p[0],p[1]);try{stage.setPointerCapture(e.pointerId);}catch(_){}
   if(e.pointerType==="touch"){fing[e.pointerId]=p;two=null;}});
 /* two fingers, where a place can use them: how far apart, and where the middle is */
@@ -888,7 +888,7 @@ document.addEventListener("keydown",function(e){if(!on||leaving)return;var b=e.t
   else if(e.key==="Tab"){var a=[$("on"),$("out")].concat(song?[$("mBack"),$("mPlay"),$("mNext")]:[]),i=a.indexOf(document.activeElement);e.preventDefault();a[(i+(e.shiftKey?-1:1)+a.length)%a.length].focus();}});
 document.addEventListener("keyup",function(e){if(on&&cur&&cur.key)cur.key(e.key,false);});addEventListener("blur",function(){if(cur&&cur.lift&&cur.held)cur.held={};});
 $("on").addEventListener("click",function(e){onward();if(e.detail)this.blur();});$("out").addEventListener("click",close);
-spot.addEventListener("click",function(){if(!on&&!S.dragged&&!want)sing();start();});spot.addEventListener("pointerenter",function(){S.swell=1;load();});spot.addEventListener("pointerleave",function(){S.swell=0;});spot.addEventListener("focus",load);
+spot.addEventListener("click",function(){if(!on&&!S.dragged&&!want)sing();start();});spot.addEventListener("pointerenter",function(){S.swell=1;load();});spot.addEventListener("pointerleave",function(){S.swell=0;});spot.addEventListener("focus",function(){load();if(tabbed)S.swell=1;});spot.addEventListener("blur",function(){S.swell=0;}); /* the shell swells when it is tabbed to; it never wears a ring */
 
 addEventListener("load",function(){setTimeout(function(){(window.requestIdleCallback||setTimeout)(build);},1200);});
 

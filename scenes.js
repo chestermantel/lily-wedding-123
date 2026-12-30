@@ -40,7 +40,7 @@ function out(x,pos){var c=x.click,t=x.tick;x.door=1;x.shell=pos||function(){retu
 function won(o,w){if(!o.end)o.end=X.T+(w||1.2);}
 function done(o){if(o.end&&X.T>o.end){o.door=1;X.next();return true;}}
 /* now and then, in a place with crabs, one of them has somebody on its back: Chester a third of the time, Mercer a third, on different crabs. Settled once per visit */
-function worn(o,i,n){if(!o.fc){var a=Math.random()*n|0,b=(a+1+(Math.random()*(n-1)|0))%n;o.fc=[Math.random()<.33?a:-1,Math.random()<.33?b:-1,Math.random()*5|0,5+(Math.random()*5|0)];}return !X.faces?-1:i===o.fc[0]?X.NP+o.fc[2]:i===o.fc[1]?X.NP+o.fc[3]:-1;}
+function worn(o,i,n){if(!o.fc){var a=Math.random()*n|0,b=(a+1+(Math.random()*(n-1)|0))%n;o.fc=[Math.random()<.33?a:-1,Math.random()<.33?b:-1,Math.random()*4|0,4+(Math.random()*5|0)];}return !X.faces?-1:i===o.fc[0]?X.NP+o.fc[2]:i===o.fc[1]?X.NP+o.fc[3]:-1;}
 function crab(c){var who=c.of?worn(c.who,c.seed,c.of):-1;if(who>=0){var fw=max(c.s*.56,X.m*.058);X.put([c.x,c.y+abs(sin((c.walk||0)*2))*c.s*.03-c.s*.05+fw*.57,(c.z||0)+7],qz(.03*sin((c.walk||0)*2)),fw,fw/.88,who,{});}
   var s=c.s,x=c.x,y=c.y,z=c.z||0,o={tint:c.tint,dim:c.dim===undefined?1:c.dim},w=c.walk||0,k,sd,bob=abs(sin(w*2))*s*.03;y+=bob;
   X.put([x,y-s*.47-bob,z-2],qx(0),s*2.1,s*.22,0,{round:29});
@@ -139,7 +139,7 @@ made.push(function(){return {door:1,cls:"grab",leave:function(){if(!this.dr){thi
 /* 5. a school of them, and you are the shark. It follows the cursor, or a finger; get its mouth to them. When the last one has gone it swims off */
 made.push(function(){return {cls:"none",hor:1.45,world:X.world(1,{z:.45}),spin:0,drag:function(){},scroll:function(){},
   leave:function(){this.off=X.T;this.end=X.T+1.3;},
-  enter:function(){own("school");this.n=wide()?130:80;this.who=X.NP+(Math.random()*10|0);this.S=wide()?min(X.W*.25,X.H*.46):X.W*.54;this.f=[];this.bub=[];this.ate=0;this.end=this.off=0;for(var i=0;i<this.n;i++)this.f.push({x:X.W*(.05+.5*rnd(i,1)),y:X.H*(rnd(i,2)-.5)*.6,vx:-60,vy:0,z:-150+rnd(i,3)*150,s:min(X.W,X.H*1.3)*.082*(.75+rnd(i,4)*.6)});
+  enter:function(){own("school");this.n=wide()?130:80;this.who=X.NP+(Math.random()<.5?Math.random()*4|0:4+(Math.random()*5|0));this.S=wide()?min(X.W*.25,X.H*.46):X.W*.54;this.f=[];this.bub=[];this.ate=0;this.end=this.off=0;for(var i=0;i<this.n;i++)this.f.push({x:X.W*(.05+.5*rnd(i,1)),y:X.H*(rnd(i,2)-.5)*.6,vx:-60,vy:0,z:-150+rnd(i,3)*150,s:min(X.W,X.H*1.3)*.082*(.75+rnd(i,4)*.6)});
     this.k={x:-X.W*.75,y:-X.H*.1,vx:200,vy:0,yaw:0,pt:0,jaw:0,ph:0,to:null,lun:0};this.go=X.T;},
   q:function(){return mul(qy(this.k.yaw),mul(qz(this.k.pt),qx(clamp(this.k.vy/900,-.35,.35))));},
   mouth:function(){var m=turn(this.q(),[this.S*.36,-this.S*.035,0]);return [this.k.x+m[0],this.k.y+m[1]];},
@@ -206,16 +206,16 @@ made.push(function(){return out({hor:1.45,world:X.world(5,{wipe:3}),cls:"grab",s
 },function(){return [X.W/2,X.H/2,X.m*.075];});});
 
 /* 8. out the far end: your three are planets, and the shell is the sun */
-/* Drag the dark and the whole of it turns under your hand; take hold of a planet and it is that one you send round. Scrolling flies you in and out, towards whatever
-   you are pointing at, and slides you sideways; two fingers do the same on a phone. All of it keeps going a little after you let go, so you can do both at once */
+/* The sun never leaves the middle. Drag, or scroll sideways, and you go round it; up and down tips you over or under it; take hold of a planet and it is that one you
+   send round. Scrolling flies you in and out, two fingers do the same on a phone, and all of it keeps going a little after you let go */
 made.push(function(){return {door:1,cls:"grab",flat:true,hor:1.45,world:X.world(3),spin:.10,
-  enter:function(){own("space");this.k=0;var i;this.Q=mul(qx(.42),qz(.16));this.w=[0,0];this.pan=[0,0];this.pv=[0,0];this.D=X.K*(still()?1:1.5);this.zv=0;this.to=still()?0:X.K;this.at0=[0,0];this.tw=[0,0];this.A=[];this.V=[];this.g=-1;this.dt=0;for(i=0;i<5;i++){this.A.push(i*2.3);this.V.push(0);}this.th=0;this.world.e[2]=10;this.world.e[3]=0;},
+  enter:function(){own("space");this.k=0;var i;this.yaw=0;this.tip=.44;this.Q=null;this.turn(0,0);this.w=[0,0];this.D=X.K*(still()?1:1.5);this.zv=0;this.to=still()?0:X.K;this.A=[];this.V=[];this.g=-1;this.dt=0;for(i=0;i<5;i++){this.A.push(i*2.3);this.V.push(0);}this.th=0;this.world.e[2]=10;this.world.e[3]=0;},
   R:function(k){return X.m*(.24+k*.105)*(wide()?1.25:.86);},
-  cam:function(v){var p=turn(this.Q,v);p[0]+=this.pan[0];p[1]+=this.pan[1];p[2]+=X.K-this.D;return p;},
+  cam:function(v){var p=turn(this.Q,v);p[2]+=X.K-this.D;return p;},
   pl:function(k,a){var r=this.R(k);return this.cam([cos(a)*r,0,sin(a)*r]);},
   flatp:function(p){var k=X.K/max(X.K-p[2],20);return [p[0]*k,p[1]*k,k];},
-  shell:function(){var k=X.K/this.D;return [X.W/2+this.pan[0]*k,X.H/2-this.pan[1]*k,X.m*.115*k];},
-  far:function(){return X.K-this.D;},sky:function(){return [this.tw[0]*.16-this.pan[0]/X.H*.25,this.tw[1]*.16-this.pan[1]/X.H*.25,0];},
+  shell:function(){var k=X.K/this.D;return [X.W/2,X.H/2,X.m*.115*k];},
+  far:function(){return X.K-this.D;},sky:function(){return [-this.yaw*.16,(this.tip-.44)*-.16,0];},
   SZ:[.17,.23,.14,.27,.19],
   find:function(x,y){var b=-1,bz=-1e9;for(var k=0;k<5;k++){var p=this.pl(k,this.A[k]),f=this.flatp(p),r=X.m*this.SZ[k]*.5*f[2];if(p[2]<X.K*.8&&p[2]>bz&&hyp(f[0]-x,f[1]-y)<max(r,24)){bz=p[2];b=k;}}return b;},
   tick:function(dt){var P=X.ptr,s=this,i;hoverShell(this);this.dt=dt;
@@ -224,18 +224,16 @@ made.push(function(){return {door:1,cls:"grab",flat:true,hor:1.45,world:X.world(
     if(this.g>=0&&P.moved>4){var k=this.g,b=0,bd=1e9;for(i=-30;i<=30;i++){var f=this.flatp(this.pl(k,this.A[k]+i*.02)),d=hyp(f[0]-P.x,f[1]-P.y)+abs(i)*X.m*.0006;if(d<bd){bd=d;b=i*.02;}}var st=b*(1-Math.exp(-dt*22));this.A[k]+=st;this.V[k]=mix(this.V[k],clamp(st/dt,-9,9),.35);}
     if(!P.down||this.g>=0||P.moved<5){var e=Math.exp(-dt*(P.down&&this.g<0?9:1.15));this.w[0]*=e;this.w[1]*=e;var a=this.w[0]*dt,c=this.w[1]*dt;this.turn(a,c);}
     var bs=still()?0:.62;this.th+=still()?0:dt;for(i=0;i<5;i++){if(i===this.g&&P.moved>4)continue;this.V[i]*=Math.exp(-dt*.55);this.A[i]+=dt*(bs/(1+i*.45)*.72+this.V[i]);}
-    /* in and out towards the pointer, and across */
+    /* in and out, straight at the sun */
     if(this.to){var g=(this.to-this.D)*(1-Math.exp(-dt*2.2));this.D+=g;if(abs(this.to-this.D)<2)this.to=0;}
-    this.zv*=Math.exp(-dt*5);this.fly(Math.exp(clamp(this.zv*dt,-.2,.2)),this.at0[0],this.at0[1]);
-    for(i=0;i<2;i++){this.pv[i]*=Math.exp(-dt*5);this.pan[i]+=this.pv[i]*dt;}this.lim();
-    var q=this.shell();this.world.e[2]=10+(q[0]-X.W/2)/(X.H/2);this.world.e[3]=(X.H/2-q[1])/(X.H/2);this.world.z=clamp((this.D/X.K-1)*.16,-.13,.3);},
-  turn:function(a,c){this.Q=mul(mul(qy(a),qx(-c)),this.Q);var l=hyp(this.Q[0],this.Q[1],hyp(this.Q[2],this.Q[3]));this.Q=this.Q.map(function(v){return v/l;});this.tw[0]-=a;this.tw[1]-=c;},
-  fly:function(f,x,y){var d=clamp(this.D*f,X.K*.30,X.K*2.4),q=(d-this.D)/X.K;this.D=d;this.pan[0]+=x*q;this.pan[1]+=y*q;},
-  lim:function(){for(var i=0;i<2;i++){var m=X.m*1.15;if(abs(this.pan[i])>m){this.pan[i]=clamp(this.pan[i],-m,m);this.pv[i]=0;}}},
+    this.zv*=Math.exp(-dt*5);this.fly(Math.exp(clamp(this.zv*dt,-.2,.2)));this.world.z=clamp((this.D/X.K-1)*.16,-.13,.3);},
+  /* a: round the sun, in the plane the planets keep to. c: higher or lower over it */
+  turn:function(a,c){this.yaw+=a;this.tip=clamp(this.tip-c,-1.35,1.35);this.Q=mul(qz(.10),mul(qx(this.tip),qy(this.yaw)));},
+  fly:function(f){this.D=clamp(this.D*f,X.K*.30,X.K*2.4);},
   drag:function(dx,dy,dt){if(this.g>=0||!this.held&&this.find(X.ptr.x,X.ptr.y)>=0)return;var r=X.m*.52,a=dx/r,c=dy/r;this.turn(a,c);this.w[0]=mix(this.w[0],clamp(a/max(dt,.008),-7,7),.4);this.w[1]=mix(this.w[1],clamp(c/max(dt,.008),-7,7),.4);},
-  wheel:function(dx,dy){this.to=0;this.at0=abs(X.ptr.x)<X.W?[X.ptr.x,X.ptr.y]:[0,0];this.zv=clamp(this.zv+dy*.0105,-4.5,4.5);this.pv[0]=clamp(this.pv[0]-dx*5*this.D/X.K,-X.m*4,X.m*4);},
-  pinch:function(f,dx,dy,x,y){this.to=0;this.w=[0,0];this.fly(1/f,x,y);var k=this.D/X.K;this.pan[0]+=dx*k;this.pan[1]+=dy*k;this.lim();},
-  key:function(k,d){var v={ArrowUp:[0,-1],ArrowDown:[0,1]}[k];if(!v)return false;if(d){this.at0=[0,0];this.to=0;this.zv=clamp(this.zv+v[1]*1.2,-4,4);}return true;},
+  wheel:function(dx,dy){if(abs(dy)>=abs(dx)){this.to=0;this.zv=clamp(this.zv+dy*.0105,-4.5,4.5);}else this.w[0]=clamp(this.w[0]-dx*.006,-5,5);},
+  pinch:function(f,dx,dy,x,y){this.to=0;this.w=[0,0];this.fly(1/f);this.turn(dx/(X.m*.52),dy/(X.m*.52));},
+  key:function(k,d){var v={ArrowUp:[0,-1],ArrowDown:[0,1]}[k];if(k==="ArrowLeft"||k==="ArrowRight"){if(d)this.w[0]=clamp(this.w[0]+(k==="ArrowLeft"?.8:-.8),-4,4);return true;}if(!v)return false;if(d){this.to=0;this.zv=clamp(this.zv+v[1]*1.2,-4,4);}return true;},
   place:function(c,t,i){var pl=5,m=X.m,T=this.th,z,o;t.jump=X.age()>1.3;t.still=true;
     if(i<pl){t.p=this.pl(i,this.A[i]);t.w=t.h=m*this.SZ[i]*(i===this.g?1.05:1);t.round=1;t.q=qx(0);t.stiff=300;}
     else{var j=i-pl;if(j<48){var k=[1,3][j%2],a=(j>>1)/24*TAU+T*.7,r=m*this.SZ[k]*(.80+(j%4>1?.16:0)),q=mul(qx(k===1?.7:-.5),qz(.3)),ca=this.A[k],R1=this.R(k);o=turn(q,[cos(a)*r,0,sin(a)*r]);t.p=this.cam([cos(ca)*R1+o[0],o[1],sin(ca)*R1+o[2]]);t.w=t.h=m*.036;t.b=1;t.q=mul(mul(this.Q,q),mul(qy(-a+PI/2),qx(-.6)));t.stiff=500;}

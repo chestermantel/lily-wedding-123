@@ -40,12 +40,13 @@ The full site; its URL goes on the **formal invitation (early 2027)**. Live at *
   Two players take turns in `trip.js` and only one is ever heard: fade down, stop, then start and fade up (iPhones: no fade, one player).
 - **Pool game (2026-12-29):** a beach ball knocks invented people off inner tubes and the photo is in the ring they leave. They are Blender renders in
   `photos/swimmers.webp`, made by `redesign/models/swimmers.py` (local); raise the `?v=` in `trip.js` by hand if it changes.
-- **Galaxy:** drag turns it, scroll flies (pinch on a phone), both at once. **Pinball:** left/right arrow keys are the flippers. **Jigsaw:** couple photos only.
-- **Hotel:** a hidden-pairs game, so nothing (palms, curtain gaps) may cover or give away a window. **Shark:** always wears one of the ten crab faces, picked at random.
+- **Galaxy:** the sun (shell) never leaves the middle. Drag or sideways scroll orbits it, up/down tilts, scroll or pinch flies in and out. No sliding sideways. **Pinball:** left/right arrow keys are the flippers. **Jigsaw:** couple photos only.
+- **Hotel:** a hidden-pairs game, so nothing (palms, curtain gaps) may cover or give away a window. **Shark:** always wears one of the nine crab faces, picked at random.
   **Hall of mirrors:** only the two face-paint photos (`paint` set). **Mosaic:** 44 pictures across (38 on a phone), set by `N` in `mosaic()`.
   **Cornhole:** flick or tap; `see()` in `cornhole()` and world 32 in `trip.js` share the same camera numbers, so change both together.
+- **Focus rings:** the shell never shows one (it swells instead); the journey's buttons show one only while Tab is in use.
 - **Crab faces:** in places with crabs, one may wear a photo of Chester (33%) and another one of Mercer the dog (33%).
-  `photos/crabs.jpg` holds the ten faces, five each; see `worn()` in `scenes.js`.
+  `photos/crabs.jpg` holds nine faces, four of Chester then five of Mercer (Chester had the white-door smiling one removed); see `worn()` in `scenes.js`.
 - **Public**, no password, `noindex`.
 - **RSVP — household lookup, not connected yet:** `window.RSVP_LOOKUP_ENDPOINT` in `config.js` is empty, so
   the tab says RSVPs aren't open. Backend: `apps-script/rsvp-household.gs` (setup:
