@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Sail&display=swap" rel="stylesheet">
 <script>document.documentElement.className="js"</script>
-<link rel="stylesheet" href="style.css?v=c301d0b6">
+<link rel="stylesheet" href="style.css?v=ec2541d8">
 </head>
 <body data-tab="home">
 <header class="bar" id="bar">
@@ -43,6 +43,11 @@
   <p class="title" id="title" aria-hidden="true"></p>
   <div class="trip" id="trip" role="dialog" aria-label="Photos of Kremer and Lily" hidden>
     <button type="button" id="on" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+    <div class="deck" id="deck" role="group" aria-label="Music">
+      <button type="button" id="mBack" aria-label="Previous song"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6v12l-9-6zM6 6v12"/></svg></button>
+      <button type="button" id="mPlay" aria-label="Play music"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="go" d="M8 5.5v13l10.500-6.500z"/><path class="hush" d="M8.500 6v12M15.500 6v12"/></svg></button>
+      <button type="button" id="mNext" aria-label="Next song"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6v12l9-6zM18 6v12"/></svg></button>
+    </div>
     <button type="button" id="out" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div id="flash"></div>
   </div>
@@ -51,18 +56,13 @@
 <main>
   <section class="page" id="home" data-title="Home">
     <h2 class="vh">Welcome</h2>
-    <div class="welcome">
-      <img class="film" src="photos/polaroid.jpg" width="1030" height="1200" decoding="async" alt="Polaroid of Kremer with his arms around Lily">
+    <div class="two home">
       <div class="copy">
         <p class="big">Lago Mar Beach Resort &amp;&nbsp;Club<br>Fort Lauderdale, Florida</p>
         <p>We’ll be adding details here as the day gets closer, so please check back for updates.</p>
       </div>
-      <img class="film" src="photos/strip-faces.jpg" width="585" height="1700" decoding="async" alt="Black-and-white photo-booth strip of Kremer and Lily making faces, then kissing">
+      <img class="film" src="photos/main.jpg" width="1200" height="1809" decoding="async" alt="Black-and-white photo of Kremer kissing Lily’s hand as she smiles against his shoulder">
     </div>
-    <button class="kiss" id="kiss" type="button" aria-pressed="false" aria-label="Photo-booth strip: Lily looks up, Kremer’s hand touches her cheek, he leans in, they kiss. Press to switch between color and black and white.">
-      <picture><source media="(max-width:700px)" srcset="photos/kiss-red-tall.jpg" width="770" height="1172"><img class="film" src="photos/kiss-red.jpg" width="1540" height="586" decoding="async" alt=""></picture>
-      <picture><source media="(max-width:700px)" srcset="photos/kiss-bw-tall.jpg" width="770" height="1172"><img class="film" src="photos/kiss-bw.jpg" width="1540" height="586" decoding="async" alt=""></picture>
-    </button>
   </section>
 
   <section class="page" id="details" data-title="Details">
@@ -136,11 +136,11 @@
   <p>September 18, 2027, Fort Lauderdale</p>
   <p>Questions? Write to <a href="mailto:lilyandkremer@gmail.com">lilyandkremer@gmail.com</a></p>
 </footer>
-<script src="config.js?v=b0392c65"></script>
+<script src="config.js?v=ca270678"></script>
 <script src="app.js?v=61f543cd"></script>
-<script src="scene.js?v=fc24247b"></script>
-<script src="cast.js?v=54a47823"></script>
-<script src="trip.js?v=5577cc44"></script>
-<script src="scenes.js?v=2d5a8278"></script>
+<script src="scene.js?v=19f90196"></script>
+<script src="cast.js?v=8b172e27"></script>
+<script src="trip.js?v=b1871639"></script>
+<script src="scenes.js?v=510e981a"></script>
 </body>
 </html>
