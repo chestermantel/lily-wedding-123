@@ -39,7 +39,7 @@ function out(x,pos){var c=x.click,t=x.tick;x.door=1;x.shell=pos||function(){retu
 /* something was won: a beat to enjoy it, then on */
 function won(o,w){if(!o.end)o.end=X.T+(w||1.2);}
 function done(o){if(o.end&&X.T>o.end){o.door=1;X.next();return true;}}
-/* now and then, in a place with crabs, one of them has somebody on its back: Chester 15% of the time, Mercer 15%, on different crabs. Settled once per visit */
+/* now and then, in a place with crabs, one of them has somebody on its back: Chester a third of the time, Mercer a third, on different crabs. Settled once per visit */
 function worn(o,i,n){if(!o.fc){var a=Math.random()*n|0,b=(a+1+(Math.random()*(n-1)|0))%n;o.fc=[Math.random()<.33?a:-1,Math.random()<.33?b:-1,Math.random()*5|0,5+(Math.random()*5|0)];}return !X.faces?-1:i===o.fc[0]?X.NP+o.fc[2]:i===o.fc[1]?X.NP+o.fc[3]:-1;}
 function crab(c){var who=c.of?worn(c.who,c.seed,c.of):-1;if(who>=0){var fw=max(c.s*.56,X.m*.058);X.put([c.x,c.y+abs(sin((c.walk||0)*2))*c.s*.03-c.s*.05+fw*.57,(c.z||0)+7],qz(.03*sin((c.walk||0)*2)),fw,fw/.88,who,{});}
   var s=c.s,x=c.x,y=c.y,z=c.z||0,o={tint:c.tint,dim:c.dim===undefined?1:c.dim},w=c.walk||0,k,sd,bob=abs(sin(w*2))*s*.03;y+=bob;
@@ -58,7 +58,7 @@ function glow(x,y,s,h,d,z){X.put([x,y,z===undefined?-300:z],qx(0),s,s,0,{round:3
 var PICS={lanterns:["dusk","park"],oysters:["river"],school:["trips","river"],jelly:["colour"],floats:["rose","river"],pinball:["red"],tunnel:["bar","dusk"],space:["trips"],
   billiards:["red","bar"],parasols:["river","trips"],party:["dusk"],kal:["red"],glass:["dusk"],fun:["silly"],shards:["bar"],mosaic:["river"],beads:["park"],desert:["trips"],
   domino:["mono"],conga:["colour"],cake:["rose"],rockets:["red","dusk"],hotel:["bar","dusk"],bricks:["park"],jigsaw:["park","river"],flamingos:["trips","silly"],bowl:["bar","silly"],stars:["mono"],
-  booth:["mono","colour"],cinema:["mono","colour"]};
+  booth:["mono","colour"]};
 function own(g,n){cast(PICS[g][0],n===undefined?X.N:n,PICS[g][1]);}
 function cast(kind,n,fill){X.cards.forEach(function(c){c.lead=false;});X.deal(kind,n,fill);}
 
@@ -566,14 +566,6 @@ function dice(){return {cls:"grab",hor:1.3,world:X.world(23,{wipe:3,e:[R(0,90),0
   click:function(x,y){if(this.end)return;var b=null,bd=1e9;this.d.forEach(function(d){var e=hyp(d.x-x,d.y-y);if(e<bd){bd=e;b=d;}});if(bd<this.s*.85){if(b.rest)b.keep=!b.keep;}else{this.ov[0]+=R(-1,1)*X.m*.5;this.ov[1]+=X.m*.6;}}
 };}
 
-/* the strips were always little films, four frames long. Here they are at the pictures */
-function cinema(){return out({hor:1.3,world:X.world(22,{wipe:3,fade:1.1}),spin:0,k:0,
-  enter:function(){this.g=X.shuffle([0,2,3,4,5,6,7,8,9,10]);this.reel(0);},
-  reel:function(i){this.b=this.g[i%this.g.length];this.t=X.T;this.world.a=this.b*4;this.world.b=this.b*4+1;this.world.z=clamp(X.INFO[this.b*4][0],.95,1.45);this.i=i;this.m=this.b*4;this.mt=0;},
-  tick:function(){var a=X.T-this.t-(this.i?0:.7),w=this.world;w.q=still()?1:clamp(a/1.5,0,1)*.999+(a>1.5?.001:0);var n=a<1.5?0:[0,1,2,3,3,2,1][Math.floor((a-1.5)*(still()?0:3.1))%7];w.a=this.b*4+n;w.b=this.b*4+(n+1)%4;if(this.mt&&X.T-this.mt<1.4){var f=((Math.floor(this.m)%44)+44)%44;w.q=1;w.a=f;w.b=(f&~3)+((f+1)&3);w.z=clamp(X.INFO[f][0],.95,1.45);this.b=f>>2;this.t=X.T-1.5;return;}if(a>8.5)this.reel(this.i+1);},
-  place:function(c,t,i){},cls:"grab",drag:function(dx){this.m+=-dx/42;this.mt=X.T;},scroll:function(d){this.m+=d/70;this.mt=X.T;},click:function(){this.reel(this.i+1);}
-});}
-
 /* a jukebox at sundown, with one record for every song in the songs folder. Drag a record on to the platter, or just touch it, and that song plays;
    drag it off again and the music stops. The mirrored shell on top is the way on. Nothing spins the pictures: only the lights move */
 var LABELS=[60,71,81,69,73,80,82,83,62,56];
@@ -804,7 +796,6 @@ var ball1=at("sky",ball),strips1=at("sky",strips),rest=[
   at("glass",kal,{pics:"kal",bit:"flower",tw:-2.2,in:function(){return [0,0,X.H*.13];},out:sh,calm:1}),
   at("glass",glass,{pics:"glass",bit:"mirror",in:sh,out:sh,calm:1}),
   at("prints",booth,{pics:"booth",bit:"photo",in:big}),
-  at("club",cinema,{pics:"cinema",bit:"ember",in:box,out:box,calm:1}),
   at("pearl",domino,{pics:"domino",bit:"photo",out:function(s){var b=null,v=-1;for(var i=0;i<s.n;i++){var c=X.cards[i],o=X.spotOf(c),z=turn(c.q,[0,0,1])[2]*c.h-hyp(o[0],o[1])*.12;if(z>v){v=z;b=c;}}return b;}}),
   at("glass",fun,{pics:"fun",bit:"ember",in:sh,out:sh,calm:1}),
   at("glass",shards,{pics:"shards",bit:"mirror",in:sh,out:sh,calm:1}),

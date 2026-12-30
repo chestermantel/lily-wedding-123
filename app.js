@@ -17,7 +17,7 @@ addEventListener("popstate",function(e){var h=location.hash.slice(1),id=known(h)
 if("scrollRestoration" in history)history.scrollRestoration="manual";
 var first=location.hash.slice(1);if(!known(first))first=(history.state||{}).tab;if(!known(first))first="home";
 history.replaceState({tab:first},"",clean());open(first);
-function down(){bar.classList.toggle("down",scrollY>(document.body.dataset.tab==="home"?document.querySelector(".stage").offsetHeight*.62:Math.max(8,Math.min(titleEl.offsetTop,document.getElementById("spot").getBoundingClientRect().top+scrollY)-bar.offsetHeight+8)));}
+function down(){bar.classList.toggle("down",scrollY>(/^(home|gallery)$/.test(document.body.dataset.tab)?document.querySelector(".stage").offsetHeight*.62:Math.max(8,Math.min(titleEl.offsetTop,document.getElementById("spot").getBoundingClientRect().top+scrollY)-bar.offsetHeight+8)));}
 addEventListener("scroll",down,{passive:true});down();
 
 /* ---- RSVP: find the household, answer for each person, dietary needs, review, send ---- */

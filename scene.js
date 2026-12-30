@@ -224,7 +224,8 @@ function draw(now){
   if(!S.at&&!S.on)for(var i=0;i<9;i+=3){var mxx=M[i],myy=M[i+1];M[i]=ca*mxx-sa*myy;M[i+1]=sa*mxx+ca*myy;}
   gl.viewport(0,0,W,H);gl.disable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.clear(gl.DEPTH_BUFFER_BIT);
   if(S.prep)S.prep();
-  if(!S.skip){gl.useProgram(bg.p);gl.uniform2f(bg.u.R,W,H);gl.uniform1f(bg.u.T,t);gl.uniform1f(bg.u.H,hor);var vw=S.view||[0,0,1];gl.uniform3f(bg.u.Vw,vw[0]*dpr,vw[1]*dpr,vw[2]);gl.uniform1f(bg.u.D,S.night);gl.uniform3f(bg.u.S,X,Y,rad);gl.bindVertexArray(vaoBg);gl.drawArrays(gl.TRIANGLES,0,3);}if(S.behind)S.behind(now,W,H,dpr);
+  var house=S.house&&S.house(now,W,H);
+  if(!S.skip&&!(house&&house.over)){gl.useProgram(bg.p);gl.uniform2f(bg.u.R,W,H);gl.uniform1f(bg.u.T,t);gl.uniform1f(bg.u.H,hor);var vw=S.view||[0,0,1];gl.uniform3f(bg.u.Vw,vw[0]*dpr,vw[1]*dpr,vw[2]);gl.uniform1f(bg.u.D,S.night);gl.uniform3f(bg.u.S,X,Y,rad);gl.bindVertexArray(vaoBg);gl.drawArrays(gl.TRIANGLES,0,3);}if(house)house.draw();if(S.behind)S.behind(now,W,H,dpr);
   if(S.view){X=W/2+(X-W/2)*S.view[2]+S.view[0]*dpr;Y=H/2+(Y-H/2)*S.view[2]+S.view[1]*dpr;rad*=S.view[2];}
   function half1(q,only){var p=q[0];gl.useProgram(p.p);gl.uniform4f(p.u.C,X,Y,rad,0);gl.uniform2f(p.u.R,W,H);gl.uniformMatrix3fv(p.u.M,false,M);gl.uniform1f(p.u.B,S.burst);if(p.u.T)gl.uniform1f(p.u.T,t);if(p.u.In)gl.uniform1f(p.u.In,gap<.001?0:gap);gl.bindVertexArray(q[1].v);halves(p.u,q[1].n,only);}
   S.fresh=S.burst>=1;

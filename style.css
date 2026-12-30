@@ -143,3 +143,16 @@ footer a{color:inherit}footer :focus-visible{outline-color:#f8dcd3}
 @media(max-width:350px){.bar{padding:0 10px}.bar nav a{font-size:.95rem}}
 @media(prefers-reduced-motion:reduce){*,*::before{transition:none!important}}
 @media(min-width:701px) and (max-width:1000px) and (min-height:760px){.hello h1{font-size:14vw}}
+
+/* Gallery: the whole view is a picture house, with the shell under the screen (gallery.js) */
+.reel{display:none;position:absolute;bottom:max(26px,env(safe-area-inset-bottom));width:52px;height:52px;padding:0;color:var(--foam);background:rgba(40,6,20,.5);border:0;border-radius:50%;cursor:pointer;opacity:.86}
+.reel svg{display:block;width:26px;height:26px;margin:auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.reel:hover{opacity:1;background:rgba(90,15,36,.8)}.reel:focus-visible{outline-color:var(--foam);border-radius:50%}
+#reelBack{right:calc(50% + max(90px,11.5vh))}#reelNext{left:calc(50% + max(90px,11.5vh))}
+body[data-tab=gallery] .stage{height:100vh;height:100svh;min-height:520px;background:#1c040a;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+body[data-tab=gallery] #spot{left:50%;top:auto;top:calc(100% - max(74px,11.5vh));width:clamp(116px,19vh,190px)}
+body[data-tab=gallery] .title{opacity:0;transition:none}
+body[data-tab=gallery] .reel{display:block}.tripping body[data-tab=gallery] .reel,body[data-tab=gallery] .still .reel{display:none}
+body[data-tab=gallery] .bar:not(.down) :is(.mark,nav a){color:#f8dcd3}body[data-tab=gallery] .bar:not(.down) :focus-visible{outline-color:#f8dcd3}
+body[data-tab=gallery] .stage.still{background:#1c040a url(photos/low-tide.jpg) 50% 50%/min(92%,1100px) auto no-repeat}
+@media(max-width:700px){.bar nav{gap:4px}.bar nav a{font-size:clamp(.84rem,3.95vw,1.0625rem)}}

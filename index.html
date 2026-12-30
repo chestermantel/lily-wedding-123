@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Sail&display=swap" rel="stylesheet">
 <script>document.documentElement.className="js"</script>
-<link rel="stylesheet" href="style.css?v=ec2541d8">
+<link rel="stylesheet" href="style.css?v=8277177b">
 </head>
 <body data-tab="home">
 <header class="bar" id="bar">
@@ -28,6 +28,7 @@
     <a href="#details">Details</a>
     <a href="#travel">Travel</a>
     <a href="#faq">FAQ</a>
+    <a href="#gallery">Gallery</a>
     <a href="#registry">Registry</a>
     <a href="#rsvp">RSVP</a>
   </nav>
@@ -41,6 +42,8 @@
     <p>Please join us for our wedding celebration on <strong>September 18, 2027</strong></p>
   </div>
   <p class="title" id="title" aria-hidden="true"></p>
+  <button type="button" class="reel" id="reelBack" aria-label="Previous photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg></button>
+  <button type="button" class="reel" id="reelNext" aria-label="Next photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
   <div class="trip" id="trip" role="dialog" aria-label="Photos of Kremer and Lily" hidden>
     <button type="button" id="on" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
     <div class="deck" id="deck" role="group" aria-label="Music">
@@ -114,6 +117,11 @@
     </div>
   </section>
 
+  <section class="page" id="gallery" data-title="Gallery">
+    <h2 class="vh">Gallery</h2>
+    <p class="vh">Photo-booth pictures of Kremer and Lily, shown on a cinema screen between red curtains.</p>
+  </section>
+
   <section class="page" id="registry" data-title="Registry">
     <h2 class="vh">Registry</h2>
     <div class="one">
@@ -137,10 +145,11 @@
   <p>Questions? Write to <a href="mailto:lilyandkremer@gmail.com">lilyandkremer@gmail.com</a></p>
 </footer>
 <script src="config.js?v=ca270678"></script>
-<script src="app.js?v=61f543cd"></script>
-<script src="scene.js?v=19f90196"></script>
+<script src="app.js?v=beccda9c"></script>
+<script src="scene.js?v=0fc5c4a4"></script>
 <script src="cast.js?v=8b172e27"></script>
+<script src="gallery.js?v=a41563c7"></script>
 <script src="trip.js?v=b1871639"></script>
-<script src="scenes.js?v=510e981a"></script>
+<script src="scenes.js?v=8579129f"></script>
 </body>
 </html>

@@ -10,12 +10,14 @@ The full site; its URL goes on the **formal invitation (early 2027)**. Live at *
   sea at dusk. Shell pink, lagoon, oxblood. Fonts Sail + Alegreya Sans. Lily's inspiration pictures are
   aesthetic guidance only: never paste them in.
 - **Files (all at the repo root, no build step):** `index.html`, `style.css`, `app.js` (tabs + RSVP),
-  `scene.js` (the shell and sea), `trip.js` + `scenes.js` + `cast.js` + `models.bin` (the shell journey),
+  `scene.js` (the shell and sea), `gallery.js` (the Gallery cinema), `trip.js` + `scenes.js` + `cast.js` + `models.bin` (the shell journey),
   `config.js` (RSVP endpoint and the song), `photos/`, `sea.jpg`, `share.jpg`, `icon.png`.
   **After changing any css/js run `python3 redesign/models/refresh_versions.py`** (local, untracked): it
   updates the `?v=` hashes in `index.html` so browsers fetch the new files.
-- **Tabs with clean URLs:** Home, Details, Travel, FAQ, Registry, RSVP. One section shows at a time; an
-  incoming `#section` opens that tab and the hash is then removed. No Gallery, no Our Story.
+- **Tabs with clean URLs:** Home, Details, Travel, FAQ, Gallery, Registry, RSVP. One section shows at a time; an
+  incoming `#section` opens that tab and the hash is then removed. No Our Story. **Home shows one photo only**, `photos/main.jpg` (Lily's choice, 2026-12-29).
+- **Gallery (2026-12-29):** the red-curtain cinema moved here from the journey: booth strips play as four-frame films, no audience, and the
+  shell floats under the screen (it still opens the journey). `gallery.js` draws it through `S.house` in `scene.js`.
 - **The shell is a hidden easter egg:** clicking it starts an endless journey of small photo games. Never add
   hints or instructions. Each scene is a game whose win moves you on, or a calm place where the mirrored
   shell is the way out; the arrow always moves on.
@@ -25,9 +27,14 @@ The full site; its URL goes on the **formal invitation (early 2027)**. Live at *
 - **Speed (2026-12-29):** the big world/card shader sources are never compiled whole; `world1(k)` / `card1(m)` / `solid1()` in
   `trip.js` cut out a small program per material, compiled in the background and used once out of sight (`warm()`) before needed. A new
   world is still one `else if(W==n){` block starting on its own line with two spaces (raise the `k<33` loop in `build()`); a new card material goes in `CARDS`.
-- **Songs:** every mp3 in `songs/` is a record in the jukebox scene and part of the playlist; music keeps playing
+- **Photos by game (2026-12-29):** `cast.js` sorts every photo into ten sets that don't overlap; `PICS` in `scenes.js` says which game shows
+  which. Least recently shown come first, and neighbours in the order don't share a set. No booth pictures on the cake. A new scene needs a `PICS` line and `pics:` in its `at(...)`.
+- **Transitions:** `hurry` in `trip.js` runs exits and flights at about double speed. Going in or out by the shell opens it (`gulp`); in the jellyfish
+  scene it opens as the cursor nears (`gape`).
+- **Removed at Chester's request, don't bring back:** lava lamp, snow globe, photo bubbles, crab burrows on the beach, photo-in-a-photo, butterflies.
+- **Songs:** back, play/pause and next buttons sit at the bottom left.  every mp3 in `songs/` is a record in the jukebox scene and part of the playlist; music keeps playing
   after leaving the journey. `refresh_versions.py` renames new files and lists them in `config.js`.
-- **Crab faces:** in places with crabs, one may wear a photo of Chester (15%) and another one of Mercer the dog (15%).
+- **Crab faces:** in places with crabs, one may wear a photo of Chester (33%) and another one of Mercer the dog (33%).
   `photos/crabs.jpg` holds the ten faces, five each; see `worn()` in `scenes.js`.
 - **Public**, no password, `noindex`.
 - **RSVP — household lookup, not connected yet:** `window.RSVP_LOOKUP_ENDPOINT` in `config.js` is empty, so
