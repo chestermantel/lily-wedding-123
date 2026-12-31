@@ -36,7 +36,7 @@ The full site; its URL goes on the **formal invitation (early 2027)**. Live at *
   scene it opens as the cursor nears (`gape`).
 - **Removed at Chester's request, don't bring back:** lava lamp, snow globe, photo bubbles, crab burrows on the beach, photo-in-a-photo, butterflies,
   kaleidoscope, pearl-dot photo, photos or records floating in made-up shapes (knots, helixes), flamingo ring toss, the desert of photos (floor and ceiling of pictures with floating balls).
-- **Songs:** back, play/pause and next buttons sit at the bottom left.  every mp3 in `songs/` is a record in the jukebox scene and part of the playlist; music keeps playing
+- **Songs:** back, play/pause and next buttons sit at the bottom left.  every mp3 in `songs/` is a record in the jukebox scene and part of the playlist, which is shuffled each visit (random first song too); music keeps playing
   after leaving the journey. `refresh_versions.py` renames new files and lists them in `config.js`.
   The records are labelled: title and artist for each file sit in `SONG_LABELS` in `config.js`, so add a line there with a new song.
   Two players take turns in `trip.js` and only one is ever heard: fade down, stop, then start and fade up (iPhones: no fade, one player).

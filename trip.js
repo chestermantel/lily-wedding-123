@@ -818,7 +818,8 @@ function round(){if(leaving||!on||!cur)return;if(going||cur.door)return next();v
    A file has to start inside the click itself, or phones keep it silent */
 /* the songs, one after another and round again. The jukebox (records, in scenes.js) can pick one. They carry on after the shell closes, across the tabs of
    the site and in the background, and opening the shell again does not start them over */
-var songs=(window.SONGS||[]).slice(),song=songs.length?new Audio():null,ahead=songs.length?new Audio():null,track=0,to1=-1,want1=false,miss=0;
+/* shuffled afresh each visit; the jukebox reads the same list, so its records are in the same order */
+var songs=shuffle((window.SONGS||[]).slice()),song=songs.length?new Audio():null,ahead=songs.length?new Audio():null,track=0,to1=-1,want1=false,miss=0;
 /* Only one of them is ever heard. To change records the one playing is turned down and stopped, and only then does the next start and come up. There are two players so
    that the next can be fetched before it is wanted: while one plays, the other only loads. Phones that keep the volume to themselves (iPhones) also only let a player
    start by itself if it has been started by hand before, so there one player does everything and there is no turning down */

@@ -1,8 +1,8 @@
 // Web-app URL of the guest-list script. While empty, the RSVP section says RSVPs aren't open yet.
 window.RSVP_LOOKUP_ENDPOINT = "";
 
-// The songs. Every .mp3 or .m4a in the songs folder becomes a record on the jukebox, and they play in this order, round and round.
-// This list is written by redesign/models/refresh_versions.py: put a file in the folder (or take one out) and run it. Lines can be reordered.
+// The songs. Every .mp3 or .m4a in the songs folder becomes a record on the jukebox, and they play in a new random order each visit, round and round.
+// This list is written by redesign/models/refresh_versions.py: put a file in the folder (or take one out) and run it. The order of the lines makes no difference.
 window.SONGS = [
   "songs/deeper-than-the-holler.mp3",
   "songs/randy-travis-forever-and-ever-amen-official-music-video.mp3",
