@@ -52,7 +52,15 @@ body:not([data-tab=home]) .title{opacity:1;transition-delay:.35s}
 .two.narrow{grid-template-columns:minmax(0,1fr) minmax(0,250px)}
 .two.home{align-items:center}
 .stack{display:grid;gap:clamp(1.4rem,3vw,2.4rem)}
-.pair{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,3vw,2.4rem)}
+/* Booking: the one thing on the page nobody should get wrong */
+.book{grid-column:1/-1;background:var(--foam);border:1.5px solid var(--ox);border-radius:14px;padding:clamp(1.5rem,4vw,2.8rem)}
+.book>*+*{margin-top:1.3rem}
+.book ol{list-style:none;padding:0;margin-bottom:0;counter-reset:n;display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem clamp(1.4rem,3vw,2.6rem)}
+.book li{counter-increment:n}.book li::before{content:counter(n);display:block;font:400 2.6rem/1.1 var(--show);color:var(--lagoon);margin-bottom:.3rem}
+.book li strong{display:block;font-size:1.45rem;line-height:1.25;color:var(--ox)}
+.warn{font-weight:700;color:#a01030}
+.do div+div{margin-top:1.3rem}.do dt{font-size:1.45rem;line-height:1.25;font-weight:500;color:var(--ox)}
+.dusk{align-self:start;position:sticky;top:calc(var(--bar) + 24px)}
 .tight{display:none}
 .one>.film{width:100%;margin-top:clamp(2.4rem,5vw,4rem)}
 .btn{display:inline-block;font:700 1.1875rem/1.2 var(--text);color:var(--foam);background:var(--lagoon);border:1.5px solid var(--lagoon);border-radius:99px;padding:.8rem 1.6rem .85rem;text-decoration:none;cursor:pointer;transition:background-color .2s}
@@ -160,6 +168,8 @@ body[data-tab=gallery] #spot{left:50%;top:auto;top:calc(100% - max(74px,11.5vh))
 body[data-tab=gallery] .title{opacity:0;transition:none}
 body[data-tab=gallery] .bar:not(.down) :is(.mark,nav a){color:#f8dcd3}body[data-tab=gallery] .bar:not(.down) :focus-visible{outline-color:#f8dcd3}
 body[data-tab=gallery] .stage.still{background:#1c040a url(photos/low-tide.jpg) 50% 50%/min(92%,1100px) auto no-repeat}
-@media(max-width:700px){.wide{display:none}.tight{display:inline}.pair{grid-template-columns:1fr;max-width:440px}
+@media(max-width:860px){.wide{display:none}.tight{display:inline}.book ol{grid-template-columns:1fr}.book li{display:grid;grid-template-columns:2.6rem 1fr}.book li::before{grid-row:1/3;margin:0}.dusk{position:static;order:3}
+  #accommodations .book{order:1}#accommodations .stack{order:2}#accommodations .dusk~.copy{order:4}}
+@media(max-width:700px){
   body[data-tab=accommodations] .title{font-size:clamp(2.3rem,11.6vw,3.6rem)}}
-@media(max-width:700px){.bar nav{gap:4px}.bar nav a{font-size:clamp(.84rem,3.95vw,1.0625rem)}}
+@media(max-width:700px){.bar nav{gap:4px}.bar nav a{font-size:clamp(.74rem,3.5vw,1.0625rem)}}
