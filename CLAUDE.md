@@ -16,7 +16,7 @@ The full site; its URL goes on the **formal invitation (early 2027)**. Live at *
   updates the `?v=` hashes in `index.html` so browsers fetch the new files.
 - **Tabs with clean URLs:** Home, Details, Travel, FAQ, Registry, RSVP, Gallery (Gallery stays last). One section shows at a time; an
   incoming `#section` opens that tab and the hash is then removed. No Our Story. **Home (Chester, 2026-12-31):** opens on `photos/main.jpg` full screen with the names over it (`.hero`), then the two strips Lily sent (`strip-eagles*.jpg`). The shell is no longer the main thing there: the stage is only a strip of sea above the footer (`order` in `style.css`), and `widen()` / `narrow()` in `trip.js` stretch it over the window and back.
-- **Gallery (2026-12-29):** the red-curtain cinema moved here from the journey: booth strips play as four-frame films, no audience, and the
+- **Gallery (2026-12-29):** the red-curtain cinema moved here from the journey: the eleven booth strips Lily chose (`photos/reel/`, four pictures each) play one picture after another without a break or countdown (2026-12-31), no audience, and the
   shell floats under the screen as decoration. `gallery.js` draws it through `S.house` in `scene.js`.
   **Polaroids (Lily, 2026-12-31):** her six (`photos/polaroid-*.jpg`) hang from a string of lights under the cinema, held by shell clips, and swing when brushed, dragged, tapped or scrolled past. They live only in the Gallery, not on Details or Travel. `--peek` in `style.css` is how much shows before scrolling.
   Details shows two booth strips, `strip-peace.jpg` and `strip-heart.jpg` (her pick).
@@ -47,7 +47,7 @@ The full site; its URL goes on the **formal invitation (early 2027)**. Live at *
 - **Galaxy:** the sun (shell) never leaves the middle. Drag or sideways scroll orbits it, up/down tilts, scroll or pinch flies in and out. No sliding sideways.
   The shell and the stars turn with your point of view (`pov` on the scene, read in `scene.js`; world 3 draws the sky as a sphere). **Bricks:** one ball, never more. **Pinball:** left/right arrow keys are the flippers. **Jigsaw:** couple photos only.
 - **Hotel:** a hidden-pairs game, so nothing (palms, curtain gaps) may cover or give away a window. **Shark:** always wears one of the five Mercer faces, never Chester. **Constellation:** no photo appears in the middle when it is joined up. **Lanterns:** 12 (7 on a phone).
-  **The strip with Lily in the blue shirt** (frames 20 to 23) is shown nowhere at Chester's request (`CAST.out`; also left out of `FILMS` in `gallery.js`).
+  **The strip with Lily in the blue shirt** (frames 20 to 23) is only in the Gallery film (Chester, 2026-12-31): never on Home or in the journey (`CAST.out`).
   **Hall of mirrors:** only the two face-paint photos (`paint` set), and no other scene may show them (`PAINT` in `trip.js` keeps them out of every draw; never list 82 or 83 by hand). **Mosaic:** 44 pictures across (38 on a phone), set by `N` in `mosaic()`; the tile clicked must be the picture that grows (`tile()` and the shader's `who2()` do the same sum, change both together).
   **Cornhole:** flick or tap; `see()` in `cornhole()` and world 32 in `trip.js` share the same camera numbers, so change both together.
 - **Focus rings:** the shell never shows one (it swells instead); the journey's buttons show one only while Tab is in use.
@@ -61,9 +61,9 @@ The full site; its URL goes on the **formal invitation (early 2027)**. Live at *
   `?action=diagnose` before relying on it. On localhost and `test.` the tab also offers a pretend household
   that saves nothing. `rsvp-details.html` now only redirects to the RSVP tab; `rsvp-config.js` is kept for
   `peepeepoopoo/`.
-- **Travel holds Accommodations (Chester, 2026-12-31):** one tab, in this order: airport, Lago Mar, room block, reservations, things to do. Old `#accommodations` links open Travel (`moved()` in `app.js`). Beachfront photo stays top right, restaurant patio bottom left. On phones only two photos show, kept apart: the beach first, the pool before Things to do. Lily's wording, the three Lago Mar photos Chester picked (`photos/stay-*.jpg`: entrance, patio, pool at dusk; he disliked the beach one) plus the beachfront from the ocean he sent later (`stay-beachfront.jpg`, only 680px wide, so keep it small),
+- **Travel holds Accommodations (Chester, 2026-12-31):** one tab, no airport section (he had it removed), in this order: Lago Mar, room block, reservations (ending in an "Explore the hotel" link to lagomar.com), things to do. FAQ and Registry have no photos. Old `#accommodations` links open Travel (`moved()` in `app.js`). Beachfront photo stays top right, restaurant patio bottom left. On phones only two photos show, kept apart: the beach first, the pool before Things to do. Lily's wording, the three Lago Mar photos Chester picked (`photos/stay-*.jpg`: entrance, patio, pool at dusk; he disliked the beach one) plus the beachfront from the ocean he sent later (`stay-beachfront.jpg`, only 680px wide, so keep it small),
   then Things to do. Keep the booking text as Lily wrote it (Room Block, Reservations): Chester had the boxed "How to book" steps removed. Booking is by phone, and no link goes to the hotel's booking
-  pages; the only hotel link is lagomar.com in Things to do (his request). A group code for online booking may come Monday 2027-01-04. Only overnight guests may use the resort's pools, beach and bars (contract).
+  pages; the only hotel link is lagomar.com, in Reservations and Things to do (his request). A group code for online booking may come Monday 2027-01-04. Only overnight guests may use the resort's pools, beach and bars (contract).
 - **Still pending from Lily:** registry link and wording; dress-code wording (the FAQ says "coming soon").
 - **The old site ("The Engraved Suite")** is archived in git: branch `archive/engraved-suite`, tag
   `old-site-2026-12-28`. To bring it back, restore its files from the tag and push.

@@ -10,6 +10,6 @@ cast:{                                            /* ten sets, and no photo is i
   red:[49,60,68,69,71,85],                                /* the red rooms: pool, pinball, dice */
   dusk:[45,46,50,76,77,80],                               /* lanterns and low light */
   paint:[82,83],                                          /* face paint: the hall of mirrors shows only these */
-  out:[20,21,22,23],                                      /* the strip in the blue shirt: shown nowhere (Chester, 2026-12-31) */
+  out:[20,21,22,23],                                      /* the strip in the blue shirt: only in the Gallery film, never here */
   colour:[0,1,2,3,16,17,18,19,28,29,30,31],   /* the photo booth in colour */
   mono:[4,5,6,7,8,9,10,11,12,13,14,15,24,25,26,27,32,33,34,35,36,37,38,39,40,41,42,43]}};   /* and in black and white */
