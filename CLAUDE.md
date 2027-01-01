@@ -58,7 +58,7 @@ The full site; its URL goes on the **formal invitation (early 2027)**. Live at *
   `?action=diagnose` before relying on it. On localhost and `test.` the tab also offers a pretend household
   that saves nothing. `rsvp-details.html` now only redirects to the RSVP tab; `rsvp-config.js` is kept for
   `peepeepoopoo/`.
-- **Accommodations (2026-12-31):** its own tab right after Travel. Lily's wording, the three Lago Mar photos Chester picked (`photos/stay-*.jpg`: entrance, patio, pool at dusk; he disliked the beach one),
+- **Accommodations (2026-12-31):** its own tab right after Travel. Lily's wording, the three Lago Mar photos Chester picked (`photos/stay-*.jpg`: entrance, patio, pool at dusk; he disliked the beach one) plus the beachfront from the ocean he sent later (`stay-beachfront.jpg`, only 680px wide, so keep it small),
   then Things to do. Keep the booking text as Lily wrote it (Room Block, Reservations): Chester had the boxed "How to book" steps removed. Booking is by phone, and no link goes to the hotel's booking
   pages; the only hotel link is lagomar.com in Things to do (his request). A group code for online booking may come Monday 2027-01-04. Only overnight guests may use the resort's pools, beach and bars (contract).
 - **Still pending from Lily:** registry link and wording; a dress-code FAQ to add back later.
