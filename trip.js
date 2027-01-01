@@ -859,7 +859,7 @@ function again(){want1=true;if(song.paused)go1();else turn1(1,300);}
 function sing(){if(song&&!want1&&!sing.once){sing.once=1;again();}}
 function show(){}
 function start(){
-  if(on||S.dragged)return;load();if(!built){want=true;S.swell=1;return;}NC=innerWidth<700?96:136;on=true;leaving=false;S.on=true;S.mix=0;S.hor=null;S.swell=0;night=0;curtain=0;bits=[];spinQ=qx(.12);sv=[0,2.6];T=0;touched=0;render.t=0;mine=[];count=0;cur=null;wNow=wOld=null;bigUse=bigUse.map(function(){return 0;});
+  if(document.body.dataset.tab!=="home"){want=false;return;}if(on||S.dragged)return;load();if(!built){want=true;S.swell=1;return;}NC=innerWidth<700?96:136;on=true;leaving=false;S.on=true;S.mix=0;S.hor=null;S.swell=0;night=0;curtain=0;bits=[];spinQ=qx(.12);sv=[0,2.6];T=0;touched=0;render.t=0;mine=[];count=0;cur=null;wNow=wOld=null;bigUse=bigUse.map(function(){return 0;});
   back=document.activeElement;document.body.style.paddingTop=stage.offsetHeight+"px";root.classList.add("tripping");ui.hidden=false;
   $("bar").inert=document.querySelector("main").inert=document.querySelector("footer").inert=spot.inert=true;
   W=stage.clientWidth;H=innerHeight;m=Math.min(W*1.12,H);K=Math.max(W,H)*1.35;last=began=performance.now();window.tripScenes.reset();
@@ -869,7 +869,7 @@ function start(){
 function close(){if(on&&!leaving)history.back();}
 function leave(){if(!on||leaving)return;leaving=true;fly=null;S.view=null;leftAt=performance.now();burst0=S.burst;cls("");bars();ui.hidden=true;S.wake();}
 function finish(){hushed();fly=null;S.view=null;on=leaving=false;S.on=false;S.skip=false;S.before=S.after=S.behind=null;S.burst=S.night=S.spin=S.mix=0;S.at=S.hor=S.mouth=null;cur=null;wNow=wOld=null;root.classList.remove("tripping");document.body.style.paddingTop="";
-  $("bar").inert=document.querySelector("main").inert=document.querySelector("footer").inert=spot.inert=false;if(keyed&&back&&back.focus)back.focus({preventScroll:true});else if(document.activeElement)document.activeElement.blur();S.redraw=true;S.wake();}
+  $("bar").inert=document.querySelector("main").inert=document.querySelector("footer").inert=false;spot.inert=document.body.dataset.tab!=="home";if(keyed&&back&&back.focus)back.focus({preventScroll:true});else if(document.activeElement)document.activeElement.blur();S.redraw=true;S.wake();}
 addEventListener("popstate",function(){leave();});
 
 /* ---- hands ---- */

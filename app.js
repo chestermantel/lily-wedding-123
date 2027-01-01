@@ -6,7 +6,8 @@ function known(id){return pages.some(function(p){return p.id===id;});}
 function open(id){
   pages.forEach(function(p){p.classList.toggle("on",p.id===id);});
   links.forEach(function(a){if(a.hash==="#"+id)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
-  var name=document.getElementById(id).dataset.title;document.body.dataset.tab=id;titleEl.textContent=id==="home"?"":name;
+  var name=document.getElementById(id).dataset.title;document.body.dataset.tab=id;document.getElementById("spot").inert=id!=="home"; /* the shell only opens from Home; anywhere else it is just a shell */
+  titleEl.textContent=id==="home"?"":name;
   document.title=id==="home"?base:name+" | Kremer & Lily";scrollTo(0,0);}
 function clean(){return location.pathname+location.search;}
 document.addEventListener("click",function(e){var a=e.target.closest('a[href^="#"]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;

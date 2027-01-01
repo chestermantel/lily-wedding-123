@@ -17,9 +17,9 @@ The full site; its URL goes on the **formal invitation (early 2027)**. Live at *
 - **Tabs with clean URLs:** Home, Details, Travel, Accommodations ("Stay" in the phone menu), FAQ, Registry, RSVP, Gallery (Gallery stays last). One section shows at a time; an
   incoming `#section` opens that tab and the hash is then removed. No Our Story. **Home shows one photo only**, `photos/main.jpg` (Lily's choice, 2026-12-29).
 - **Gallery (2026-12-29):** the red-curtain cinema moved here from the journey: booth strips play as four-frame films, no audience, and the
-  shell floats under the screen (it still opens the journey). `gallery.js` draws it through `S.house` in `scene.js`.
+  shell floats under the screen as decoration. `gallery.js` draws it through `S.house` in `scene.js`.
   No back/next buttons: a click anywhere on the picture shows the next one (arrow keys also work).
-- **The shell is a hidden easter egg:** clicking it starts an endless journey of small photo games. Never add
+- **The shell is a hidden easter egg, on Home only (Chester, 2026-12-31):** on every other tab, Gallery included, it is decoration and can't be clicked (`inert`, set in `app.js`). Clicking it on Home starts an endless journey of small photo games. Never add
   hints or instructions. Each scene is a game whose win moves you on, or a calm place where the mirrored
   shell is the way out; the arrow always moves on.
 - **Journey order:** the shell ball, then the photo strips, then every scene in `rest` (`scenes.js`) shuffled fresh
