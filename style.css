@@ -52,9 +52,9 @@ body:not([data-tab=home]) .title{opacity:1;transition-delay:.35s}
 .two.narrow{grid-template-columns:minmax(0,1fr) minmax(0,250px)}
 .two.home{align-items:center}
 .stack{display:grid;gap:clamp(1.4rem,3vw,2.4rem)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1rem,2.4vw,2rem);max-width:430px;width:100%;margin-inline:auto}.pair>:last-child{margin-top:clamp(1.8rem,4vw,3.4rem)}
 .tel{font-weight:700;white-space:nowrap}
 #travel .next{margin-top:2.2rem}
-#travel .after{width:100%;margin-top:clamp(2.4rem,4vw,3.4rem)}
 .do div+div{margin-top:1.3rem}.do dt{font-size:1.15rem;line-height:1.5;font-weight:500;color:var(--ox)}
 .dusk{align-self:start;position:sticky;top:calc(var(--bar) + 24px)}
 .one>.film{width:100%;margin-top:clamp(2.4rem,5vw,4rem)}
@@ -156,8 +156,24 @@ footer a{color:inherit}footer :focus-visible{outline-color:#f8dcd3}
 @media(prefers-reduced-motion:reduce){*,*::before{transition:none!important}}
 @media(min-width:701px) and (max-width:1000px) and (min-height:760px){.hello h1{font-size:17.5vw}}
 
+/* Under the picture house: polaroids on a string of lights (polaroids.js). --sag is how far the string dips, --peek how much of it shows before you scroll */
+body{--peek:clamp(84px,13vh,128px)}
+#gallery{background:linear-gradient(#0c0106,rgba(12,1,6,0) 190px),radial-gradient(110% 70% at 50% 34%,#560d21,#2a0610 75%) #2a0610;overflow:hidden}
+.wall{--sag:clamp(44px,5vw,74px);list-style:none;margin:0;padding:clamp(26px,3.5vw,44px) 0 clamp(3.5rem,8vw,6.5rem);display:grid;grid-template-columns:repeat(3,1fr);row-gap:clamp(2.4rem,4.5vw,4.6rem)}
+.wall li{position:relative;padding:calc(var(--sag) - 9px) 11% 0}
+.cord{position:absolute;left:0;top:0;width:100%;height:var(--sag);overflow:visible}.cord path{fill:none;stroke:#a8654c;stroke-width:2px;vector-effect:non-scaling-stroke}
+.swing{position:relative;transform-origin:50% 9px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}.swing:active{cursor:grabbing}
+.swing img{width:100%;border-radius:3px;box-shadow:0 1px 1px rgba(255,255,255,.25) inset,0 22px 34px -14px rgba(0,0,0,.7),0 3px 8px rgba(0,0,0,.35);-webkit-user-drag:none;-webkit-touch-callout:none}
+.clip{position:absolute;z-index:1;left:50%;top:-9px;width:clamp(30px,3vw,42px);transform:translateX(-50%);filter:drop-shadow(0 3px 3px rgba(20,0,6,.5))}.clip .s{fill:#f3a7a2}.clip .r{fill:none;stroke:#c45f69;stroke-width:1.3;stroke-linecap:round}
+.wall li:nth-child(odd) img{rotate:-1.6deg}.wall li:nth-child(even) img{rotate:1.3deg}.wall li:nth-child(3n) img{rotate:2deg}
+.bulb{position:absolute;z-index:1;top:calc(var(--t)*var(--sag) - 1px);width:11px;height:17px;margin-left:-5.5px;transform-origin:50% 0;transform:rotate(var(--r));border-radius:45% 45% 50% 50%/32% 32% 62% 62%;background:radial-gradient(circle at 50% 60%,#fffaf0 0 22%,#ffdf9e 52%,#f2a95a);box-shadow:0 0 14px 4px rgba(255,196,110,.55),0 0 42px 14px rgba(255,160,90,.2);animation:glow 5s ease-in-out var(--d) infinite}
+.bulb::before{content:"";position:absolute;left:3px;top:-4px;width:5px;height:6px;border-radius:1px;background:#8a4f3b}
+@keyframes glow{0%,100%{opacity:1}50%{opacity:.72}}
+@media(max-width:700px){.wall{grid-template-columns:repeat(2,1fr);--sag:34px;row-gap:2.3rem}.wall li{padding-inline:7%}.bulb{width:8px;height:12px;margin-left:-4px}.bulb::before{left:2px;width:4px;height:5px}.bulb:nth-of-type(3n){display:none}}
+@media(prefers-reduced-motion:reduce){.bulb{animation:none}}
+
 /* Gallery: the whole view is a picture house, with the shell under the screen (gallery.js) */
-body[data-tab=gallery] .stage{height:100vh;height:100svh;min-height:520px;background:#1c040a;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+body[data-tab=gallery] .stage{height:calc(100vh - var(--peek));height:calc(100svh - var(--peek));min-height:470px;background:#1c040a;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 body[data-tab=gallery] #spot{left:50%;top:auto;top:calc(100% - max(74px,11.5vh));width:clamp(116px,19vh,190px)}
 body[data-tab=gallery] .title{opacity:0;transition:none}
 body[data-tab=gallery] .bar:not(.down) :is(.mark,nav a){color:#f8dcd3}body[data-tab=gallery] .bar:not(.down) :focus-visible{outline-color:#f8dcd3}

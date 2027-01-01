@@ -10,7 +10,7 @@ The full site; its URL goes on the **formal invitation (early 2027)**. Live at *
   sea at dusk. Shell pink, lagoon, oxblood, on a cream page (`--paper`; Chester asked for cream, not white, 2026-12-31). Fonts match the Save the Date (Chester, 2026-12-31): its cursive is Citadel Script (paid, Monotype), so the site uses the free look-alike Imperial Script until a web licence is bought (then change `--show`); print is Libre Baskerville. The card's SAVE THE DATE headline is Pragmatica, not used here. Lily's inspiration pictures are
   aesthetic guidance only: never paste them in.
 - **Files (all at the repo root, no build step):** `index.html`, `style.css`, `app.js` (tabs + RSVP),
-  `scene.js` (the shell and sea), `gallery.js` (the Gallery cinema), `trip.js` + `scenes.js` + `cast.js` + `models.bin` (the shell journey),
+  `scene.js` (the shell and sea), `gallery.js` (the Gallery cinema), `polaroids.js` (the swinging polaroids under it), `trip.js` + `scenes.js` + `cast.js` + `models.bin` (the shell journey),
   `config.js` (RSVP endpoint and the song), `photos/`, `sea.jpg`, `share.jpg`, `icon.png`.
   **After changing any css/js run `python3 redesign/models/refresh_versions.py`** (local, untracked): it
   updates the `?v=` hashes in `index.html` so browsers fetch the new files.
@@ -18,6 +18,8 @@ The full site; its URL goes on the **formal invitation (early 2027)**. Live at *
   incoming `#section` opens that tab and the hash is then removed. No Our Story. **Home shows one photo only**, `photos/main.jpg` (Lily's choice, 2026-12-29).
 - **Gallery (2026-12-29):** the red-curtain cinema moved here from the journey: booth strips play as four-frame films, no audience, and the
   shell floats under the screen as decoration. `gallery.js` draws it through `S.house` in `scene.js`.
+  **Polaroids (Lily, 2026-12-31):** her six (`photos/polaroid-*.jpg`) hang from a string of lights under the cinema, held by shell clips, and swing when brushed, dragged, tapped or scrolled past. They live only in the Gallery, not on Details or Travel. `--peek` in `style.css` is how much shows before scrolling.
+  Details shows two booth strips, `strip-peace.jpg` and `strip-heart.jpg` (her pick).
   No back/next buttons: a click anywhere on the picture shows the next one (arrow keys also work).
 - **The shell is a hidden easter egg, on Home only (Chester, 2026-12-31):** on every other tab, Gallery included, it is decoration and can't be clicked (`inert`, set in `app.js`). Clicking it on Home starts an endless journey of small photo games. Never add
   hints or instructions. Each scene is a game whose win moves you on, or a calm place where the mirrored
