@@ -53,10 +53,10 @@ body:not([data-tab=home]) .title{opacity:1;transition-delay:.35s}
 .two.home{align-items:center}
 .stack{display:grid;gap:clamp(1.4rem,3vw,2.4rem)}
 .tel{font-weight:700;white-space:nowrap}
-#accommodations .next{margin-top:2.2rem}
+#travel .next{margin-top:2.2rem}
+#travel .after{width:100%;margin-top:clamp(2.4rem,4vw,3.4rem)}
 .do div+div{margin-top:1.3rem}.do dt{font-size:1.45rem;line-height:1.25;font-weight:500;color:var(--ox)}
 .dusk{align-self:start;position:sticky;top:calc(var(--bar) + 24px)}
-.tight{display:none}
 .one>.film{width:100%;margin-top:clamp(2.4rem,5vw,4rem)}
 .btn{display:inline-block;font:700 1.1875rem/1.2 var(--text);color:var(--foam);background:var(--lagoon);border:1.5px solid var(--lagoon);border-radius:99px;padding:.8rem 1.6rem .85rem;text-decoration:none;cursor:pointer;transition:background-color .2s}
 .btn:hover{background:var(--deep)}
@@ -163,7 +163,5 @@ body[data-tab=gallery] #spot{left:50%;top:auto;top:calc(100% - max(74px,11.5vh))
 body[data-tab=gallery] .title{opacity:0;transition:none}
 body[data-tab=gallery] .bar:not(.down) :is(.mark,nav a){color:#f8dcd3}body[data-tab=gallery] .bar:not(.down) :focus-visible{outline-color:#f8dcd3}
 body[data-tab=gallery] .stage.still{background:#1c040a url(photos/low-tide.jpg) 50% 50%/min(92%,1100px) auto no-repeat}
-@media(max-width:860px){.wide{display:none}.tight{display:inline}.dusk{position:static}}
-@media(max-width:700px){
-  body[data-tab=accommodations] .title{font-size:clamp(2.3rem,11.6vw,3.6rem)}}
+@media(max-width:860px){.dusk{position:static}}
 @media(max-width:700px){.bar nav{gap:4px}.bar nav a{font-size:clamp(.74rem,3.5vw,1.0625rem)}}
