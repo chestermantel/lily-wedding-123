@@ -14,7 +14,7 @@ The full site; its URL goes on the **formal invitation (early 2027)**. Live at *
   `config.js` (RSVP endpoint and the song), `photos/`, `sea.jpg`, `share.jpg`, `icon.png`.
   **After changing any css/js run `python3 redesign/models/refresh_versions.py`** (local, untracked): it
   updates the `?v=` hashes in `index.html` so browsers fetch the new files.
-- **Tabs with clean URLs:** Home, Details, Travel, FAQ, Registry, RSVP, Gallery (Gallery stays last). One section shows at a time; an
+- **Tabs with clean URLs:** Home, Details, Accommodations ("Stay" in the phone menu), FAQ, Registry, RSVP, Gallery (Gallery stays last). One section shows at a time; an
   incoming `#section` opens that tab and the hash is then removed. No Our Story. **Home shows one photo only**, `photos/main.jpg` (Lily's choice, 2026-12-29).
 - **Gallery (2026-12-29):** the red-curtain cinema moved here from the journey: booth strips play as four-frame films, no audience, and the
   shell floats under the screen (it still opens the journey). `gallery.js` draws it through `S.house` in `scene.js`.
@@ -58,6 +58,8 @@ The full site; its URL goes on the **formal invitation (early 2027)**. Live at *
   `?action=diagnose` before relying on it. On localhost and `test.` the tab also offers a pretend household
   that saves nothing. `rsvp-details.html` now only redirects to the RSVP tab; `rsvp-config.js` is kept for
   `peepeepoopoo/`.
+- **Accommodations (2026-12-31):** replaced Travel (`#travel` still opens it). Lily's wording, four of her Lago Mar photos (`photos/stay-*.jpg`). Booking is by phone only: no link to the hotel's
+  booking site, she doesn't want guests booking there. A group code for online booking may come Monday 2027-01-04.
 - **Still pending from Lily:** registry link and wording; a dress-code FAQ to add back later.
 - **The old site ("The Engraved Suite")** is archived in git: branch `archive/engraved-suite`, tag
   `old-site-2026-12-28`. To bring it back, restore its files from the tag and push.

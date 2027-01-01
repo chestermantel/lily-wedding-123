@@ -12,10 +12,10 @@ function clean(){return location.pathname+location.search;}
 document.addEventListener("click",function(e){var a=e.target.closest('a[href^="#"]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;
   var id=a.hash.slice(1);if(!known(id))return;e.preventDefault();
   if((history.state||{}).tab!==id)history.pushState({tab:id},"",clean());open(id);});
-addEventListener("popstate",function(e){var h=location.hash.slice(1),id=known(h)?h:(e.state||{}).tab;if(!known(id))id="home";
+addEventListener("popstate",function(e){var h=location.hash.slice(1).replace("travel","accommodations"),id=known(h)?h:(e.state||{}).tab;if(!known(id))id="home";
   if(location.hash)history.replaceState({tab:id},"",clean());open(id);});
 if("scrollRestoration" in history)history.scrollRestoration="manual";
-var first=location.hash.slice(1);if(!known(first))first=(history.state||{}).tab;if(!known(first))first="home";
+var first=location.hash.slice(1).replace("travel","accommodations"); /* its old name */if(!known(first))first=(history.state||{}).tab;if(!known(first))first="home";
 history.replaceState({tab:first},"",clean());open(first);
 function down(){bar.classList.toggle("down",scrollY>(/^(home|gallery)$/.test(document.body.dataset.tab)?document.querySelector(".stage").offsetHeight*.62:Math.max(8,Math.min(titleEl.offsetTop,document.getElementById("spot").getBoundingClientRect().top+scrollY)-bar.offsetHeight+8)));}
 addEventListener("scroll",down,{passive:true});down();
