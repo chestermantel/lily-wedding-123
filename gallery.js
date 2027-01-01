@@ -3,7 +3,7 @@
 (function(){
 "use strict";
 var S=window.shell;if(!S||!S.gl)return;
-var gl=S.gl,stage=document.querySelector(".stage"),FILMS=[4,5,0,7,2,6,8,3,9,10],P=window.PHOTOS;     /* four photos to a film: film n is photos/big/4n to 4n+3 */
+var gl=S.gl,stage=document.querySelector(".stage"),FILMS=[4,0,7,2,6,8,3,9,10],P=window.PHOTOS;     /* four photos to a film: film n is photos/big/4n to 4n+3 */
 var FS=`#version 300 es
 precision highp float;out vec4 o;uniform vec2 R,Fc;uniform float T,K,Q,Z,Ar;uniform vec4 B;uniform sampler2D I;
 float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}

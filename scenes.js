@@ -83,7 +83,7 @@ made.push(function(){return {door:1,cls:"grab",hor:.10,spin:.32,
 
 /* 2. every strip, hung along an endless string of pearls. Scroll along it, pluck it, pull on it and it snaps */
 made.push(function(){return {door:1,cls:"grab",leave:function(){if(!this.at){this.at=X.T;this.bx=0;X.sprinkle([0,this.str(0),60],16);}},hor:.14,
-  enter:function(){var cw=clamp(X.W*.104,96,190),n=min(X.N>>2,max(13,Math.ceil(X.W/cw)+3)),s=this;this.pan=this.pv=0;this.L=n*cw;this.pl=0;this.ch=[];this.u=clamp(X.W*.0105,9,15);this.d=new Float32Array(81);this.dv=new Float32Array(81);this.hang=[];var ord=[],k=0,o0=[5,0,8,1,6,2,9,3,7,10,4];while(ord.length<n)ord.push(o0[ord.length%11]);
+  enter:function(){var cw=clamp(X.W*.104,96,190),n=min(X.N>>2,max(13,Math.ceil(X.W/cw)+3)),s=this;this.pan=this.pv=0;this.L=n*cw;this.pl=0;this.ch=[];this.u=clamp(X.W*.0105,9,15);this.d=new Float32Array(81);this.dv=new Float32Array(81);this.hang=[];var ord=[],k=0,o0=[0,8,1,6,2,9,3,7,10,4];while(ord.length<n)ord.push(o0[ord.length%10]);
     ord.forEach(function(g,c){var w=cw*.80,x=(c-(n-1)/2)*cw,sy=s.str(x),th=X.H*(.012+.045*rnd(c,3)),drop=X.H/2-sy+th,tot=0,i;for(i=0;i<4;i++){var a=X.INFO[g*4+i][0];tot+=a>1?w*.99/a:w*.80/a;}var sc=min(1,(X.H*.86-drop)/tot),y=sy,ns=[{x:x,y:y,px:x,py:y}],seg=[th];y=X.H/2-drop;ns.push({x:x,y:y,px:x,py:y});
       for(i=0;i<4;i++){a=X.INFO[g*4+i][0];var ww=(a>1?w:w*.80)*sc,h=ww/a*.99;y-=h;ns.push({x:x,y:y,px:x,py:y});seg.push(h);X.img(X.cards[k],g*4+i);X.cards[k].lead=false;s.hang[k]=[c,i+1,ww,h];k++;}s.ch.push({x:x,n:ns,s:seg,z:(c%2?-1:1)*46,tw:0,tv:0});});},
   str:function(x){var g=clamp(x/X.W+.5,0,1)*80,i=min(79,g|0),f=g-i,v=x/X.W*2;return X.H*(wide()?.385:.375)+X.H*.055*v*v+this.d[i]*(1-f)+this.d[i+1]*f;},

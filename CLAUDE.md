@@ -15,7 +15,7 @@ The full site; its URL goes on the **formal invitation (early 2027)**. Live at *
   **After changing any css/js run `python3 redesign/models/refresh_versions.py`** (local, untracked): it
   updates the `?v=` hashes in `index.html` so browsers fetch the new files.
 - **Tabs with clean URLs:** Home, Details, Travel, FAQ, Registry, RSVP, Gallery (Gallery stays last). One section shows at a time; an
-  incoming `#section` opens that tab and the hash is then removed. No Our Story. **Home shows one photo only**, `photos/main.jpg` (Lily's choice, 2026-12-29).
+  incoming `#section` opens that tab and the hash is then removed. No Our Story. **Home (Chester, 2026-12-31):** opens on `photos/main.jpg` full screen with the names over it (`.hero`), then the two strips Lily sent (`strip-eagles*.jpg`). The shell is no longer the main thing there: the stage is only a strip of sea above the footer (`order` in `style.css`), and `widen()` / `narrow()` in `trip.js` stretch it over the window and back.
 - **Gallery (2026-12-29):** the red-curtain cinema moved here from the journey: booth strips play as four-frame films, no audience, and the
   shell floats under the screen as decoration. `gallery.js` draws it through `S.house` in `scene.js`.
   **Polaroids (Lily, 2026-12-31):** her six (`photos/polaroid-*.jpg`) hang from a string of lights under the cinema, held by shell clips, and swing when brushed, dragged, tapped or scrolled past. They live only in the Gallery, not on Details or Travel. `--peek` in `style.css` is how much shows before scrolling.
@@ -47,6 +47,7 @@ The full site; its URL goes on the **formal invitation (early 2027)**. Live at *
 - **Galaxy:** the sun (shell) never leaves the middle. Drag or sideways scroll orbits it, up/down tilts, scroll or pinch flies in and out. No sliding sideways.
   The shell and the stars turn with your point of view (`pov` on the scene, read in `scene.js`; world 3 draws the sky as a sphere). **Bricks:** one ball, never more. **Pinball:** left/right arrow keys are the flippers. **Jigsaw:** couple photos only.
 - **Hotel:** a hidden-pairs game, so nothing (palms, curtain gaps) may cover or give away a window. **Shark:** always wears one of the five Mercer faces, never Chester. **Constellation:** no photo appears in the middle when it is joined up. **Lanterns:** 12 (7 on a phone).
+  **The strip with Lily in the blue shirt** (frames 20 to 23) is shown nowhere at Chester's request (`CAST.out`; also left out of `FILMS` in `gallery.js`).
   **Hall of mirrors:** only the two face-paint photos (`paint` set), and no other scene may show them (`PAINT` in `trip.js` keeps them out of every draw; never list 82 or 83 by hand). **Mosaic:** 44 pictures across (38 on a phone), set by `N` in `mosaic()`; the tile clicked must be the picture that grows (`tile()` and the shader's `who2()` do the same sum, change both together).
   **Cornhole:** flick or tap; `see()` in `cornhole()` and world 32 in `trip.js` share the same camera numbers, so change both together.
 - **Focus rings:** the shell never shows one (it swells instead); the journey's buttons show one only while Tab is in use.

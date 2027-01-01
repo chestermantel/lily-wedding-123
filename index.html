@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Imperial+Script&family=Libre+Baskerville:wght@400..700&display=swap" rel="stylesheet">
 <script>document.documentElement.className="js"</script>
-<link rel="stylesheet" href="style.css?v=91992b2e">
+<link rel="stylesheet" href="style.css?v=d10b80d4">
 </head>
 <body data-tab="home">
 <header class="bar" id="bar">
@@ -37,10 +37,6 @@
 <div class="stage">
   <canvas id="scene" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%"></canvas>
   <button id="spot" type="button" aria-label="Open the shell and wander through photos of Kremer and Lily"></button>
-  <div class="hello">
-    <h1><span>Kremer</span> <span>&amp; Lily</span></h1>
-    <p>Please join us for our wedding celebration on <strong>September 18, 2027</strong></p>
-  </div>
   <p class="title" id="title" aria-hidden="true"></p>
   <div class="trip" id="trip" role="dialog" aria-label="Photos of Kremer and Lily" hidden>
     <button type="button" id="on" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
@@ -58,12 +54,22 @@
 <main>
   <section class="page" id="home" data-title="Home">
     <h2 class="vh">Welcome</h2>
+    <div class="hero">
+      <img src="photos/main.jpg" width="1200" height="1809" decoding="async" fetchpriority="high" alt="Black-and-white photo of Kremer kissing Lily’s hand as she smiles against his shoulder">
+      <div class="hello">
+        <h1><span>Kremer</span> <span>&amp; Lily</span></h1>
+        <p>Please join us for our wedding celebration on <strong>September 18, 2027</strong></p>
+      </div>
+    </div>
     <div class="two home">
       <div class="copy">
         <p class="big">Lago Mar Beach Resort &amp;&nbsp;Club<br>Fort Lauderdale, Florida</p>
         <p>We’ll be adding details here as the day gets closer, so please check back for updates.</p>
       </div>
-      <img class="film" src="photos/main.jpg" width="1200" height="1809" decoding="async" alt="Black-and-white photo of Kremer kissing Lily’s hand as she smiles against his shoulder">
+      <div class="reel">
+        <img class="film" src="photos/strip-eagles.jpg" width="1540" height="586" loading="lazy" decoding="async" alt="Photo-booth strip on a red curtain: Lily looks up smiling as Kremer leans in and kisses her">
+        <img class="film" src="photos/strip-eagles-bw.jpg" width="1540" height="586" loading="lazy" decoding="async" alt="The same four pictures in black and white">
+      </div>
     </div>
   </section>
 
@@ -171,12 +177,12 @@
   <p>Questions? Write to <a href="mailto:lilyandkremer@gmail.com">lilyandkremer@gmail.com</a></p>
 </footer>
 <script src="config.js?v=8134f569"></script>
-<script src="app.js?v=8a905898"></script>
+<script src="app.js?v=60dee164"></script>
 <script src="scene.js?v=899ed7db"></script>
-<script src="cast.js?v=87fdda26"></script>
-<script src="gallery.js?v=2717d959"></script>
+<script src="cast.js?v=634f23d6"></script>
+<script src="gallery.js?v=2878321a"></script>
 <script src="polaroids.js?v=e2815d15"></script>
-<script src="trip.js?v=1372fedc"></script>
-<script src="scenes.js?v=07695320"></script>
+<script src="trip.js?v=98878a28"></script>
+<script src="scenes.js?v=5159f3ea"></script>
 </body>
 </html>

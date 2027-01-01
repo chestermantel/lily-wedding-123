@@ -30,15 +30,24 @@ address{font-style:normal}
 .still{background:url(sea.jpg) 50% 78%/cover}.still #scene{display:none!important}
 #spot:focus,#spot:focus-visible{outline:none}.trip:not(.tabbed) :focus-visible{outline:none}
 #spot{border:0;padding:0;background:none;border-radius:50%;cursor:grab;-webkit-tap-highlight-color:transparent;position:absolute;left:50%;top:34.5%;width:min(35vh,66vw);touch-action:pan-y;aspect-ratio:1;transform:translate(-50%,-50%);transition:left .9s cubic-bezier(.6,0,.2,1),top .9s cubic-bezier(.6,0,.2,1),width .9s cubic-bezier(.6,0,.2,1)}
-.hello{position:absolute;left:0;right:0;top:53.5%;text-align:center;color:var(--ox);transition:opacity .35s .35s;will-change:opacity}
-.hello h1{font-size:clamp(5rem,min(13.4vw,22vh),13.5rem);line-height:.9}
-.hello p{font-size:clamp(1rem,2.2vh,1.3rem);font-weight:500;margin-top:.35em}
+/* Home opens on the photograph, and its stage is only a strip of sea with the shell on it, down by the footer */
+.hero{position:relative;height:100vh;height:100svh;min-height:540px;overflow:hidden;background:#050404}
+.hero img{position:absolute;right:0;top:0;width:max(56%,min(66%,calc(100vh*.95)));height:100%;object-fit:cover;object-position:50% 34%;-webkit-mask:linear-gradient(90deg,transparent,#000 34%);mask:linear-gradient(90deg,transparent,#000 34%)}
+.hello{position:absolute;left:max(40px,calc(var(--edge)*.7));bottom:clamp(44px,11vh,120px);color:#fdeedd}
+.hello h1{font-size:clamp(5.6rem,min(13vw,25vh),13.5rem);line-height:.86;color:inherit}.hello h1 span{display:block}
+.hello p{font-size:clamp(1rem,2.2vh,1.3rem);font-weight:500;margin-top:1.1em;max-width:22em}
 .hello strong{font-weight:700;white-space:nowrap}
+body[data-tab=home] .stage{order:1;height:clamp(250px,36vh,330px);min-height:0;--horizon:.70}body[data-tab=home] footer{order:2}
+body[data-tab=home] #spot{top:45%;width:clamp(128px,18vh,164px)}
+body[data-tab=home] .bar:not(.down) :is(.mark,nav a){color:#fdeedd}body[data-tab=home] .bar:not(.down) :focus-visible{outline-color:#fdeedd}
+body[data-tab=home] main{background:var(--paper)}
+.two.home{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+.reel{display:grid;gap:clamp(1.1rem,2vw,1.7rem)}
+.stage.cut,.cut #spot,.tripping .stage,.tripping #spot{transition:none!important}
 .still #spot{display:none}
 .title{position:absolute;left:var(--edge);bottom:31%;font-size:clamp(4.4rem,10.5vw,9.2rem);line-height:1;opacity:0;transition:opacity .35s;will-change:opacity}
 body:not([data-tab=home]) .stage{--horizon:.76;height:min(52vh,470px);min-height:330px}
 body:not([data-tab=home]) #spot{left:calc(100% - var(--edge) - 130px);top:54%;width:205px}
-body:not([data-tab=home]) .hello{opacity:0;visibility:hidden;transition:none}
 body:not([data-tab=home]) .title{opacity:1;transition-delay:.35s}
 
 /* Content */
@@ -75,8 +84,8 @@ body:not([data-tab=home]) .title{opacity:1;transition-delay:.35s}
 /* Inside the shell: the scene takes the whole window */
 .tripping,.tripping body{overflow:hidden;overscroll-behavior:none}
 .tripping #trip{scrollbar-width:none}
-.tripping .stage,.tripping body:not([data-tab=home]) .stage{position:fixed;inset:0 0 auto;z-index:20;height:100vh;height:100dvh;min-height:0;touch-action:none;user-select:none;-webkit-user-select:none}
-.tripping .hello,.tripping .title{opacity:0!important;visibility:hidden;transition:none}
+.tripping body[data-tab] .stage{position:fixed;inset:0 0 auto;z-index:20;height:100vh;height:100dvh;min-height:0;touch-action:none;user-select:none;-webkit-user-select:none}
+.tripping .title{opacity:0!important;visibility:hidden;transition:none}
 .tripping #spot{pointer-events:none}
 .trip{position:absolute;inset:0;color:var(--foam);pointer-events:none}
 .trip[hidden]{display:none}
@@ -129,7 +138,7 @@ footer a{color:inherit}footer :focus-visible{outline-color:#f8dcd3}
 
 @media(max-width:860px){
   body{font-size:1rem}
-  .two,.two.narrow{grid-template-columns:minmax(0,1fr)}
+  .two,.two.narrow,.two.home{grid-template-columns:minmax(0,1fr)}
   .two>.film,.stack{max-width:min(100%,440px)}
   .two>.strip{width:210px}
 }
@@ -139,9 +148,10 @@ footer a{color:inherit}footer :focus-visible{outline-color:#f8dcd3}
   .bar nav{width:100%;max-width:460px;margin:0 auto;justify-content:space-between;gap:6px}
   .stage{--horizon:.84}
   #spot{top:30%;width:min(30.5vh,66vw)}
-  .hello{top:47.5%;padding:0 20px}
-  .hello h1{font-size:clamp(5rem,min(29vw,16vh),9.5rem);line-height:.84}
-  .hello h1 span{display:block}
+  .hero{height:calc(100vh - 44px);height:calc(100svh - 44px)}
+  .hero img{width:100%;height:88%;object-position:58% 20%;-webkit-mask:linear-gradient(#000 62%,transparent);mask:linear-gradient(#000 62%,transparent)}
+  .hello{left:24px;right:24px;bottom:30px;text-align:center}
+  .hello h1{font-size:clamp(4.4rem,min(24vw,13vh),8rem);line-height:.84}
   .hello p{font-size:1rem;line-height:1.5;text-wrap:balance;margin-top:.7em}
   .hello strong{display:block;font-size:1.2rem}
   body:not([data-tab=home]) .stage{--horizon:.80;height:312px;min-height:0}
@@ -151,10 +161,10 @@ footer a{color:inherit}footer :focus-visible{outline-color:#f8dcd3}
   .trip button{right:12px}.trip .deck{left:12px;gap:6px}#out{top:12px}
   footer{display:block}footer p+p{margin-top:.4rem}
 }
-@media(max-width:700px) and (max-height:730px){.hello{top:44.5%}.hello h1{font-size:clamp(4rem,min(26vw,14vh),6.4rem)}.hello p{font-size:.9375rem;margin-top:.5em}}
+@media(max-width:700px) and (max-height:730px){.hello{bottom:20px}.hello h1{font-size:clamp(3.8rem,min(22vw,12vh),6rem)}.hello p{font-size:.9375rem;margin-top:.5em}}
 @media(max-width:350px){.bar{padding:0 10px}}
 @media(prefers-reduced-motion:reduce){*,*::before{transition:none!important}}
-@media(min-width:701px) and (max-width:1000px) and (min-height:760px){.hello h1{font-size:17.5vw}}
+@media(min-width:701px) and (max-width:1000px) and (min-height:760px){.hello h1{font-size:15vw}}
 
 /* Under the picture house: polaroids on a string of lights (polaroids.js). --sag is how far the string dips, --peek how much of it shows before you scroll */
 body{--peek:clamp(84px,13vh,128px)}
