@@ -47,7 +47,7 @@ function post(b){if(demo)return pretend(b);
   return fetch(EP,{method:"POST",headers:{"content-type":"text/plain;charset=utf-8"},body:JSON.stringify(b)}).then(function(r){return r.json();}).catch(function(){return {error:"network"};});}
 
 function closed(){
-  show("RSVPs aren’t open yet",[para("When they are, you’ll find your invitation here by name and reply for everyone on it. Please RSVP by July 31, 2027."),
+  show("RSVPs aren’t open yet",[para("When they are, you’ll find your invitation here by name and reply for everyone on it. Please RSVP by August 7, 2027."),
     isTest?h("p",{className:"demo"},"Preview only: ",h("button",{type:"button",text:"try the RSVP with a pretend household",on:function(){demo=true;find();}})):null],true);
 }
 function find(first){
