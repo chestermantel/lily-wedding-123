@@ -5,9 +5,10 @@
 ## 1. Main wedding website — `index.html`
 The full site; its URL goes on the **formal invitation (early 2027)**. Live at **kremerandlily.com**. (Renamed from `lilyandkremer.com`, which now permanently redirects here — see Deploy & verify. Contact email stays `lilyandkremer@gmail.com`.)
 
-- **Design (Lily's December 2026 redesign, made the main site by Chester on 2026-12-28):** vintage Miami
-  coastal, a little Hollywood, a little Studio 54. A mirror-ball scallop shell drawn in WebGL floats over a
-  sea at dusk. Shell pink, lagoon, oxblood, on a cream page (`--paper`; Chester asked for cream, not white, 2026-12-31). Fonts match the Save the Date (Chester, 2026-12-31): its cursive is Citadel Script (paid, Monotype), so the site uses the free look-alike Imperial Script until a web licence is bought (then change `--show`); print is Libre Baskerville. The card's SAVE THE DATE headline is Pragmatica, not used here. Lily's inspiration pictures are
+- **Design (Lily, 2026-12-31, her texts):** arriving at a glamorous vintage Florida beach resort in the afternoon and staying until the disco balls come out at night. Every tab has its own color and is laid
+  out in color blocks from her palette (names and hexes at the top of `style.css`); cream, sangria and deep lagoon carry most of it, teal throughout. Along the tabs it goes from afternoon to night: the sun
+  sinks behind the figures, a moon on RSVP, a mirror ball in the Gallery. No sea and no floating shell on any tab: each header shows an icon of the two of them instead, `photos/us/*.webp`, cut out of their own photos
+  and printed like posters in her colors. Fonts match the Save the Date (Chester, 2026-12-31): its cursive is Citadel Script (paid, Monotype), so the site uses the free look-alike Imperial Script until a web licence is bought (then change `--show`); print is Libre Baskerville. Lily's inspiration pictures are
   aesthetic guidance only: never paste them in.
 - **Files (all at the repo root, no build step):** `index.html`, `style.css`, `app.js` (tabs + RSVP),
   `scene.js` (the shell and sea), `gallery.js` (the Gallery cinema), `polaroids.js` (the swinging polaroids under it), `trip.js` + `scenes.js` + `cast.js` + `models.bin` (the shell journey),
@@ -15,13 +16,13 @@ The full site; its URL goes on the **formal invitation (early 2027)**. Live at *
   **After changing any css/js run `python3 redesign/models/refresh_versions.py`** (local, untracked): it
   updates the `?v=` hashes in `index.html` so browsers fetch the new files.
 - **Tabs with clean URLs:** Home, Details, Travel, FAQ, Registry, RSVP, Gallery (Gallery stays last). One section shows at a time; an
-  incoming `#section` opens that tab and the hash is then removed. No Our Story. **Home (Chester, 2026-12-31):** opens on `photos/main.jpg` with the names over it (`.hero`, short enough that "Lago Mar" shows without scrolling: he wants it close), then one strip, `strip-eagles-bw.jpg`. No shell and no sea on Home (2026-12-31): the shell is the small logo in the top bar (`#mark`, picture `shell.webp`, rendered from the real model), above the menu on phones. `widen()` / `narrow()` in `trip.js` open the sea in a circle from the logo and close it again; while Home shows, `scene.js` draws nothing and only does the journey's getting-ready work (`chores`).
-- **Gallery (2026-12-29):** the red-curtain cinema moved here from the journey: seven booth strips (`photos/reel/`, four pictures each, order in `REEL`, set by Lily's reactions in her texts: the ring first, the blue shirt second; she disliked strips 0, 1, 3 and 5, don't bring them back; `CUT` leaves the top picture off strip 7) play one picture after another without a break or countdown (2026-12-31), no audience, and the
-  shell floats under the screen as decoration. `gallery.js` draws it through `S.house` in `scene.js`.
+  incoming `#section` opens that tab and the hash is then removed. No Our Story. **Home (Chester, 2026-12-31):** opens on `photos/main.jpg` with the names over it (`.hero`, short enough that "Lago Mar" shows without scrolling: he wants it close), then one strip, `strip-eagles-bw.jpg`. No shell and no sea on Home (2026-12-31): the shell is the small logo in the top bar (`#mark`, picture `shell.webp`, rendered from the real model), above the menu on phones. `widen()` / `narrow()` in `trip.js` open the sea in a circle from the logo and close it again; on every tab but the Gallery `scene.js` draws nothing and only does the journey's getting-ready work (`chores`).
+- **Gallery (2026-12-29):** the red-curtain cinema moved here from the journey: seven booth strips (`photos/reel/`, four pictures each, order in `REEL`, set by Lily's reactions in her texts: the ring first, the blue shirt second; she disliked strips 0, 1, 3 and 5, don't bring them back; `CUT` leaves the top picture off strip 7) play one picture after another without a break or countdown (2026-12-31), no audience, and a
+  mirror ball hangs by the screen (drawn in `scene.js`, its specks of light in `gallery.js`). `gallery.js` draws it through `S.house` in `scene.js`.
   **Polaroids (Lily, 2026-12-31):** her six (`photos/polaroid-*.jpg`) hang from a string of lights under the cinema, held by shell clips, and swing when brushed, dragged, tapped or scrolled past. They live only in the Gallery, not on Details or Travel. `--peek` in `style.css` is how much shows before scrolling.
   Details shows two booth strips, `strip-peace.jpg` and `strip-heart.jpg` (her pick), with the red-curtain strip `strip-eagles.jpg` across below them (Chester).
   No back/next buttons: a click anywhere on the picture shows the next one (arrow keys also work).
-- **The shell is a hidden easter egg, on Home only (Chester, 2026-12-31):** clicking the top-bar logo on Home starts an endless journey of small photo games; on every other tab the logo leads Home, and the big floating shell there is decoration (`#spot` is only an empty box saying where it floats). Never add
+- **The shell is a hidden easter egg, on Home only (Chester, 2026-12-31):** clicking the top-bar logo on Home starts an endless journey of small photo games; on every other tab the logo leads Home (`#spot` is only an empty box saying where the shell or mirror ball is drawn). Never add
   hints or instructions. Each scene is a game whose win moves you on, or a calm place where the mirrored
   shell is the way out; the arrow always moves on.
 - **Journey order:** the shell ball, then the photo strips, then every scene in `rest` (`scenes.js`) shuffled fresh
@@ -32,7 +33,7 @@ The full site; its URL goes on the **formal invitation (early 2027)**. Live at *
   world is still one `else if(W==n){` block starting on its own line with two spaces (raise the `k<33` loop in `build()`); a new card material goes in `CARDS`.
 - **Photos by game (2026-12-29):** `cast.js` sorts every photo into ten sets that don't overlap; `PICS` in `scenes.js` says which game shows
   which. Least recently shown come first, and neighbours in the order don't share a set. No booth pictures on the cake. A new scene needs a `PICS` line and `pics:` in its `at(...)`.
-- **Tab changes (2026-12-29):** the canvas keeps its full height and slides (`fit()` in `scene.js`); never resize it per frame, that is what made tabs choppy.
+- **Tab changes:** the canvas keeps its full height even where the stage has none (`fit()` in `scene.js`); never resize it per frame, that is what made tabs choppy.
   Background work for the journey must go through `calmly()` / `S.busy()` so it waits while a tab moves or the menu is in use.
 - **Transitions:** `hurry` in `trip.js` runs exits and flights at about double speed. Going in or out by the shell opens it (`gulp`); in the jellyfish
   scene it opens as the cursor nears (`gape`).

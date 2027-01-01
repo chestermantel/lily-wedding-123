@@ -806,7 +806,7 @@ function go(sc,sailing){
   if(sailing){wOld=null;since=T-1;born=T-1.6;prevShell=null;curtain=sc.curtain?1:0;S.hor=null;if(wNow){wNow.x=1;if(!wNow.wipe)wNow.wipe=1;}snap=3;cards.forEach(function(c,i){c.delay=0;rest(c.t);sc.place(c,c.t,i);c.p=c.t.p.slice();c.q=c.t.q.slice();c.w=c.t.w;c.h=c.t.h;c.round=c.t.round;c.al=c.t.al;c.v=[0,0,0];});}
   else{fly=null;S.view=null;}if(wNow&&wOld&&wOld!==wNow&&wNow.k===wOld.k&&sc.sameWorld){wNow=wOld;wOld=null;}
   cls(sc.cls||"point");count++;bars(wNow?BARS[wNow.k]||"#2a0f14":"#3b0a18");}
-var BARS={1:"#04222b",2:"#02090f",3:"#0a030a",4:"#2a0a12",5:"#3a0a16",6:"#2a0f14",7:"#5a1220",8:"#d98f92",9:"#c99a92",10:"#4b1020",12:"#3a0713",15:"#2a0f14",17:"#2b0509",18:"#7e3f5a",19:"#c79a77",20:"#8c3036",21:"#1a0509",22:"#2b0509",23:"#5d0a14",25:"#9a4f25",26:"#1f8286"},meta=document.querySelector("meta[name=theme-color]"),bar0=meta.content;
+var BARS={1:"#04222b",2:"#02090f",3:"#0a030a",4:"#2a0a12",5:"#3a0a16",6:"#2a0f14",7:"#5a1220",8:"#d98f92",9:"#c99a92",10:"#4b1020",12:"#3a0713",15:"#2a0f14",17:"#2b0509",18:"#7e3f5a",19:"#c79a77",20:"#8c3036",21:"#1a0509",22:"#2b0509",23:"#5d0a14",25:"#9a4f25",26:"#1f8286"},meta=document.querySelector("meta[name=theme-color]"),bar0="#111010";
 function bars(c){meta.content=c||bar0;document.body.style.background=root.style.background=c||"";}
 var going=0,tapping=null,born=0;
 function next(){if(leaving||!on||(fly&&fly.ph<1))return;touched=T;going=0;var sc=window.tripScenes.next(count);if(!sc.via||calm()||!cur||fly){go(sc);return;}going=T;setSail(sc);}
@@ -877,7 +877,7 @@ function start(){
   S.before=step;S.after=render;S.behind=behind;go(window.tripScenes.next(0));S.wake();}
 function close(){if(on&&!leaving)history.back();}
 function leave(){if(!on||leaving)return;leaving=true;fly=null;S.view=null;leftAt=performance.now();burst0=S.burst;cls("");bars();ui.hidden=true;narrow();S.wake();}
-function finish(){hushed();fly=null;S.view=null;on=leaving=false;S.on=false;S.skip=false;S.before=S.after=S.behind=null;S.burst=S.night=S.spin=S.mix=0;S.at=S.hor=S.mouth=null;cur=null;wNow=wOld=null;stage.classList.add("cut");root.classList.remove("tripping");settle();requestAnimationFrame(function(){requestAnimationFrame(function(){stage.classList.remove("cut");});});
+function finish(){hushed();fly=null;S.view=null;on=leaving=false;S.on=false;S.skip=false;S.before=S.after=S.behind=null;S.burst=S.night=S.spin=S.mix=0;S.at=S.hor=S.mouth=null;cur=null;wNow=wOld=null;root.classList.remove("tripping");settle();
   $("bar").inert=document.querySelector("main").inert=document.querySelector("footer").inert=false;if(keyed&&back&&back.focus)back.focus({preventScroll:true});else if(document.activeElement)document.activeElement.blur();S.redraw=true;S.wake();}
 addEventListener("popstate",function(){leave();});
 

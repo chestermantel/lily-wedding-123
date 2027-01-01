@@ -1,16 +1,16 @@
 (function(){
 "use strict";
 /* ---- Tabs: one section at a time, a clean address, and Back/Forward that work ---- */
-var pages=[].slice.call(document.querySelectorAll(".page")),links=[].slice.call(document.querySelectorAll(".bar nav a")),base=document.title,titleEl=document.getElementById("title"),bar=document.getElementById("bar");
+var pages=[].slice.call(document.querySelectorAll(".page")),links=[].slice.call(document.querySelectorAll(".bar nav a")),base=document.title,bar=document.getElementById("bar");
+var TOPS={home:"#111010",details:"#ED806B",travel:"#68B8C2",faq:"#10555B",registry:"#B73E66",rsvp:"#701F28",gallery:"#111010"}; /* each tab's own colour, for the browser's bar */
 function moved(id){return id==="accommodations"?"travel":id;} /* that tab is part of Travel now; old links still work */
 function known(id){return pages.some(function(p){return p.id===id;});}
 function open(id){
-  var st=document.querySelector(".stage"),was=document.body.dataset.tab;if((was==="home")!==(id==="home")){st.classList.add("cut");requestAnimationFrame(function(){requestAnimationFrame(function(){st.classList.remove("cut");});});} /* Home has no sea, so it does not slide */
   pages.forEach(function(p){p.classList.toggle("on",p.id===id);});
   links.forEach(function(a){if(a.hash==="#"+id)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
   var name=document.getElementById(id).dataset.title;document.body.dataset.tab=id;document.getElementById("mark").setAttribute("aria-label",id==="home"?"Open the shell and wander through photos of Kremer and Lily":"Kremer and Lily, home"); /* on Home the little shell in the top bar opens the journey (trip.js); anywhere else it is a logo that leads Home */
-  titleEl.textContent=id==="home"?"":name;
-  document.title=id==="home"?base:name+" | Kremer & Lily";scrollTo(0,0);}
+  document.querySelector("meta[name=theme-color]").content=TOPS[id];
+  document.title=id==="home"?base:name+" | Kremer & Lily";scrollTo(0,0);down();}
 function clean(){return location.pathname+location.search;}
 document.addEventListener("click",function(e){var a=e.target.closest('a[href^="#"]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;
   var id=a.hash.slice(1);if(!known(id))return;e.preventDefault();
@@ -21,8 +21,8 @@ addEventListener("popstate",function(e){if(document.documentElement.classList.co
 if("scrollRestoration" in history)history.scrollRestoration="manual";
 var first=moved(location.hash.slice(1));if(!known(first))first=moved((history.state||{}).tab);if(!known(first))first="home";
 history.replaceState({tab:first},"",clean());open(first);
-/* the bar takes its paper ground before anything you read slides under it */
-function down(){var t=document.body.dataset.tab,y=t==="home"?innerWidth<=700?40:document.querySelector(".hello").offsetTop-bar.offsetHeight:t==="gallery"?document.querySelector(".stage").offsetHeight*.62:Math.max(8,Math.min(titleEl.offsetTop,document.getElementById("spot").getBoundingClientRect().top+scrollY)-bar.offsetHeight+8);bar.classList.toggle("down",scrollY>y);}
+/* on Home and the Gallery the bar is clear over the picture, and takes its colour before anything you read slides under it */
+function down(){var t=document.body.dataset.tab,y=t==="home"?innerWidth<=700?40:document.querySelector(".hello").offsetTop-bar.offsetHeight:t==="gallery"?document.querySelector(".stage").offsetHeight*.62:-1;bar.classList.toggle("down",scrollY>y);}
 addEventListener("scroll",down,{passive:true});down();
 
 /* ---- RSVP: find the household, answer for each person, dietary needs, review, send ---- */

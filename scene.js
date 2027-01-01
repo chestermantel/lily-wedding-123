@@ -124,9 +124,15 @@ function quad(arr,a,b,c,d,n,extra){[[a,0,0],[b,1,0],[c,1,1],[a,0,0],[c,1,1],[d,0
         quad(tiles,q[0],q[1],q[2],q[3],n,[mid[0],mid[1],mid[2],rnd()]);
       }}}
 });
+/* the mirror ball that hangs in the Gallery: the same mirrors, in rows round a globe */
+var ballB=[],ballT=[];(function(){var i,j,N=28,M=18,RW=26;function at(r,la,lo){return [r*Math.cos(la)*Math.sin(lo),r*Math.sin(la),r*Math.cos(la)*Math.cos(lo)];}
+  for(j=0;j<M;j++)for(i=0;i<N;i++){var a0=(j/M-.5)*Math.PI,a1=((j+1)/M-.5)*Math.PI,o0=i/N*6.28319,o1=(i+1)/N*6.28319;quad(ballB,at(.985,a0,o0),at(.985,a0,o1),at(.985,a1,o1),at(.985,a1,o0),at(1,(a0+a1)/2,(o0+o1)/2),[0,0,0,0]);}
+  for(j=0;j<RW;j++){var b0=(j/RW-.5)*Math.PI,b1=((j+1)/RW-.5)*Math.PI,bm=(b0+b1)/2,cnt=Math.max(4,Math.round(Math.cos(bm)*2*RW)),g=.05*(b1-b0);
+    for(i=0;i<cnt;i++){var l0=(i+.05)/cnt*6.28319,l1=(i+.95)/cnt*6.28319,n=at(1,bm,(l0+l1)/2);n=nrm([n[0]+(rnd()-.5)*.10,n[1]+(rnd()-.5)*.10,n[2]+(rnd()-.5)*.10]);var m=at(1,bm,(l0+l1)/2);
+      quad(ballT,at(1,b0+g,l0),at(1,b0+g,l1),at(1,b1-g,l1),at(1,b1-g,l0),n,[m[0],m[1],m[2],rnd()]);}}})();
 function mesh(arr){var v=gl.createVertexArray(),b=gl.createBuffer();gl.bindVertexArray(v);gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(arr),gl.STATIC_DRAW);
   [[0,3,0],[1,3,12],[2,2,24],[3,4,32]].forEach(function(q){gl.enableVertexAttribArray(q[0]);gl.vertexAttribPointer(q[0],q[1],gl.FLOAT,false,48,q[2]);});return {v:v,n:arr.length/12};}
-var mBody=mesh(body),mTiles=mesh(tiles);
+var mBody=mesh(body),mTiles=mesh(tiles),mBallB=mesh(ballB),mBallT=mesh(ballT);
 
 var VS=`layout(location=0)in vec3 p;layout(location=1)in vec3 n;layout(location=2)in vec2 uv;layout(location=3)in vec4 m;
 uniform vec4 C;uniform vec2 R;uniform mat3 M;uniform float B,Q;out vec3 vN,vP;out vec2 vU;out float vR;out vec3 vL;
@@ -219,6 +225,7 @@ function draw(now){
   if(S.pov){pv[0]=S.pov.yaw;pv[1]=S.pov.tip;pv[2]=S.pov.roll;pw+=(1-pw)*Math.min(1,dt*6);}else if(!mo&&pw){pv[0]-=Math.round(pv[0]/6.28318)*6.28318;pw*=Math.exp(-dt*5);if(pw<.002)pw=0;}
   var own=1-.8*pw,yaw=S.spin+S.turn+(calm.matches?.30:.50*Math.sin(t*.31)+mx*.45)*own+pv[0]*pw,pit=(-.04+my*.14)*own+pv[1]*pw,rl=pv[2]*pw;
   if(mo){gap=mo.o;var half=Math.round(yaw/Math.PI),k1=Math.min(1,gap*2.5);k1=k1*k1*(3-2*k1);face=half%2?-1:1;yaw+=(half*Math.PI+mo.yaw-yaw)*k1;pit+=(.10-pit)*k1;rl*=1-k1;}
+  var ball=!S.on&&document.body.dataset.tab==="gallery",mB=ball?mBallB:mBody,mT=ball?mBallT:mTiles;if(ball){yaw=calm.matches?.3:t*.32;pit=.16;rl=0;}
   var cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pit),sp=Math.sin(pit);
   var M=[cy,sp*sy,-cp*sy, 0,cp,sp, sy,-sp*cy,cp*cy];
   if(rl){var c0=Math.cos(rl),s0=Math.sin(rl);for(var i0=0;i0<9;i0+=3){var a0=M[i0],b0=M[i0+1];M[i0]=c0*a0-s0*b0;M[i0+1]=s0*a0+c0*b0;}}
@@ -229,8 +236,8 @@ function draw(now){
   var hor=1-parseFloat(getComputedStyle(stage).getPropertyValue("--horizon"));if(S.hor!=null)hor+=(S.hor-hor)*S.mix;
   if(S.at){X+=(S.at[0]*dpr-X)*S.mix;Y+=(H-S.at[1]*dpr-Y)*S.mix;rad+=(S.at[2]*dpr-rad)*S.mix;}
   var ca=Math.cos(S.ang),sa=Math.sin(S.ang);S.fl=(S.fl===undefined?1:S.fl)+((S.on||calm.matches?0:1)-(S.fl===undefined?1:S.fl))*Math.min(1,dt*2.5);
-  X+=S.fl*rad*.035*Math.sin(t*.47);Y+=S.fl*rad*(.065*Math.sin(t*1.05)+.02*Math.sin(t*1.9+1.));
-  if(!S.at&&!S.on)for(var i=0;i<9;i+=3){var mxx=M[i],myy=M[i+1];M[i]=ca*mxx-sa*myy;M[i+1]=sa*mxx+ca*myy;}
+  if(!ball){X+=S.fl*rad*.035*Math.sin(t*.47);Y+=S.fl*rad*(.065*Math.sin(t*1.05)+.02*Math.sin(t*1.9+1.));}
+  if(!S.at&&!S.on&&!ball)for(var i=0;i<9;i+=3){var mxx=M[i],myy=M[i+1];M[i]=ca*mxx-sa*myy;M[i+1]=sa*mxx+ca*myy;}
   gl.viewport(0,0,W,H);gl.disable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.clear(gl.DEPTH_BUFFER_BIT);
   if(S.prep)S.prep(W,H);
   var house=S.house&&S.house(now,W,H);
@@ -240,9 +247,9 @@ function draw(now){
   S.fresh=S.burst>=1;
   if(S.burst<1){
   gl.enable(gl.DEPTH_TEST);
-  [[pBody,mBody],[pTile,mTiles]].forEach(function(q){half1(q);});
+  [[pBody,mB],[pTile,mT]].forEach(function(q){half1(q);});
   gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.disable(gl.DEPTH_TEST);
-  gl.useProgram(pGlint.p);gl.uniform4f(pGlint.u.C,X,Y,rad,0);gl.uniform2f(pGlint.u.R,W,H);gl.uniformMatrix3fv(pGlint.u.M,false,M);gl.uniform1f(pGlint.u.B,S.burst);gl.bindVertexArray(mTiles.v);halves(pGlint.u,mTiles.n);}
+  gl.useProgram(pGlint.p);gl.uniform4f(pGlint.u.C,X,Y,rad,0);gl.uniform2f(pGlint.u.R,W,H);gl.uniformMatrix3fv(pGlint.u.M,false,M);gl.uniform1f(pGlint.u.B,S.burst);gl.bindVertexArray(mT.v);halves(pGlint.u,mT.n);}
   if(S.after)S.after(now,W,H,dpr);
   /* whatever it is eating goes in behind the lower jaw */
   if(gap>.001&&S.burst<1&&S.lip){gl.disable(gl.BLEND);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.clear(gl.DEPTH_BUFFER_BIT);half1([pBody,mBody],true);half1([pTile,mTiles],true);gl.disable(gl.DEPTH_TEST);}

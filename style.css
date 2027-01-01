@@ -1,73 +1,80 @@
-/* One palette: shell-pink dusk, lagoon, oxblood ink. The type matches the Save the Date: a formal script for names and headings, Libre Baskerville for everything you read. */
-:root{--paper:#faf0d9;--blush:#f5cdc3;--ox:#5a0f24;--ink:#46141f;--lagoon:#0c4f52;--deep:#08383b;--foam:#fffaee;
+/* Lily's palette, by her names for them: champagne ivory, sangria, deep lagoon, sunset coral, poolside blue, raspberry, midnight black, pearlescent silver. Every tab has its own colour and is laid out in
+   blocks; going along the tabs it runs from afternoon to night. The type matches the Save the Date: a formal script for names and headings, Libre Baskerville for everything you read. */
+:root{--ivory:#F8EFD9;--sangria:#701F28;--lagoon:#10555B;--coral:#ED806B;--pool:#68B8C2;--rasp:#B73E66;--night:#111010;--silver:#D0CCCA;
+  --paper:var(--ivory);--ox:var(--sangria);--ink:#5b1820;--deep:#0b4146;--foam:#fffaee;
   --show:"Imperial Script","Snell Roundhand",cursive;--text:"Libre Baskerville",Baskerville,Georgia,serif;--bar:72px;--edge:max(24px,calc((100vw - 1120px)/2))}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;background:var(--deep)}
+html{-webkit-text-size-adjust:100%;background:var(--lagoon)}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.72 var(--text);display:flex;flex-direction:column;min-height:100vh}
-main{flex:1}
+main{flex:1;display:flex;flex-direction:column}
 img,canvas{display:block}img{max-width:100%;height:auto}
 h1,h2,h3,p,dl,dd{margin:0}
-h1,h3,.title,.names{font-family:var(--show);font-weight:400;word-spacing:.14em;color:var(--ox)}
+h1,h2,h3,.names{font-family:var(--show);font-weight:400;word-spacing:.14em}
 h3{font-size:clamp(2.7rem,4.4vw,3.6rem);line-height:1.08;text-wrap:balance}
-a{color:var(--lagoon);text-underline-offset:.18em;text-decoration-thickness:1px}
+a{color:var(--link,var(--lagoon));text-underline-offset:.18em;text-decoration-thickness:1px}
 address{font-style:normal}
-:focus-visible{outline:2px solid var(--lagoon);outline-offset:4px;border-radius:2px}
+:focus-visible{outline:2px solid var(--link,var(--lagoon));outline-offset:4px;border-radius:2px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.js .page{display:none}.js .page.on{display:block}
+.js .page{display:none}.js .page.on{display:flex;flex-direction:column;flex:1}.page>:last-child{flex:1 0 auto}
 
-/* Navigation: sits on the sky, takes on a paper ground once you scroll */
-.bar{position:fixed;inset:0 0 auto;z-index:5;height:var(--bar);display:flex;align-items:center;gap:clamp(20px,3vw,44px);padding:0 32px;transition:background-color .25s}
-.bar.down{background:var(--paper);box-shadow:0 1px 0 rgba(90,15,36,.16)}
+/* Navigation: a strip of the tab's own colour. Over the picture on Home and in the Gallery it is clear until you scroll */
+body{--top:var(--lagoon);--nav:var(--ivory)}
+body[data-tab=details]{--top:var(--coral);--nav:var(--night)}body[data-tab=travel]{--top:var(--pool);--nav:#3f0d15}body[data-tab=faq]{--top:var(--lagoon)}
+body[data-tab=registry]{--top:var(--rasp)}body[data-tab=rsvp]{--top:var(--sangria)}body[data-tab=gallery]{--top:var(--night)}
+.bar{--link:var(--nav);position:fixed;inset:0 0 auto;z-index:5;height:var(--bar);display:flex;align-items:center;gap:clamp(20px,3vw,44px);padding:0 32px;transition:background-color .25s}
+.bar.down{background:var(--top)}
 /* The logo: the mirror shell, small. On Home it opens the journey (trip.js); it swells under the pointer there, and never wears a focus ring */
 .mark{flex:none;width:62px;-webkit-tap-highlight-color:transparent}.mark:focus-visible{outline:none}
 .mark img{width:100%;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}.mark:focus-visible img,body[data-tab=home] .mark:is(:hover,.soon) img{transform:scale(1.14)}
 .bar nav{display:flex;gap:clamp(16px,2.6vw,36px)}
-.bar nav a{color:var(--ox);text-decoration:none;font-size:.9375rem;font-weight:500;padding:.55rem 0;background:linear-gradient(currentColor,currentColor) 0 calc(100% - .42rem)/0 1.5px no-repeat;transition:background-size .25s}
+.bar nav a{color:var(--nav);text-decoration:none;font-size:.9375rem;font-weight:500;padding:.55rem 0;background:linear-gradient(currentColor,currentColor) 0 calc(100% - .42rem)/0 1.5px no-repeat;transition:background-size .25s}
 .bar nav a:hover,.bar nav a[aria-current]{background-size:100% 1.5px}
 
-@property --horizon{syntax:"<number>";inherits:true;initial-value:.8}
-/* The stage: the sea and the shell across the top of every tab but Home */
-.stage{--horizon:.80;position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#f3b5a8;transition:height .9s cubic-bezier(.6,0,.2,1),min-height .9s cubic-bezier(.6,0,.2,1),--horizon .9s cubic-bezier(.6,0,.2,1)}
+/* The stage is where things are drawn live: the picture house in the Gallery, and the whole journey. No other tab has one */
+.stage{--horizon:.80;position:relative;height:0;overflow:hidden;background:var(--night)}
 #scene{position:absolute;inset:0;width:100%;height:100%}
 .still{background:url(sea.jpg) 50% 78%/cover}.still #scene{display:none!important}
 .trip:not(.tabbed) :focus-visible{outline:none}
-/* where the shell floats: an empty box that scene.js reads */
-#spot{pointer-events:none;position:absolute;left:50%;top:50%;width:200px;aspect-ratio:1;transform:translate(-50%,-50%);transition:left .9s cubic-bezier(.6,0,.2,1),top .9s cubic-bezier(.6,0,.2,1),width .9s cubic-bezier(.6,0,.2,1)}
-/* Home opens on the photograph and has no stage at all; the journey opens it over the whole window */
+/* where the shell or the mirror ball hangs: an empty box that scene.js reads */
+#spot{pointer-events:none;position:absolute;left:50%;top:50%;width:200px;aspect-ratio:1;transform:translate(-50%,-50%)}
+/* Home opens on the photograph */
 .hero{position:relative;height:80vh;height:80svh;min-height:500px;overflow:hidden;background:#050404}
 .hero img{position:absolute;right:0;top:0;width:max(56%,min(66%,calc(100vh*.95)));height:100%;object-fit:cover;object-position:50% 34%;-webkit-mask:linear-gradient(90deg,transparent,#000 34%);mask:linear-gradient(90deg,transparent,#000 34%)}
 .hello{position:absolute;left:max(40px,calc(var(--edge)*.7));bottom:clamp(28px,5vh,56px);color:#fdeedd}
 .hello h1{font-size:clamp(5.6rem,min(13vw,23vh),13.5rem);line-height:.86;color:inherit}.hello h1 span{display:block}
 .hello p{font-size:clamp(1rem,2.2vh,1.3rem);font-weight:500;margin-top:1.1em;max-width:22em}
 .hello strong{font-weight:700;white-space:nowrap}
-body[data-tab=home] .stage{height:0;min-height:0}
-body[data-tab=home] .bar:not(.down) nav a{color:#fdeedd}body[data-tab=home] .bar:not(.down) :focus-visible{outline-color:#fdeedd}
-body[data-tab=home] main{background:var(--paper)}
-.two.home{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
-.two.home{padding-block:clamp(1.9rem,3.4vw,3rem) clamp(2.2rem,4vw,3.4rem)}
-.stage.cut,.cut #spot,.tripping .stage,.tripping #spot{transition:none!important}
-.title{position:absolute;left:var(--edge);bottom:31%;font-size:clamp(4.4rem,10.5vw,9.2rem);line-height:1;opacity:0;transition:opacity .35s;will-change:opacity}
-body:not([data-tab=home]) .stage{--horizon:.76;height:min(52vh,470px);min-height:330px}
-body:not([data-tab=home]) #spot{left:calc(100% - var(--edge) - 130px);top:54%;width:205px}
-body:not([data-tab=home]) .title{opacity:1;transition-delay:.35s}
-
 /* Content */
 .film{box-shadow:0 1px 2px rgba(70,20,31,.22),0 18px 36px -18px rgba(70,20,31,.45);background:#f3f3ee}
 .copy>*+*{margin-top:1.15rem}
 .copy h3+p{margin-top:.8rem}
 .copy .next{margin-top:3.2rem}
-.lead,.big{font-size:clamp(1.2rem,1.75vw,1.45rem);line-height:1.5;font-weight:500;color:var(--ox);text-wrap:balance}
-.two,.one{padding:clamp(3.2rem,7vw,6rem) var(--edge) clamp(3.6rem,8vw,7rem)}
-.two{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(2.4rem,7vw,6.5rem);align-items:start}
-.two.home{align-items:center}
+.lead,.big{font-size:clamp(1.2rem,1.75vw,1.45rem);line-height:1.5;font-weight:500;text-wrap:balance}
+/* Colour blocks: two to a row, out to the edges of the window, with what they hold kept to the page's width */
+.block{background:var(--c);color:var(--ink);min-width:0;padding:clamp(3rem,6vw,5.4rem) clamp(1.5rem,5vw,4.6rem)}
+.row>.block:nth-child(odd){padding-left:var(--edge)}.row>.block:nth-child(even){padding-right:var(--edge)}
+.ivory{--c:var(--ivory)}.pool{--c:var(--pool);--ink:#4a1018;--link:#4a1018}.coral{--c:var(--coral);--ink:var(--night);--link:var(--night)}
+.lagoon{--c:var(--lagoon)}.sangria{--c:var(--sangria)}.rasp{--c:var(--rasp)}:is(.lagoon,.sangria,.rasp){--ink:var(--ivory);--link:var(--ivory)}
+.ivory h3{color:var(--sangria)}
+.row{display:grid;grid-template-columns:1fr 1fr}
+.row.home>.block{display:flex;flex-direction:column;justify-content:center;padding-block:clamp(1.9rem,3.4vw,3rem)}
+.whole{padding:clamp(3.6rem,8vw,7rem) var(--edge);text-align:center}
+/* The top of each tab: its name in one block, the two of them in the other, printed like an old poster, with the sun going down behind them from tab to tab. Both blocks end in an awning's scallops */
+.band{display:grid;grid-template-columns:1fr 1fr;padding-top:var(--bar);background:var(--top);position:relative;z-index:1}
+.band .block{position:relative;padding:0;height:clamp(300px,50vh,460px)}
+.band .block::after{content:"";position:absolute;z-index:1;left:0;right:0;top:calc(100% - 1px);height:19px;background:radial-gradient(ellipse 50% 100% at 50% 0,var(--c) 97%,transparent) 0 0/38px 100% round}
+.band h2{position:absolute;z-index:3;left:var(--edge);bottom:12%;font-size:clamp(5rem,10.6vw,9.6rem);line-height:1;white-space:nowrap;color:var(--ink)}.band .coral h2,.band .pool h2{color:var(--sangria)}
+.band img{position:absolute;z-index:2;bottom:0;left:50%;transform:translateX(-50%);width:auto;max-width:94%;object-fit:contain;object-position:50% 100%;height:90%}
+.sun{position:absolute;left:50%;top:var(--sun,10%);height:72%;aspect-ratio:1;border-radius:50%;transform:translateX(-50%);background:var(--c)}.sun.silver{--c:var(--silver)}
+.band .block:nth-child(2){overflow:visible;clip-path:inset(0 0 -20px 0)}
+#travel .band img{height:74%}#travel .sun{--sun:14%}#faq .band img{height:80%}#faq .sun{--sun:26%}#registry .sun{--sun:36%;height:84%;clip-path:inset(0 0 24% 0)}#registry .band img{height:88%}#rsvp .sun{--sun:9%;height:64%;left:58%}
 .stack{display:grid;gap:clamp(1.4rem,3vw,2.4rem)}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1rem,2.4vw,2rem);max-width:430px;width:100%;margin-inline:auto}.pair>:nth-child(2){margin-top:clamp(1.8rem,4vw,3.4rem)}
 .pair .across{grid-column:1/-1}
 .tel{font-weight:700;white-space:nowrap}
 #travel .next{margin-top:2.2rem}
-.do div+div{margin-top:1.3rem}.do dt{font-size:1.15rem;line-height:1.5;font-weight:500;color:var(--ox)}
-.dusk{align-self:start;position:sticky;top:calc(var(--bar) + 24px)}
-.one>.film{width:100%;margin-top:clamp(2.4rem,5vw,4rem)}
+.do div+div{margin-top:1.3rem}.do dt{font-size:1.15rem;line-height:1.5;font-weight:500}
+.row .film{width:100%}#rsvp .film{position:sticky;top:calc(var(--bar) + 40px)}
 .btn{display:inline-block;font:700 .9375rem/1.4 var(--text);color:var(--foam);background:var(--lagoon);border:1.5px solid var(--lagoon);border-radius:99px;padding:.8rem 1.6rem .85rem;text-decoration:none;cursor:pointer;transition:background-color .2s}
 .btn:hover{background:var(--deep)}
 .btn.quiet{background:none;color:var(--lagoon)}.btn.quiet:hover{background:rgba(12,79,82,.09)}
@@ -76,17 +83,14 @@ body:not([data-tab=home]) .title{opacity:1;transition-delay:.35s}
 .facts{border-top:1px solid rgba(90,15,36,.22)}
 .facts div{display:grid;grid-template-columns:5.4em 1fr;padding:.7rem 0;border-bottom:1px solid rgba(90,15,36,.22)}
 .facts dt{font-weight:700;color:var(--ox)}
-.faq div+div{margin-top:2.5rem}
-.faq dt{font-size:clamp(1.2rem,1.7vw,1.4rem);line-height:1.4;font-weight:500;color:var(--ox);margin-bottom:.35rem;text-wrap:balance}
-.faq dd{max-width:34em}
-
-/* The strip Lily asked for: color, or black and white */
+.faq{margin:0}.faq .block{padding-block:clamp(2.6rem,5vw,4.4rem)}
+.faq dt{font-size:clamp(1.2rem,1.7vw,1.4rem);line-height:1.4;font-weight:500;margin-bottom:.6rem;text-wrap:balance}
+.faq dd{max-width:30em}
 
 /* Inside the shell: the scene takes the whole window */
 .tripping,.tripping body{overflow:hidden;overscroll-behavior:none}
 .tripping #trip{scrollbar-width:none}
 .tripping body[data-tab] .stage{position:fixed;inset:0 0 auto;z-index:20;height:100vh;height:100dvh;min-height:0;touch-action:none;user-select:none;-webkit-user-select:none}
-.tripping .title{opacity:0!important;visibility:hidden;transition:none}
 .trip{position:absolute;inset:0;color:var(--foam);pointer-events:none}
 .trip[hidden]{display:none}
 .trip button{position:absolute;right:max(18px,env(safe-area-inset-right));width:52px;height:52px;padding:0;color:var(--foam);background:rgba(40,6,20,.34);border:0;border-radius:50%;cursor:pointer;pointer-events:auto;opacity:.82}
@@ -132,14 +136,13 @@ legend+*{clear:both;padding-top:.2rem}
 .sum b{display:block;font:500 1.15rem/1.45 var(--text);color:var(--ox)}
 .demo button{font:inherit;color:var(--lagoon);background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:.18em;cursor:pointer}
 
-footer{background:var(--deep);color:#f8dcd3;padding:clamp(2.6rem,5vw,3.8rem) var(--edge);display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 2.6rem}
-footer .names{color:#f8dcd3;font-size:3rem;line-height:1.1;margin-right:auto}
-footer a{color:inherit}footer :focus-visible{outline-color:#f8dcd3}
+footer{--link:var(--ivory);background:var(--lagoon);color:var(--ivory);padding:clamp(2.6rem,5vw,3.8rem) var(--edge);display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 2.6rem}
+footer .names{font-size:3rem;line-height:1.1;margin-right:auto}
 
 @media(max-width:860px){
   body{font-size:1rem}
-  .two,.two.home{grid-template-columns:minmax(0,1fr)}
-  .two>.film,.stack{max-width:min(100%,440px)}
+  .row{grid-template-columns:minmax(0,1fr)}.row>.block:nth-child(n){padding-inline:max(24px,7vw)}
+  #rsvp .film{position:static}
 }
 @media(max-width:700px){
   :root{--bar:88px}
@@ -151,9 +154,10 @@ footer a{color:inherit}footer :focus-visible{outline-color:#f8dcd3}
   .hello h1{font-size:clamp(4.4rem,min(24vw,13vh),8rem);line-height:.84}
   .hello p{font-size:1rem;line-height:1.5;text-wrap:balance;margin-top:.7em}
   .hello strong{display:block;font-size:1.2rem}
-  body:not([data-tab=home]) .stage{--horizon:.80;height:312px;min-height:0}
-  body:not([data-tab=home]) #spot{left:calc(100% - 82px);top:47%;width:100px}
-  .title{bottom:24%;font-size:clamp(3.6rem,18vw,5.4rem)}
+  /* on a phone the name has the first block to itself, with the two of them under it */
+  .band{grid-template-columns:minmax(0,1fr)}.band .block{height:clamp(74px,22vw,96px)}.band .block:nth-child(2){height:clamp(220px,31vh,290px)}
+  .band h2{left:0;right:0;bottom:auto;top:-4px;text-align:center;font-size:clamp(3.9rem,19vw,5.4rem)}.band .block::after{height:13px;background-size:26px 100%}
+  #details .band img{height:88%}#details .sun{--sun:12%}#travel .band img,#faq .band img{height:82%}#travel .sun{--sun:20%}
   .names-row{grid-template-columns:1fr}
   .trip button{right:12px}.trip .deck{left:12px;gap:6px}#out{top:12px}
   footer{display:block}footer p+p{margin-top:.4rem}
@@ -171,7 +175,7 @@ body{--peek:clamp(84px,13vh,128px)}
 .cord{position:absolute;left:0;top:0;width:100%;height:var(--sag);overflow:visible}.cord path{fill:none;stroke:#a8654c;stroke-width:2px;vector-effect:non-scaling-stroke}
 .swing{position:relative;transform-origin:50% 9px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}.swing:active{cursor:grabbing}
 .swing img{width:100%;border-radius:3px;box-shadow:0 1px 1px rgba(255,255,255,.25) inset,0 22px 34px -14px rgba(0,0,0,.7),0 3px 8px rgba(0,0,0,.35);-webkit-user-drag:none;-webkit-touch-callout:none}
-.clip{position:absolute;z-index:1;left:50%;top:-9px;width:clamp(30px,3vw,42px);transform:translateX(-50%);filter:drop-shadow(0 3px 3px rgba(20,0,6,.5))}.clip .s{fill:#f3a7a2}.clip .r{fill:none;stroke:#c45f69;stroke-width:1.3;stroke-linecap:round}
+.clip{position:absolute;z-index:1;left:50%;top:-9px;width:clamp(30px,3vw,42px);transform:translateX(-50%);filter:drop-shadow(0 3px 3px rgba(20,0,6,.5))}.clip .s{fill:var(--coral)}.clip .r{fill:none;stroke:var(--sangria);stroke-width:1.3;stroke-linecap:round}
 .wall li:nth-child(odd) img{rotate:-1.6deg}.wall li:nth-child(even) img{rotate:1.3deg}.wall li:nth-child(3n) img{rotate:2deg}
 .bulb{position:absolute;z-index:1;top:calc(var(--t)*var(--sag) - 1px);width:11px;height:17px;margin-left:-5.5px;transform-origin:50% 0;transform:rotate(var(--r));border-radius:45% 45% 50% 50%/32% 32% 62% 62%;background:radial-gradient(circle at 50% 60%,#fffaf0 0 22%,#ffdf9e 52%,#f2a95a);box-shadow:0 0 14px 4px rgba(255,196,110,.55),0 0 42px 14px rgba(255,160,90,.2);animation:glow 5s ease-in-out var(--d) infinite}
 .bulb::before{content:"";position:absolute;left:3px;top:-4px;width:5px;height:6px;border-radius:1px;background:#8a4f3b}
@@ -179,14 +183,11 @@ body{--peek:clamp(84px,13vh,128px)}
 @media(max-width:700px){.wall{grid-template-columns:repeat(2,1fr);--sag:34px;row-gap:2.3rem}.wall li{padding-inline:7%}.bulb{width:8px;height:12px;margin-left:-4px}.bulb::before{left:2px;width:4px;height:5px}.bulb:nth-of-type(3n){display:none}}
 @media(prefers-reduced-motion:reduce){.bulb{animation:none}}
 
-/* Gallery: the whole view is a picture house, with the shell under the screen (gallery.js) */
-body[data-tab=gallery] .stage{height:calc(100vh - var(--peek));height:calc(100svh - var(--peek));min-height:470px;background:#1c040a;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-body[data-tab=gallery] #spot{left:50%;top:auto;top:calc(100% - max(74px,11.5vh));width:clamp(116px,19vh,190px)}
-body[data-tab=gallery] .title{opacity:0;transition:none}
-body[data-tab=gallery] .bar:not(.down) nav a{color:#f8dcd3}body[data-tab=gallery] .bar:not(.down) :focus-visible{outline-color:#f8dcd3}
-body[data-tab=gallery] .stage.still{background:#1c040a url(photos/low-tide.jpg) 50% 50%/min(92%,1100px) auto no-repeat}
-/* Travel on a phone: only the beach (first) and the pool (between the booking details and things to do) */
-@media(max-width:860px){.dusk{position:static}
-  #travel .stack{display:contents}#travel .film{display:none}
-  #travel .film:is(.beach,.pool){display:block;width:100%}#travel .beach{order:-1}}
+/* Gallery: night. The whole view is a picture house with a mirror ball hanging beside the screen, or over it on a phone (gallery.js) */
+body[data-tab=gallery] .stage{height:calc(100vh - var(--peek));height:calc(100svh - var(--peek));min-height:470px;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+body[data-tab=gallery] #spot{left:88.5%;top:36%;width:min(23vh,15vw)}
+@media(max-aspect-ratio:4/5){body[data-tab=gallery] #spot{left:50%;top:calc(var(--bar) + 7.6vh);width:min(13vh,27vw)}}
+body[data-tab=gallery] .stage.still{background:var(--night) url(photos/low-tide.jpg) 50% 50%/min(92%,1100px) auto no-repeat}
+/* Travel on a phone: one photo to a block, the beach and then the pool */
+@media(max-width:860px){#travel .film:not(.beach,.pool){display:none}#travel .row>.block:not(.copy){padding-block:2.2rem}}
 @media(max-width:700px){.bar nav{gap:4px}.bar nav a{font-size:clamp(.62rem,3.3vw,.9375rem);letter-spacing:-.01em}}
