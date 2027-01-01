@@ -1,9 +1,9 @@
 /* The Gallery tab: the scene at the top of the page becomes a red-curtained picture house showing the photo-booth strips as little films.
-   scene.js calls S.house before it draws the shell, so the shell goes on floating in front of the screen (and still opens the journey). */
+   scene.js calls S.house before it draws the shell, so the shell goes on floating in front of the screen. */
 (function(){
 "use strict";
 var S=window.shell;if(!S||!S.gl)return;
-var gl=S.gl,stage=document.querySelector(".stage"),REEL=[9,4,8,10,2,6,7],N=REEL.length,EACH=.85;     /* Lily's booth strips in playing order, the ring first: strip n is photos/reel/4n to 4n+3. EACH is how long a picture stays up, in seconds */
+var gl=S.gl,stage=document.querySelector(".stage"),REEL=[9,4,8,10,2,6,7],N=REEL.length,CUT={7:1},EACH=.85;     /* Lily's booth strips in playing order, the ring first: strip n is photos/reel/4n to 4n+3. CUT: how many to leave off the top of a strip. EACH is how long a picture stays up, in seconds */
 var FS=`#version 300 es
 precision highp float;out vec4 o;uniform vec2 R,Fc;uniform float T,K,Z,Ar;uniform vec4 B;uniform sampler2D I;
 float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
@@ -24,10 +24,10 @@ function here(){return document.body.dataset.tab==="gallery";}
 function make(){pr=gl.createProgram();[[gl.VERTEX_SHADER,"#version 300 es\nvoid main(){vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);gl_Position=vec4(p,0.,1.);}"],[gl.FRAGMENT_SHADER,FS]].forEach(function(s){var h=gl.createShader(s[0]);gl.shaderSource(h,s[1]);gl.compileShader(h);gl.attachShader(pr,h);});
   gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){bad=true;return;}["R","Fc","T","K","Z","Ar","B","I"].forEach(function(x){u[x]=gl.getUniformLocation(pr,x);});va=gl.createVertexArray();}
 /* a film is fetched when it is about to be shown */
-function film(i){i=(i%N+N)%N;var f=shows[i];if(f)return f;f=shows[i]={tx:[],ar:[],n:0};for(var j=0;j<4;j++)(function(j){var im=new Image();im.decoding="async";
+function film(i){i=(i%N+N)%N;var f=shows[i];if(f)return f;var c0=CUT[REEL[i]]||0;f=shows[i]={tx:[],ar:[],n:0,of:4-c0};for(var j=0;j<f.of;j++)(function(j){var im=new Image();im.decoding="async";
   im.onload=function(){var tx=f.tx[j]=gl.createTexture();gl.activeTexture(gl.TEXTURE6);gl.bindTexture(gl.TEXTURE_2D,tx);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);
     [["WRAP_S","CLAMP_TO_EDGE"],["WRAP_T","CLAMP_TO_EDGE"],["MIN_FILTER","LINEAR_MIPMAP_LINEAR"],["MAG_FILTER","LINEAR"]].forEach(function(p){gl.texParameteri(gl.TEXTURE_2D,gl["TEXTURE_"+p[0]],gl[p[1]]);});gl.generateMipmap(gl.TEXTURE_2D);gl.activeTexture(gl.TEXTURE0);f.ar[j]=im.width/im.height;f.n++;S.redraw=true;S.wake();};
-  im.src="photos/reel/"+(REEL[i]*4+j)+".jpg";})(j);return f;}
+  im.src="photos/reel/"+(REEL[i]*4+c0+j)+".jpg";})(j);return f;}
 function show(i){n=(i%N+N)%N;at=T;m=0;mt=-9;film(n);film(n+1);S.redraw=true;S.wake();}
 /* true while the curtain covers the whole view, so the sky behind it need not be drawn */
 S.house=function(now,W,H){
@@ -35,9 +35,9 @@ S.house=function(now,W,H){
   if(to&&!k){T=0;show(n);}T+=dt;k=calm?to:Math.max(0,Math.min(1,k+(to?dt/1.0:-dt/.45)));if(!k)return false;
   /* one picture after another, strip after strip, without a break. If the next strip has not arrived yet the last picture simply stays up */
   var f=film(n),j;
-  if(f.n<4){at=T;f=was;j=3;}
-  else if(T-mt<1.4||down&&down.far>8){j=((Math.floor(m)%4)+4)%4;at=T-j*EACH;}
-  else{j=calm?0:Math.min(3,Math.floor((T-at)/EACH));if(!calm&&!S.held&&T-at>=EACH*4&&film(n+1).n===4){show(n+1);f=film(n);j=0;}}
+  if(f.n<f.of){at=T;f=was;j=f?f.of-1:0;}
+  else if(T-mt<1.4||down&&down.far>8){j=((Math.floor(m)%f.of)+f.of)%f.of;at=T-j*EACH;}
+  else{j=calm?0:Math.min(f.of-1,Math.floor((T-at)/EACH));if(!calm&&T-at>=EACH*f.of&&film(n+1).n===film(n+1).of){show(n+1);f=film(n);j=0;}}
   if(f)was=f;
   var ar=f?f.ar[j]:1.5,to1=Math.max(.95,Math.min(1.45,ar)),asp=W/H;shape=shape&&!calm&&k===1?shape+(to1-shape)*Math.min(1,dt*9):to1;
   var Z=shape,hh=Math.min(asp<.8?.62:.66,asp*.92/Z),cy=asp<.8?.10:.05;

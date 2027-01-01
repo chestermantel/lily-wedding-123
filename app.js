@@ -5,10 +5,10 @@ var pages=[].slice.call(document.querySelectorAll(".page")),links=[].slice.call(
 function moved(id){return id==="accommodations"?"travel":id;} /* that tab is part of Travel now; old links still work */
 function known(id){return pages.some(function(p){return p.id===id;});}
 function open(id){
-  var st=document.querySelector(".stage"),was=document.body.dataset.tab;if((was==="home")!==(id==="home")){st.classList.add("cut");requestAnimationFrame(function(){requestAnimationFrame(function(){st.classList.remove("cut");});});} /* to and from Home the sea changes place, so it does not slide */
+  var st=document.querySelector(".stage"),was=document.body.dataset.tab;if((was==="home")!==(id==="home")){st.classList.add("cut");requestAnimationFrame(function(){requestAnimationFrame(function(){st.classList.remove("cut");});});} /* Home has no sea, so it does not slide */
   pages.forEach(function(p){p.classList.toggle("on",p.id===id);});
   links.forEach(function(a){if(a.hash==="#"+id)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
-  var name=document.getElementById(id).dataset.title;document.body.dataset.tab=id;document.getElementById("spot").inert=id!=="home"; /* the shell only opens from Home; anywhere else it is just a shell */
+  var name=document.getElementById(id).dataset.title;document.body.dataset.tab=id;document.getElementById("mark").setAttribute("aria-label",id==="home"?"Open the shell and wander through photos of Kremer and Lily":"Kremer and Lily, home"); /* on Home the little shell in the top bar opens the journey (trip.js); anywhere else it is a logo that leads Home */
   titleEl.textContent=id==="home"?"":name;
   document.title=id==="home"?base:name+" | Kremer & Lily";scrollTo(0,0);}
 function clean(){return location.pathname+location.search;}
@@ -21,7 +21,8 @@ addEventListener("popstate",function(e){if(document.documentElement.classList.co
 if("scrollRestoration" in history)history.scrollRestoration="manual";
 var first=moved(location.hash.slice(1));if(!known(first))first=moved((history.state||{}).tab);if(!known(first))first="home";
 history.replaceState({tab:first},"",clean());open(first);
-function down(){bar.classList.toggle("down",scrollY>(/^(home|gallery)$/.test(document.body.dataset.tab)?(document.querySelector("#"+document.body.dataset.tab+" .hero")||document.querySelector(".stage")).offsetHeight*.62:Math.max(8,Math.min(titleEl.offsetTop,document.getElementById("spot").getBoundingClientRect().top+scrollY)-bar.offsetHeight+8)));}
+/* the bar takes its paper ground before anything you read slides under it */
+function down(){var t=document.body.dataset.tab,y=t==="home"?innerWidth<=700?40:document.querySelector(".hello").offsetTop-bar.offsetHeight:t==="gallery"?document.querySelector(".stage").offsetHeight*.62:Math.max(8,Math.min(titleEl.offsetTop,document.getElementById("spot").getBoundingClientRect().top+scrollY)-bar.offsetHeight+8);bar.classList.toggle("down",scrollY>y);}
 addEventListener("scroll",down,{passive:true});down();
 
 /* ---- RSVP: find the household, answer for each person, dietary needs, review, send ---- */

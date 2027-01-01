@@ -7,7 +7,7 @@ var gl=cv.getContext("webgl2",{antialias:true,alpha:false,powerPreference:"high-
 if(!gl){stage.classList.add("still");return;}
 var calm=matchMedia("(prefers-reduced-motion: reduce)");
 /* Hooks for trip.js: night 0-1, burst 0-1 (mirrors fly off), spin (extra turn), at (shell position), hor (horizon) */
-var S=window.shell={on:false,night:0,burst:0,spin:0,at:null,hor:null,swell:0,before:null,behind:null,after:null,ang:.16,av:0,turn:0,tv:0,held:false,dragged:false,twirl:performance.now()+4200,skip:false};
+var S=window.shell={on:false,night:0,burst:0,spin:0,at:null,hor:null,before:null,behind:null,after:null,ang:.16,av:0,turn:0,tv:0,twirl:performance.now()+4200,skip:false};
 
 var ENV=`
 float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
@@ -202,17 +202,18 @@ function pace(now){var dt=now-last;last=now;if(dt>400){gaps=[];return true;}gaps
   if(mid>lim&&!stuck&&q>.45){if(q<1||easy)worst++;easy=0;was=mid;from=q;q*=mid>42?.72:.84;return true;}
   easy=0;return mid<90;}
 var pv=[0,0,0],pw=0;
+/* Home has no stage, so there is nothing to draw there. The view is drawn once out of sight (the first drawing is the slow one), and the journey's getting-ready work goes on */
+var primed=false,chores=false;
 function draw(now){
-  fit();if(!W||!H)return;
+  fit();if(!W)return;if(!H){chores=false;if(primed){gl.disable(gl.DEPTH_TEST);gl.disable(gl.BLEND);if(S.prep)chores=S.prep(W,cv.height);return;}H=cv.height;chores=true;}primed=true;
   var t=calm.matches?6:(now-t0)/1000+6;if(S.before)S.before(now);var c=stage.getBoundingClientRect(),s=spot.getBoundingClientRect();
   mx+=(tx-mx)*.045;my+=(ty-my)*.045;
   var dt=Math.min(.05,Math.max(.001,(now-(S.t0||now))/1000));S.t0=now;
   if(!calm.matches&&!S.on){ /* it floats: rocks a little, and every so often rolls over by itself */
     if(now>S.twirl){S.twirl=now+5000+Math.random()*4000;S.tv+=(Math.random()<.5?-1:1)*7.6;S.av+=(Math.random()-.5)*.5;}
     S.av+=(-S.ang*5-S.av*.7+Math.sin(t*.8)*.22)*dt;S.ang+=S.av*dt;S.ang=Math.max(-.6,Math.min(.6,S.ang));
-    if(!S.held){S.tv*=Math.exp(-dt*1.15);var home2=Math.round(S.turn/6.28318)*6.28318;if(Math.abs(S.tv)<2.5)S.tv+=(home2-S.turn)*dt*5;}S.turn+=S.tv*dt;
+    S.tv*=Math.exp(-dt*1.15);var home2=Math.round(S.turn/6.28318)*6.28318;if(Math.abs(S.tv)<2.5)S.tv+=(home2-S.turn)*dt*5;S.turn+=S.tv*dt;
   }else{S.ang*=.9;S.av=0;}
-  S.grow=(S.grow||0)+(S.swell-(S.grow||0))*.14;
   var mo=S.mouth,gap=0,face=1;
   /* in the solar system you go round the shell, so it turns as you do. Afterwards it comes back round to the front, but never while its mouth is open */
   if(S.pov){pv[0]=S.pov.yaw;pv[1]=S.pov.tip;pv[2]=S.pov.roll;pw+=(1-pw)*Math.min(1,dt*6);}else if(!mo&&pw){pv[0]-=Math.round(pv[0]/6.28318)*6.28318;pw*=Math.exp(-dt*5);if(pw<.002)pw=0;}
@@ -224,7 +225,7 @@ function draw(now){
   if(mo){var cr=Math.cos(mo.roll),sr=Math.sin(mo.roll);for(var i1=0;i1<9;i1+=3){var a1=M[i1],b1=M[i1+1];M[i1]=(cr*a1-sr*b1)*mo.sx;M[i1+1]=(sr*a1+cr*b1)*mo.sy;}}
   /* the half that faces us drops like a jaw, the other leans back a little */
   function halves(u,n,only){if(gap<.001){gl.uniform1f(u.Q,0);gl.drawArrays(gl.TRIANGLES,0,n);return;}for(var e=0;e<2;e++){var fore=(e?-1:1)===face;if(only&&!fore)continue;gl.uniform1f(u.Q,face*(fore?1.16:-.26)*gap);gl.drawArrays(gl.TRIANGLES,e*n/2,n/2);}}
-  var rad=Math.min(s.width,s.height)/2*dpr*.95*(1+.05*S.grow),X=(s.left+s.width/2-c.left)*dpr,Y=H-(s.top+s.height/2-c.top)*dpr;
+  var rad=Math.min(s.width,s.height)/2*dpr*.95,X=(s.left+s.width/2-c.left)*dpr,Y=H-(s.top+s.height/2-c.top)*dpr;
   var hor=1-parseFloat(getComputedStyle(stage).getPropertyValue("--horizon"));if(S.hor!=null)hor+=(S.hor-hor)*S.mix;
   if(S.at){X+=(S.at[0]*dpr-X)*S.mix;Y+=(H-S.at[1]*dpr-Y)*S.mix;rad+=(S.at[2]*dpr-rad)*S.mix;}
   var ca=Math.cos(S.ang),sa=Math.sin(S.ang);S.fl=(S.fl===undefined?1:S.fl)+((S.on||calm.matches?0:1)-(S.fl===undefined?1:S.fl))*Math.min(1,dt*2.5);
@@ -253,14 +254,7 @@ document.addEventListener("click",function(e){if(e.target.closest('a[href^="#"]'
 var quiet=0;function hush(){quiet=performance.now()+900;}["pointerover","pointermove","pointerdown","focusin"].forEach(function(n){bar.addEventListener(n,hush,{passive:true});});
 addEventListener("popstate",function(){if(!S.on)moving=performance.now()+1100;});
 S.busy=function(){var n=performance.now();return !S.on&&(n<moving||n<quiet);};
-function loop(now){raf=0;if(S.on||S.redraw||now-shown>30||now<moving){S.redraw=false;if(now<moving&&!S.on){gaps=[];last=now;ok=true;}else ok=pace(now);draw(now);shown=now;}if((ok||S.on)&&(seen||S.on)&&!document.hidden&&(!calm.matches||S.on)&&!raf)raf=requestAnimationFrame(loop);}
-/* push it, spin it */
-(function(){var lx=0,lt=0,far=0;
-  spot.addEventListener("pointerdown",function(e){S.held=true;S.dragged=false;far=0;lx=e.clientX;lt=e.timeStamp;try{spot.setPointerCapture(e.pointerId);}catch(_){}} );
-  spot.addEventListener("pointermove",function(e){if(calm.matches)return;var dx=e.clientX-lx,d=Math.max(8,e.timeStamp-lt)/1000;lx=e.clientX;lt=e.timeStamp;moving=performance.now()+2500;
-    if(S.held){far+=Math.abs(dx);if(far>9)S.dragged=true;if(S.dragged){S.turn+=dx*.012;S.tv=S.tv*.4+dx*.012/d*.6;S.av+=dx*.004;}}else S.av+=Math.max(-1,Math.min(1,dx*.010));});
-  ["pointerup","pointercancel"].forEach(function(n){spot.addEventListener(n,function(){S.held=false;S.tv=Math.max(-26,Math.min(26,S.tv));S.twirl=performance.now()+9000;});});
-})();
+function loop(now){raf=0;if(S.on||S.redraw||now-shown>30||now<moving){S.redraw=false;if(now<moving&&!S.on){gaps=[];last=now;ok=true;}else ok=pace(now);draw(now);shown=now;}if((chores||(ok||S.on)&&(seen||S.on)&&(!calm.matches||S.on))&&!document.hidden&&!raf)raf=requestAnimationFrame(loop);}
 function wake(){ok=true;if(ready&&!raf)raf=requestAnimationFrame(loop);}
 addEventListener("pointermove",function(e){if(e.pointerType==="touch")return;tx=e.clientX/innerWidth*2-1;ty=e.clientY/innerHeight*2-1;},{passive:true});
 addEventListener("resize",wake);document.addEventListener("visibilitychange",wake);calm.addEventListener("change",wake);
