@@ -3,7 +3,7 @@
 (function(){
 "use strict";
 var S=window.shell;if(!S||!S.gl)return;
-var gl=S.gl,stage=document.querySelector(".stage"),N=11,EACH=.85;     /* Lily's eleven strips, four pictures each: strip n is photos/reel/4n to 4n+3. EACH is how long a picture stays up, in seconds */
+var gl=S.gl,stage=document.querySelector(".stage"),REEL=[9,4,8,10,2,6,7],N=REEL.length,EACH=.85;     /* Lily's booth strips in playing order, the ring first: strip n is photos/reel/4n to 4n+3. EACH is how long a picture stays up, in seconds */
 var FS=`#version 300 es
 precision highp float;out vec4 o;uniform vec2 R,Fc;uniform float T,K,Z,Ar;uniform vec4 B;uniform sampler2D I;
 float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
@@ -27,7 +27,7 @@ function make(){pr=gl.createProgram();[[gl.VERTEX_SHADER,"#version 300 es\nvoid 
 function film(i){i=(i%N+N)%N;var f=shows[i];if(f)return f;f=shows[i]={tx:[],ar:[],n:0};for(var j=0;j<4;j++)(function(j){var im=new Image();im.decoding="async";
   im.onload=function(){var tx=f.tx[j]=gl.createTexture();gl.activeTexture(gl.TEXTURE6);gl.bindTexture(gl.TEXTURE_2D,tx);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);
     [["WRAP_S","CLAMP_TO_EDGE"],["WRAP_T","CLAMP_TO_EDGE"],["MIN_FILTER","LINEAR_MIPMAP_LINEAR"],["MAG_FILTER","LINEAR"]].forEach(function(p){gl.texParameteri(gl.TEXTURE_2D,gl["TEXTURE_"+p[0]],gl[p[1]]);});gl.generateMipmap(gl.TEXTURE_2D);gl.activeTexture(gl.TEXTURE0);f.ar[j]=im.width/im.height;f.n++;S.redraw=true;S.wake();};
-  im.src="photos/reel/"+(i*4+j)+".jpg";})(j);return f;}
+  im.src="photos/reel/"+(REEL[i]*4+j)+".jpg";})(j);return f;}
 function show(i){n=(i%N+N)%N;at=T;m=0;mt=-9;film(n);film(n+1);S.redraw=true;S.wake();}
 /* true while the curtain covers the whole view, so the sky behind it need not be drawn */
 S.house=function(now,W,H){
