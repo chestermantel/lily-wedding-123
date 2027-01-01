@@ -7,7 +7,7 @@ The full site; its URL goes on the **formal invitation (early 2027)**. Live at *
 
 - **Design (Lily's December 2026 redesign, made the main site by Chester on 2026-12-28):** vintage Miami
   coastal, a little Hollywood, a little Studio 54. A mirror-ball scallop shell drawn in WebGL floats over a
-  sea at dusk. Shell pink, lagoon, oxblood, on a cream page (`--paper`; Chester asked for cream, not white, 2026-12-31). Fonts Sail + Alegreya Sans. Lily's inspiration pictures are
+  sea at dusk. Shell pink, lagoon, oxblood, on a cream page (`--paper`; Chester asked for cream, not white, 2026-12-31). Fonts match the Save the Date (Chester, 2026-12-31): its cursive is Citadel Script (paid, Monotype), so the site uses the free look-alike Imperial Script until a web licence is bought (then change `--show`); print is Libre Baskerville. The card's SAVE THE DATE headline is Pragmatica, not used here. Lily's inspiration pictures are
   aesthetic guidance only: never paste them in.
 - **Files (all at the repo root, no build step):** `index.html`, `style.css`, `app.js` (tabs + RSVP),
   `scene.js` (the shell and sea), `gallery.js` (the Gallery cinema), `trip.js` + `scenes.js` + `cast.js` + `models.bin` (the shell journey),
