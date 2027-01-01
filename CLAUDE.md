@@ -7,7 +7,7 @@ The full site; its URL goes on the **formal invitation (early 2027)**. Live at *
 
 - **Design (Lily's December 2026 redesign, made the main site by Chester on 2026-12-28):** vintage Miami
   coastal, a little Hollywood, a little Studio 54. A mirror-ball scallop shell drawn in WebGL floats over a
-  sea at dusk. Shell pink, lagoon, oxblood. Fonts Sail + Alegreya Sans. Lily's inspiration pictures are
+  sea at dusk. Shell pink, lagoon, oxblood, on a cream page (`--paper`; Chester asked for cream, not white, 2026-12-31). Fonts Sail + Alegreya Sans. Lily's inspiration pictures are
   aesthetic guidance only: never paste them in.
 - **Files (all at the repo root, no build step):** `index.html`, `style.css`, `app.js` (tabs + RSVP),
   `scene.js` (the shell and sea), `gallery.js` (the Gallery cinema), `trip.js` + `scenes.js` + `cast.js` + `models.bin` (the shell journey),
@@ -58,7 +58,7 @@ The full site; its URL goes on the **formal invitation (early 2027)**. Live at *
   `?action=diagnose` before relying on it. On localhost and `test.` the tab also offers a pretend household
   that saves nothing. `rsvp-details.html` now only redirects to the RSVP tab; `rsvp-config.js` is kept for
   `peepeepoopoo/`.
-- **Travel holds Accommodations (Chester, 2026-12-31):** one tab, in this order: airport, Lago Mar, room block, reservations, things to do. Old `#accommodations` links open Travel (`moved()` in `app.js`). Beachfront photo stays top right, restaurant patio bottom left. Lily's wording, the three Lago Mar photos Chester picked (`photos/stay-*.jpg`: entrance, patio, pool at dusk; he disliked the beach one) plus the beachfront from the ocean he sent later (`stay-beachfront.jpg`, only 680px wide, so keep it small),
+- **Travel holds Accommodations (Chester, 2026-12-31):** one tab, in this order: airport, Lago Mar, room block, reservations, things to do. Old `#accommodations` links open Travel (`moved()` in `app.js`). Beachfront photo stays top right, restaurant patio bottom left. On phones only two photos show, kept apart: the beach first, the pool before Things to do. Lily's wording, the three Lago Mar photos Chester picked (`photos/stay-*.jpg`: entrance, patio, pool at dusk; he disliked the beach one) plus the beachfront from the ocean he sent later (`stay-beachfront.jpg`, only 680px wide, so keep it small),
   then Things to do. Keep the booking text as Lily wrote it (Room Block, Reservations): Chester had the boxed "How to book" steps removed. Booking is by phone, and no link goes to the hotel's booking
   pages; the only hotel link is lagomar.com in Things to do (his request). A group code for online booking may come Monday 2027-01-04. Only overnight guests may use the resort's pools, beach and bars (contract).
 - **Still pending from Lily:** registry link and wording; dress-code wording (the FAQ says "coming soon").

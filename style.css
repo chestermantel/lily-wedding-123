@@ -1,5 +1,5 @@
 /* One palette: shell-pink dusk, lagoon, oxblood ink. Sail for names and headings, Alegreya Sans for everything you read. */
-:root{--paper:#fcece5;--blush:#f5cdc3;--ox:#5a0f24;--ink:#46141f;--lagoon:#0c4f52;--deep:#08383b;--foam:#fff8f4;
+:root{--paper:#faf0d9;--blush:#f5cdc3;--ox:#5a0f24;--ink:#46141f;--lagoon:#0c4f52;--deep:#08383b;--foam:#fffaee;
   --show:"Sail","Bodoni 72",Didot,serif;--text:"Alegreya Sans","Gill Sans",system-ui,sans-serif;--bar:72px;--edge:max(24px,calc((100vw - 1120px)/2))}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;background:var(--deep)}
@@ -163,5 +163,8 @@ body[data-tab=gallery] #spot{left:50%;top:auto;top:calc(100% - max(74px,11.5vh))
 body[data-tab=gallery] .title{opacity:0;transition:none}
 body[data-tab=gallery] .bar:not(.down) :is(.mark,nav a){color:#f8dcd3}body[data-tab=gallery] .bar:not(.down) :focus-visible{outline-color:#f8dcd3}
 body[data-tab=gallery] .stage.still{background:#1c040a url(photos/low-tide.jpg) 50% 50%/min(92%,1100px) auto no-repeat}
-@media(max-width:860px){.dusk{position:static}}
+/* Travel on a phone: only the beach (first) and the pool (between the booking details and things to do) */
+@media(max-width:860px){.dusk{position:static}
+  #travel .stack{display:contents}#travel .film{display:none}
+  #travel .film:is(.beach,.pool){display:block;width:100%}#travel .beach{order:-1}}
 @media(max-width:700px){.bar nav{gap:4px}.bar nav a{font-size:clamp(.74rem,3.5vw,1.0625rem)}}
