@@ -11,13 +11,26 @@ function open(id){
   var name=document.getElementById(id).dataset.title;document.body.dataset.tab=id;document.getElementById("mark").setAttribute("aria-label",id==="home"?"Open the shell and wander through photos of Kremer and Lily":"Kremer and Lily, home"); /* on Home the little shell in the top bar opens the journey (trip.js); anywhere else it is a logo that leads Home */
   document.querySelector("meta[name=theme-color]").content=TOPS[id];
   document.title=id==="home"?base:name+" | Kremer & Lily";scrollTo(0,0);down();}
+/* Every change of tab is the same soft crossfade, whichever two they are. The pictures at the top of the new tab are made ready first, so nothing pops in, and the bar changes with the page */
+var turn=0,fading=null,still=matchMedia("(prefers-reduced-motion: reduce)");
+function steady(im){im.loading="eager";return im.decode().then(function(){im.decoding="sync";},function(){});}
+function go(id,plain){var n=++turn,pics=[].slice.call(document.getElementById(id).querySelectorAll("img"),0,4).map(steady);
+  function swap(){bar.classList.add("cut");open(id);void bar.offsetWidth;requestAnimationFrame(function(){requestAnimationFrame(function(){bar.classList.remove("cut");});});}
+  Promise.race([Promise.all(pics),new Promise(function(r){setTimeout(r,250);})]).then(function(){if(n!==turn)return;
+    if(plain||still.matches||!document.startViewTransition||document.hidden)return swap();
+    var v=fading=document.startViewTransition(swap);v.finished.finally(function(){if(fading===v)fading=null;}).catch(function(){});[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p.catch(function(){});});});}
+/* a page that is still fading can't be clicked, so a press ends the fade at once and the click goes to whatever is under it */
+addEventListener("pointerdown",function(){if(fading)fading.skipTransition();},true);
+addEventListener("click",function(e){if(e.target!==document.documentElement)return;var el=document.elementFromPoint(e.clientX,e.clientY);if(el&&el!==e.target&&el.click)el.click();});
+addEventListener("load",function(){setTimeout(function(){if(navigator.connection&&navigator.connection.saveData)return;var all=[].slice.call(document.querySelectorAll(".page img"));
+  (function next(){var im=all.shift();if(im)steady(im).then(function(){setTimeout(next,30);});})();},600);});
 function clean(){return location.pathname+location.search;}
 document.addEventListener("click",function(e){var a=e.target.closest('a[href^="#"]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;
   var id=a.hash.slice(1);if(!known(id))return;e.preventDefault();
-  if((history.state||{}).tab!==id)history.pushState({tab:id},"",clean());open(id);});
+  if((history.state||{}).tab!==id)history.pushState({tab:id},"",clean());go(id);});
 addEventListener("popstate",function(e){if(document.documentElement.classList.contains("tripping"))return; /* leaving the shell: stay where you were on the page */
   var h=moved(location.hash.slice(1)),id=known(h)?h:moved((e.state||{}).tab);if(!known(id))id="home";
-  if(location.hash)history.replaceState({tab:id},"",clean());open(id);});
+  if(location.hash)history.replaceState({tab:id},"",clean());go(id,e.hasUAVisualTransition);});
 if("scrollRestoration" in history)history.scrollRestoration="manual";
 var first=moved(location.hash.slice(1));if(!known(first))first=moved((history.state||{}).tab);if(!known(first))first="home";
 history.replaceState({tab:first},"",clean());open(first);

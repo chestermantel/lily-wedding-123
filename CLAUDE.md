@@ -33,7 +33,7 @@ The full site; its URL goes on the **formal invitation (early 2027)**. Live at *
   world is still one `else if(W==n){` block starting on its own line with two spaces (raise the `k<33` loop in `build()`); a new card material goes in `CARDS`.
 - **Photos by game (2026-12-29):** `cast.js` sorts every photo into ten sets that don't overlap; `PICS` in `scenes.js` says which game shows
   which. Least recently shown come first, and neighbours in the order don't share a set. No booth pictures on the cake. A new scene needs a `PICS` line and `pics:` in its `at(...)`.
-- **Tab changes:** the canvas keeps its full height even where the stage has none (`fit()` in `scene.js`); never resize it per frame, that is what made tabs choppy.
+- **Tab changes:** every pair of tabs, both ways, uses the same crossfade (`go()` in `app.js`, a view transition; Chester, 2026-12-31): never a hard cut, and nothing that fades on its own. Pictures are decoded before the tab shows. the canvas keeps its full height even where the stage has none (`fit()` in `scene.js`); never resize it per frame, that is what made tabs choppy.
   Background work for the journey must go through `calmly()` / `S.busy()` so it waits while a tab moves or the menu is in use.
 - **Transitions:** `hurry` in `trip.js` runs exits and flights at about double speed. Going in or out by the shell opens it (`gulp`); in the jellyfish
   scene it opens as the cursor nears (`gape`).

@@ -22,7 +22,10 @@ body{--top:var(--lagoon);--nav:var(--ivory)}
 body[data-tab=details]{--top:var(--coral);--nav:var(--night)}body[data-tab=travel]{--top:var(--pool);--nav:#3f0d15}body[data-tab=faq]{--top:var(--lagoon)}
 body[data-tab=registry]{--top:var(--rasp)}body[data-tab=rsvp]{--top:var(--sangria)}body[data-tab=gallery]{--top:var(--night)}
 .bar{--link:var(--nav);position:fixed;inset:0 0 auto;z-index:5;height:var(--bar);display:flex;align-items:center;gap:clamp(20px,3vw,44px);padding:0 32px;transition:background-color .25s}
-.bar.down{background:var(--top)}
+.bar.down{background:var(--top)}.bar.cut,.bar.cut a{transition:none!important}
+/* changing tabs: the old page melts into the new one, and the bar with it (app.js) */
+.bar{view-transition-name:bar}::view-transition{pointer-events:none}
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.38s;animation-timing-function:cubic-bezier(.4,0,.3,1)}
 /* The logo: the mirror shell, small. On Home it opens the journey (trip.js); it swells under the pointer there, and never wears a focus ring */
 .mark{flex:none;width:62px;-webkit-tap-highlight-color:transparent}.mark:focus-visible{outline:none}
 .mark img{width:100%;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}.mark:focus-visible img,body[data-tab=home] .mark:is(:hover,.soon) img{transform:scale(1.14)}

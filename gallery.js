@@ -35,10 +35,10 @@ function film(i){i=(i%N+N)%N;var f=shows[i];if(f)return f;var c0=CUT[REEL[i]]||0
     [["WRAP_S","CLAMP_TO_EDGE"],["WRAP_T","CLAMP_TO_EDGE"],["MIN_FILTER","LINEAR_MIPMAP_LINEAR"],["MAG_FILTER","LINEAR"]].forEach(function(p){gl.texParameteri(gl.TEXTURE_2D,gl["TEXTURE_"+p[0]],gl[p[1]]);});gl.generateMipmap(gl.TEXTURE_2D);gl.activeTexture(gl.TEXTURE0);f.ar[j]=im.width/im.height;f.n++;S.redraw=true;S.wake();};
   im.src="photos/reel/"+(REEL[i]*4+c0+j)+".jpg";})(j);return f;}
 function show(i){n=(i%N+N)%N;at=T;m=0;mt=-9;film(n);film(n+1);S.redraw=true;S.wake();}
-/* true while the curtain covers the whole view, so the sky behind it need not be drawn */
+/* draws the picture house: a dark room, and the curtain closing in round the screen */
 S.house=function(now,W,H){
-  var dt=Math.min(.05,(now-last)/1000);last=now;var calm=S.calm.matches,to=here()&&!S.on?1:0;if(!to&&k<=0)return false;if(bad)return false;if(!pr){make();if(bad)return false;}
-  if(to&&!k){T=0;show(n);}T+=dt;k=calm?to:Math.max(0,Math.min(1,k+(to?dt/1.0:-dt/.45)));if(!k)return false;
+  var dt=Math.min(.05,(now-last)/1000);last=now;var calm=S.calm.matches,to=here()&&!S.on?1:0;if(!to)return false;if(bad)return false;if(!pr){make();if(bad)return false;}
+  if(to&&!k){T=0;show(n);}T+=dt;k=calm?to:Math.max(0,Math.min(1,k+dt/.9));if(!k)return false;
   /* one picture after another, strip after strip, without a break. If the next strip has not arrived yet the last picture simply stays up */
   var f=film(n),j;
   if(f.n<f.of){at=T;f=was;j=f?f.of-1:0;}
@@ -47,7 +47,7 @@ S.house=function(now,W,H){
   if(f)was=f;
   var ar=f?f.ar[j]:1.5,to1=Math.max(.95,Math.min(1.45,ar)),asp=W/H;shape=shape&&!calm&&k===1?shape+(to1-shape)*Math.min(1,dt*9):to1;
   var Z=shape,hh=Math.min(asp<.8?.62:.66,asp*.92/Z),cy=asp<.8?-.13:.0,sb=spot.getBoundingClientRect(),st1=stage.getBoundingClientRect();if(asp<.8)hh=Math.min(hh,.60);
-  return {over:k>=.95,draw:function(){gl.useProgram(pr);gl.uniform2f(u.R,W,H);gl.uniform1f(u.T,calm?3:T);gl.uniform1f(u.K,k*k*(3-2*k));gl.uniform1f(u.Z,Z);gl.uniform1f(u.Ar,ar);gl.uniform2f(u.Fc,.5,ar<1?.36:.5);gl.uniform4f(u.B,0,cy,hh*Z,hh);gl.uniform3f(u.Bl,((sb.left+sb.width/2-st1.left)/st1.width*2-1)*asp,1-(sb.top+sb.height/2-st1.top)/st1.height*2,sb.width/st1.height*.95);
+  return {draw:function(){gl.useProgram(pr);gl.uniform2f(u.R,W,H);gl.uniform1f(u.T,calm?3:T);gl.uniform1f(u.K,k*k*(3-2*k));gl.uniform1f(u.Z,Z);gl.uniform1f(u.Ar,ar);gl.uniform2f(u.Fc,.5,ar<1?.36:.5);gl.uniform4f(u.B,0,cy,hh*Z,hh);gl.uniform3f(u.Bl,((sb.left+sb.width/2-st1.left)/st1.width*2-1)*asp,1-(sb.top+sb.height/2-st1.top)/st1.height*2,sb.width/st1.height*.95);
     gl.activeTexture(gl.TEXTURE6);gl.bindTexture(gl.TEXTURE_2D,f?f.tx[j]:null);gl.uniform1i(u.I,6);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.bindVertexArray(va);gl.drawArrays(gl.TRIANGLES,0,3);gl.bindVertexArray(null);gl.disable(gl.BLEND);gl.activeTexture(gl.TEXTURE0);}};
 };
 /* touch the picture for the next film, or drag to wind this one by hand */
@@ -56,5 +56,7 @@ addEventListener("pointermove",function(e){if(!down)return;var d=e.clientX-down.
 addEventListener("pointerup",function(){if(!down)return;var tap=down.far<=8;down=null;if(tap&&here()&&!S.on)show(n+1);});addEventListener("pointercancel",function(){down=null;});
 addEventListener("keydown",function(e){if(!here()||S.on||e.altKey||e.metaKey||e.ctrlKey)return;if(e.key==="ArrowRight")show(n+1);else if(e.key==="ArrowLeft")show(n-1);});
 document.querySelectorAll('a[href="#gallery"]').forEach(function(a){a.addEventListener("pointerenter",function(){film(n);});});
-new MutationObserver(function(){S.redraw=true;S.wake();}).observe(document.body,{attributes:true,attributeFilter:["data-tab"]});
+/* the first opening is made ready in a quiet moment */
+addEventListener("load",function(){setTimeout(function early(){if(pr||bad)return;if(S.on||S.busy())return setTimeout(early,400);make();if(!bad)film(0);},2600);});
+new MutationObserver(function(){if(!here())k=0;S.redraw=true;S.wake();}).observe(document.body,{attributes:true,attributeFilter:["data-tab"]});
 })();
