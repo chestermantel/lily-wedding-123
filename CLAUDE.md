@@ -15,11 +15,11 @@ The full site; its URL goes on the **formal invitation (early 2027)**. Live at *
   **After changing any css/js run `python3 redesign/models/refresh_versions.py`** (local, untracked): it
   updates the `?v=` hashes in `index.html` so browsers fetch the new files.
 - **Tabs with clean URLs:** Home, Details, Travel, FAQ, Registry, RSVP, Gallery (Gallery stays last). One section shows at a time; an
-  incoming `#section` opens that tab and the hash is then removed. No Our Story. **Home (Chester, 2026-12-31):** opens on `photos/main.jpg` full screen with the names over it (`.hero`), then the two strips Lily sent (`strip-eagles*.jpg`). The shell is no longer the main thing there: the stage is only a strip of sea above the footer (`order` in `style.css`), and `widen()` / `narrow()` in `trip.js` stretch it over the window and back.
+  incoming `#section` opens that tab and the hash is then removed. No Our Story. **Home (Chester, 2026-12-31):** opens on `photos/main.jpg` with the names over it (`.hero`, short enough that "Lago Mar" shows without scrolling: he wants it close), then one strip, `strip-eagles-bw.jpg`. The shell is no longer the main thing there: the stage is only a strip of sea above the footer (`order` in `style.css`), and `widen()` / `narrow()` in `trip.js` stretch it over the window and back.
 - **Gallery (2026-12-29):** the red-curtain cinema moved here from the journey: the eleven booth strips Lily chose (`photos/reel/`, four pictures each) play one picture after another without a break or countdown (2026-12-31), no audience, and the
   shell floats under the screen as decoration. `gallery.js` draws it through `S.house` in `scene.js`.
   **Polaroids (Lily, 2026-12-31):** her six (`photos/polaroid-*.jpg`) hang from a string of lights under the cinema, held by shell clips, and swing when brushed, dragged, tapped or scrolled past. They live only in the Gallery, not on Details or Travel. `--peek` in `style.css` is how much shows before scrolling.
-  Details shows two booth strips, `strip-peace.jpg` and `strip-heart.jpg` (her pick).
+  Details shows two booth strips, `strip-peace.jpg` and `strip-heart.jpg` (her pick), with the red-curtain strip `strip-eagles.jpg` across below them (Chester).
   No back/next buttons: a click anywhere on the picture shows the next one (arrow keys also work).
 - **The shell is a hidden easter egg, on Home only (Chester, 2026-12-31):** on every other tab, Gallery included, it is decoration and can't be clicked (`inert`, set in `app.js`). Clicking it on Home starts an endless journey of small photo games. Never add
   hints or instructions. Each scene is a game whose win moves you on, or a calm place where the mirrored
